@@ -1,6 +1,6 @@
 # Sam's Function 1 and LINE Bot
 
-This folder is a standalone handoff for the Talking Medicine Bag project. It contains the Function 1 prescription reader (Gemini and Tesseract fallback), the LINE caregiver upload/review flow, and the LINE reminder bot. The team's schedule contract and demo fixtures are included so this folder can run independently of the rest of the team repository.
+This folder is a standalone handoff for the LINE-Yao (來吃藥) project. It contains the Function 1 prescription reader (Gemini and Tesseract fallback), the LINE caregiver upload/review flow, and the LINE reminder bot. The team's schedule contract and demo fixtures are included so this folder can run independently of the rest of the team repository.
 
 - `f1_prepare/` — label reader, field checks, TFDA lookup and Schedule API.
 - `line_bot.py` and `line_intake.py` — LINE webhooks, caregiver menu, photo input, and reminders.

@@ -58,7 +58,7 @@ class RichMenu:
             if user in self.linked:
                 return
             if not self.menu_id:
-                name = "Talking Medicine Bag • Caregiver v2"
+                name = "LINE-Yao (來吃藥) • Caregiver"
                 listing = client.get(f"{api}/richmenu/list")
                 listing.raise_for_status()
                 existing = next((m for m in listing.json()["richmenus"] if m["name"] == name), None)
@@ -69,7 +69,7 @@ class RichMenu:
                               "action": {"type": "message", "text": command}}
                              for i, (_, _, command) in enumerate(TILES)]
                     created = client.post(f"{api}/richmenu", json={
-                        "name": name, "chatBarText": "照護 · Care menu", "selected": True,
+                        "name": name, "chatBarText": "LINE-Yao 來吃藥", "selected": True,
                         "size": {"width": 1200, "height": 400}, "areas": areas})
                     created.raise_for_status()
                     menu_id = created.json()["richMenuId"]
