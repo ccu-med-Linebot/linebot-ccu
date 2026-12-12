@@ -149,7 +149,9 @@ def printed_en(e):
 
 
 def is_capsule(e):
-    return "capsule" in (e["shape"] or "").lower() or bool(re.search(r"\bCAP", e["name_en"].upper()))
+    # whole words only: brand names such as CAPAIN, CAPRELSA or CAPLETS are tablets
+    return ("capsule" in (e["shape"] or "").lower() or "膠囊" in e["name_zh"]
+            or bool(re.search(r"\bCAP(?:S|SULES?)?\b", e["name_en"].upper())))
 
 
 def unit_en(e):
@@ -286,52 +288,94 @@ def ticked(dr, key, style):
 
 
 # ---------------------------------------------------------------- F1: VGH bilingual (W1)
+F1_NOTES = ["1. 本藥品請依醫師指示服用，勿自行增減劑量或停藥。",
+            "2. 服藥期間如出現皮疹、呼吸困難等過敏症狀，應立即停藥並就醫。",
+            "3. 可能副作用及發生率請參閱藥品仿單（副作用是否發生因人而異）。",
+            "＊本單未載全部資訊，若仍有用藥疑問，請諮詢醫藥人員＊"]
+
+
 def render_f1(e, dr, rng, label_id):
-    W, H = 1754, 1430
+    """Portrait, like W1: black bilingual field labels in a green box, long 用藥需知 block, 3-line red footer."""
+    W, H = 1400, 1880
     G = (40, 130, 80)
     img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
-    d.text((W / 2, 70), "臺 北 榮 民 總 醫 院", font=font(KAI, 72), fill=G, anchor="mm")
-    d.text((W / 2, 140), "Taipei Veterans General Hospital", font=font(JHB, 44), fill=G, anchor="mm")
-    barcode(d, 120, 170, 330, 60, rng); barcode(d, W - 450, 170, 330, 60, rng)
-    d.text((80, 260), "領 藥 號：  V-0325        健保", font=font(MING, 36), fill=INK)
-    d.text((1150, 260), "藥袋數：   01 - 01", font=font(MING, 36), fill=INK)
-    top = 320
-    rows = [("姓    名", "Patient Name", 90), ("用法用量", "Administration / Dosage", 230), ("藥    名", "Drug Name", 150),
-            ("外觀標記", "Appearance", 90), ("廠    牌", "Manufacturer", 95), ("臨床用途", "Clinical Uses", 90),
-            ("處方醫師", "Physician", 150)]
-    y = top
-    val, small = font(MING, 34), font(JH, 22)
+    d.ellipse([150, 25, 255, 130], outline=G, width=5)
+    d.text((W / 2 + 40, 68), "臺 北 榮 民 總 醫 院", font=font(KAI, 66), fill=G, anchor="mm")
+    d.text((W / 2 + 40, 135), "Taipei Veterans General Hospital", font=font(JHB, 40), fill=G, anchor="mm")
+    barcode(d, 120, 170, 330, 60, rng); barcode(d, W - 450, 170, 330, 60, rng)  # same rng use as before
+    d.text((285, 236), "11512110325", font=font(MING, 24), fill=INK, anchor="ma")
+    d.text((W - 285, 236), "4700000000000", font=font(MING, 24), fill=INK, anchor="ma")
+    val, small = font(MING, 32), font(JH, 20)
+    d.text((80, 282), "領 藥 號：  V-0325        健保", font=val, fill=INK); d.text((80, 318), "Prescription No.", font=small, fill=INK)
+    d.text((900, 282), "藥袋數：   01 - 01", font=val, fill=INK); d.text((900, 318), "Bag No.", font=small, fill=INK)
+    L, R, vx = 60, W - 60, 320
+    vw = R - vx - 30
     unit = unit_en(e)
-    d.rectangle([70, top, W - 70, top + sum(r[2] for r in rows)], outline=G, width=4)
-    for zh, en, h in rows:
-        d.line([70, y, W - 70, y], fill=G, width=3)
-        d.text((90, y + 12), f"{zh}：", font=val, fill=G)
-        d.text((90, y + 54), en, font=small, fill=G)
-        vx, vw = 400, W - 500
-        if zh.startswith("姓"):
-            d.text((vx, y + 20), "王ＯＯ      Ｏ   Ｏ     ＯＯ 歲      病歷號：ＸＸＸＸＸＸＸ-Ｘ", font=val, fill=INK)
-        elif zh.startswith("用法"):
-            d.text((vx, y + 12), "口服", font=val, fill=INK)
-            d.text((vx, y + 56), zh_timing(dr), font=val, fill=INK)
-            d.text((vx + 800, y + 56), zh_dose(dr), font=val, fill=INK)
-            d.text((vx, y + 110), "Oral", font=val, fill=INK)
-            text_block(d, (vx, y + 150), f"{en_timing(dr)}    {en_dose(dr, unit)}", val, vw)
-        elif zh.startswith("藥"):
-            d.text((vx, y + 12), e["name_zh"], font=val, fill=INK)
-            text_block(d, (vx, y + 62), printed_en(e), val, vw)
-        elif zh.startswith("外觀"):
-            d.text((vx, y + 10), appearance_zh(e), font=val, fill=INK)
-            d.text((vx, y + 50), appearance_en(e), font=font(MING, 28), fill=INK)
-        elif zh.startswith("廠"):
-            d.text((vx, y + 16), f"範例藥廠            發藥量：  {quantity(dr, 28)}  粒 {unit}(s)", font=val, fill=INK)
-        elif zh.startswith("臨床"):
-            d.text((vx, y + 10), "依醫師指示", font=val, fill=INK)
-            d.text((vx, y + 50), "As directed by the physician", font=font(MING, 28), fill=INK)
-        else:
-            d.text((vx, y + 12), "ＯＯＯ 醫師         處方天數 Duration：  28  day(s)", font=val, fill=INK)
-            d.text((vx, y + 62), "調劑藥師：ＯＯＯ    核對藥師：ＯＯＯ    日期：115/12/11", font=val, fill=INK)
-        y += h
-    d.text((80, y + 25), "請當面點清及核對藥品才離開藥局；並注意效期，未標示者為一個月", font=font(JH, 30), fill=RED)
+    top = y = 350
+
+    def label(yy, zh, en):
+        d.text((80, yy), f"{zh}：", font=val, fill=INK)
+        if en:
+            d.text((80, yy + 38), en, font=small, fill=INK)
+
+    def rule(yy):
+        d.line([L, yy, R, yy], fill=G, width=3)
+
+    # 姓名
+    label(y + 12, "姓    名", "Patient Name")
+    for x, v, en in ((vx, "王ＯＯ", ""), (vx + 230, "Ｏ", "Sex"), (vx + 380, "ＯＯ 歲", "Age"), (vx + 590, "病歷號：ＸＸＸＸＸＸ-Ｘ", "History No.")):
+        d.text((x, y + 14), v, font=val, fill=INK)
+        if en:
+            d.text((x, y + 52), en, font=small, fill=INK)
+    y += 90; rule(y)
+    # 用法用量: Chinese first, then English with its own Administration / Dosage labels (as on W1)
+    label(y + 12, "用法用量", "")
+    d.text((vx, y + 12), "口服", font=val, fill=INK)
+    d.text((vx, y + 54), zh_timing(dr), font=val, fill=INK)
+    d.text((vx + 620, y + 54), zh_dose(dr), font=val, fill=INK)
+    d.text((80, y + 104), "Administration", font=small, fill=INK); d.text((vx, y + 98), "Oral", font=val, fill=INK)
+    yy = text_block(d, (vx, y + 140), en_timing(dr), val, vw)
+    d.text((80, yy + 6), "Dosage", font=small, fill=INK); d.text((vx, yy), en_dose(dr, unit), font=val, fill=INK)
+    y = yy + 56; rule(y)
+    # 藥名
+    label(y + 12, "藥    名", "Drug Name")
+    d.text((vx, y + 12), e["name_zh"], font=val, fill=INK)
+    y = max(y + 100, text_block(d, (vx, y + 54), printed_en(e), val, vw) + 10); rule(y)
+    # 外觀標記 + 廠牌 share one section on W1
+    label(y + 12, "外觀標記", "Appearance")
+    d.text((vx, y + 12), appearance_zh(e), font=val, fill=INK)
+    d.text((vx, y + 52), appearance_en(e), font=font(MING, 28), fill=INK)
+    label(y + 100, "廠    牌", "Manufacturer")
+    d.text((vx, y + 100), "範例藥廠", font=val, fill=INK)
+    d.text((vx + 380, y + 100), f"發藥量：  {quantity(dr, 28)}  粒  {unit}(s)", font=val, fill=INK)
+    d.text((vx + 380, y + 138), "Quantity", font=small, fill=INK)
+    y += 180; rule(y)
+    # 臨床用途
+    label(y + 12, "臨床用途", "Clinical Uses")
+    d.text((vx, y + 12), "依醫師指示", font=val, fill=INK)
+    d.text((vx, y + 52), "As directed by the physician", font=font(MING, 28), fill=INK)
+    y += 100; rule(y)
+    # 用藥需知 (long instruction block, as on W1)
+    label(y + 12, "用藥需知", "Other Instructions")
+    yy = y + 12
+    for t in F1_NOTES:
+        yy = text_block(d, (vx, yy), t, val, vw, gap=10)
+    y = yy + 14; rule(y)
+    # 處方醫師 block: two columns of bilingual labels
+    for i, (l1, e1, v1, l2, e2, v2) in enumerate((
+            ("處方醫師", "Physician", "ＯＯＯ醫師", "處方天數", "Duration", "28   day(s)"),
+            ("就診科別", "Division", "ＯＯ科", "調劑藥師", "Pharmacist-1", "ＯＯＯ"),
+            ("日期時間", "Date & Time", "115/12/11", "核對藥師", "Pharmacist-2", "ＯＯＯ"))):
+        yy = y + 12 + i * 78
+        label(yy, l1, e1); d.text((vx, yy), v1, font=val, fill=INK)
+        d.text((720, yy), f"{l2}：", font=val, fill=INK); d.text((720, yy + 38), e2, font=small, fill=INK)
+        d.text((930, yy), v2, font=val, fill=INK)
+    y += 12 + 3 * 78
+    d.rectangle([L, top, R, y], outline=G, width=4)
+    d.text((80, y + 20), "請當面點清及核對藥品才離開藥局；並注意效期，未標示者為一個月", font=font(JH, 30), fill=RED)
+    d.text((80, y + 62), "Please verify your medications and amounts before leaving the pharmacy.", font=font(JH, 26), fill=RED)
+    d.text((80, y + 98), "The expiration date is one month unless labeled on the package.", font=font(JH, 26), fill=RED)
+    assert y + 140 < H - 60, f"F1 content overflows the footer ({y + 140} >= {H - 60})"
     finish(d, W, H, label_id)
     return img
 
@@ -379,14 +423,15 @@ def render_f2(e, dr, rng, label_id):
 
 # ---------------------------------------------------------------- F3: hospital continuous form (W3)
 def render_f3(e, dr, rng, label_id):
-    W, H = 1754, 1720
+    W, H = 1754, 1800
     P = (150, 60, 120)
     img = Image.new("RGB", (W, H), (252, 250, 250)); d = ImageDraw.Draw(img)
     tractor_holes(d, W, H, (170, 170, 170), step=100, r=16)
     lab, en, val = font(JHB, 30), font(JH, 20), font(MING, 38)
     d.text((W / 2, 70), "平  安  醫  院", font=font(KAI, 60), fill=INK, anchor="mm")
     d.text((110, 140), "地址：ＯＯ市ＯＯ路ＯＯ號", font=lab, fill=P)
-    d.text((1000, 125), "電    話：(  )", font=lab, fill=P); d.text((1000, 165), "掛號預約專線：(  )", font=lab, fill=P)
+    for i, t in enumerate(("電        話：(  )", "掛號預約專線：(  )", "用藥諮詢專線：(  )")):
+        d.text((1180, 100 + i * 38), t, font=lab, fill=P)
     d.line([100, 215, W - 100, 215], fill=P, width=2)
 
     def field(x, y, zh, eng, value=""):
@@ -397,7 +442,6 @@ def render_f3(e, dr, rng, label_id):
     d.line([100, 310, W - 100, 310], fill=P, width=2)
     field(110, 330, "病歷號碼：", "Chart No."); field(720, 330, "處方醫師：", "Doctor"); field(1250, 330, "科別：", "Department")
     field(110, 420, "姓名：", "Name", "王ＯＯ"); field(720, 420, "性別：", "Sex(M.F)", "Ｏ"); field(1250, 420, "年齡：", "Age", "ＯＯ")
-    d.rounded_rectangle([100, 520, W - 100, 790], radius=30, outline=P, width=3)
     d.text((130, 540), "藥品名稱／含量", font=lab, fill=P); d.text((130, 576), "Brand Name/Contains", font=en, fill=P)
     for x, zh, eng in ((1180, "單位", "Unit"), (1360, "數量", "Quantity"), (1540, "天份", "Day")):
         d.text((x, 540), zh, font=lab, fill=P); d.text((x, 576), eng, font=en, fill=P)
@@ -406,6 +450,7 @@ def render_f3(e, dr, rng, label_id):
     d.text((1180, 640), e["strength"].lower(), font=val, fill=INK)
     d.text((1360, 640), f"{quantity(dr, 28)}粒", font=val, fill=INK)
     d.text((1540, 640), "28天", font=val, fill=INK)
+    d.line([100, 790, W - 100, 790], fill=P, width=2)
     y = 830
     admin = f"口服 {zh_timing(dr, short=True)}{'' if dr['kind'] == 'prn' else '服用'} {zh_dose(dr)}"
     for zh, eng, value in (("用法與用量", "Administration", admin),
@@ -414,6 +459,8 @@ def render_f3(e, dr, rng, label_id):
         d.text((130, y), zh, font=lab, fill=P); d.text((130, y + 36), eng, font=en, fill=P)
         d.text((420, y), value, font=val, fill=INK)
         y += 110
+    # On W3 one rounded box holds the drug table and the four instruction rows
+    d.rounded_rectangle([100, 520, W - 100, y - 20], radius=30, outline=P, width=3)
     d.rectangle([130, y + 10, 800, y + 260], outline=P, width=2)
     notes = ["注意事項", "1. 請核對姓名，保留藥袋至藥品用完。", "2. 請當面點清藥品種類及數量。", "3. 藥品請存放陰涼處。",
              "4. 請依照醫師指示用藥，切勿過量。", "5. 請放置於兒童不易取得之處。"]
@@ -422,6 +469,8 @@ def render_f3(e, dr, rng, label_id):
     d.text((150, y + 300), "覆核藥師", font=lab, fill=P); d.text((150, y + 336), "Recheck", font=en, fill=P)
     d.text((900, y + 300), "調劑藥師", font=lab, fill=P); d.text((900, y + 336), "Pharmacist", font=en, fill=P)
     d.text((1100, y + 296), "ＯＯＯ藥師", font=val, fill=INK)
+    d.text((W / 2, y + 395), "※其他藥物資訊請參考衛生福利部食品藥物管理署藥物品項查詢網站", font=font(JH, 22), fill=INK, anchor="mm")
+    d.text((W / 2, y + 425), "網址：ＯＯＯＯＯＯＯＯ", font=font(JH, 22), fill=INK, anchor="mm")
     finish(d, W, H, label_id)
     return img
 
@@ -441,10 +490,50 @@ def f4_dose(e, dr):
     return f"0.5/{u}" if dr["half"] else f"{dr['k']}/{u}"
 
 
+F4_INTERNAL = [("白包", "一日4次，需間隔4-6小時"), ("", "一日3次，需間隔4-6小時"), ("", "每天3次，每6～8小時"),
+               ("", "一日2次，早晚間隔12小時"), ("", "一日1次"), ("", "藥水　每日　次，每次　c.c"),
+               ("", "退燒藥水　每次　c.c"), ("紅包", "")]
+F4_EXTERNAL = ["退燒栓劑", "止咳栓劑", "止吐栓劑", "外用藥膏　每日2～3次", "耳藥水", "鼻噴劑　每日　次"]
+
+
+def f4_panel(d, bx, y0, x1, F):
+    """Right-hand clinic panel of W4: printed frequency checkboxes, all left unticked (not instructions)."""
+    d.text(((bx + x1) / 2, y0 + 60), "耳鼻喉科診所", font=F(44, True), fill=INK, anchor="mm")
+    d.text((x1 - 70, y0 + 105), "女士", font=F(26), fill=INK); d.text((x1 - 70, y0 + 140), "先生", font=F(26), fill=INK)
+    y = y0 + 190
+
+    def block(title, items, y):
+        top = y
+        for i, ch in enumerate(title):
+            d.text((bx + 22, y + 10 + i * 56), ch, font=F(44, True), fill=INK)
+        for prefix, text in items:
+            x = bx + 100
+            if prefix:
+                d.text((x, y), prefix, font=F(24), fill=INK)
+            checkbox(d, x + 56, y + 3, False, s=24)
+            d.text((x + 90, y), text, font=F(24), fill=INK)
+            y += 44
+        return max(y, top + 10 + len(title) * 56) + 16
+
+    y = block("內服藥", F4_INTERNAL, y)
+    d.text((bx + 100, y - 8), "需要時使用：體溫38.5°C以上", font=F(22), fill=INK)
+    d.text((bx + 100, y + 24), "（肛溫38°C以上）", font=F(22), fill=INK)
+    y += 72
+    d.line([bx, y, x1, y], fill=INK, width=2)
+    y = block("外用藥", [("", t) for t in F4_EXTERNAL], y + 20)
+    d.text((bx + 40, y + 10), "年　　月　　日　　　日份", font=F(26), fill=INK)
+    d.text((bx + 40, y + 60), "地址：ＯＯ區ＯＯ街ＯＯ號", font=F(26), fill=INK)
+    d.text((bx + 40, y + 105), "電話：(0Ｏ) ＯＯＯＯ-ＯＯＯＯ", font=F(26), fill=INK)
+    bottom = y + 160
+    d.rectangle([bx, y0, x1, bottom], outline=INK, width=3)
+    return bottom
+
+
 def render_f4(rows, label_id):
-    W, H = 1754, 1240
+    """W4 clinic layout: drug table with 4 sub-rows per drug + checkbox panel. Height grows with the drug count."""
+    W = 1754
     F = lambda s, b=False: font(JHB if b else JH, s)
-    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    img = Image.new("RGB", (W, 2500), "white"); d = ImageDraw.Draw(img)
     d.text((60, 60), "姓名：王ＯＯ    性別：Ｏ    調劑日期：115/12/11    調劑人員：林ＯＯ", font=F(30), fill=INK)
     x0, y0, cols = 60, 120, [430, 300, 120, 100, 90]  # 用藥明細 用法 一次量 總量 日數
     xs = [x0]
@@ -467,42 +556,63 @@ def render_f4(rows, label_id):
             for j, line in enumerate(lines):
                 d.text((xs[i] + 10, y + 14 + j * 36), line, font=F(26), fill=INK)
         y += rh
-        sub = wrap(d, f"成份：{generic(e) or '—'}　　外觀：{appearance_zh(e)}", F(24), xs[-1] - x0 - 24)
-        sh = max(62, 26 + 34 * len(sub))
-        d.rectangle([x0, y, xs[-1], y + sh], outline=INK, width=2)
-        for j, line in enumerate(sub):
-            d.text((x0 + 12, y + 16 + j * 34), line, font=F(24), fill=GREY)
-        y += sh
-    d.text((x0 + 600, y + 20), f"共計 {len(rows)} 項", font=F(28), fill=INK)
-    bx = xs[-1] + 40
-    d.rectangle([bx, y0, W - 60, y0 + 560], outline=INK, width=3)
-    d.text(((bx + W - 60) / 2, y0 + 60), "耳鼻喉科診所", font=F(44, True), fill=INK, anchor="mm")
-    d.text((bx + 20, y0 + 140), "內服藥　請按指示服用", font=F(28), fill=INK)
-    d.text((bx + 20, y0 + 200), "地址：ＯＯ區ＯＯ街ＯＯ號", font=F(26), fill=INK)
-    d.text((bx + 20, y0 + 250), "電話：(0Ｏ) ＯＯＯＯ-ＯＯＯＯ", font=F(26), fill=INK)
+        # W4 prints four sub-rows under each drug
+        for t in ("適應症：依醫師指示", f"成份：{generic(e) or '—'}", "副作用：請依醫師指示", "警語：無特別指示"):
+            sub = wrap(d, t, F(24), xs[-1] - x0 - 24)
+            sh = max(50, 16 + 34 * len(sub))
+            d.rectangle([x0, y, xs[-1], y + sh], outline=INK, width=2)
+            for j, line in enumerate(sub):
+                d.text((x0 + 12, y + 10 + j * 34), line, font=F(24), fill=INK)
+            y += sh
+    d.text(((x0 + xs[-1]) / 2, y + 36), f"共計 {len(rows)} 項", font=F(28), fill=INK, anchor="mm")
+    for i, t in enumerate(("1.注意打 v 藥物會嗜睡，病中請依指示多休息", "2.地址：ＯＯ區ＯＯ街ＯＯ號　電話：0Ｏ-ＯＯＯＯＯＯ",
+                           "3.其他藥物資訊請參考衛生福利部食品藥物管理署藥物品項查詢網站")):
+        d.text((x0, y + 80 + i * 40), t, font=F(24), fill=INK)
+    table_end = y + 80 + 3 * 40
+    panel_end = f4_panel(d, xs[-1] + 40, y0, W - 60, F)
+    H = max(table_end, panel_end) + 110
+    img = img.crop((0, 0, W, H)); d = ImageDraw.Draw(img)
     finish(d, W, H, label_id)
     return img
 
 
 # ---------------------------------------------------------------- F5: hospital bag with pictogram row (W5)
+F5_CELLS = [("早上", "Pagi", "Morning", "Buổi sáng", "morning"), ("中午", "Siang", "Noon", "Buổi trưa", "noon"),
+            ("晚上", "Malam", "Evening", "Buổi tối", "evening"), ("睡前", "Sebelum tidur", "Bedtime", "Trước khi ngủ", "bedtime"),
+            ("飯前", "Sebelum makan", "Before meals", "Trước bữa ăn", "before"),
+            ("飯後", "Sesudah makan", "After meals", "Sau bữa ăn", "after")]
+
+
 def render_f5(e, dr, rng, label_id, style):
-    """style: 'both' (text + ticks), 'symbols' (ticks only; text gives the dose only), 'text' (no ticks)."""
-    W, H = 1400, 1754
-    T = (20, 100, 110)
+    """W5 layout. style: 'both' (text + ticks), 'symbols' (ticks only; text gives the dose only), 'text' (no ticks).
+    As on W5, variable data is printed in colour (blue; drug name and total in red). Needs a drug with a generic name."""
+    W, H = 1400, 1640
+    T, BLUE = (20, 110, 70), (30, 60, 170)
     img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
-    lab = font(MING, 34)
-    d.ellipse([360, 50, 440, 130], outline=T, width=4)
-    d.text((460, 55), "東元綜合醫院", font=font(JHB, 44), fill=T)
-    d.text((460, 108), "TON-YEN GENERAL HOSPITAL", font=font(JH, 24), fill=T)
-    d.text((1050, 60), "領藥號碼", font=font(JH, 26), fill=INK); d.rectangle([1170, 50, 1340, 100], outline=INK, width=2)
-    d.text((1190, 58), "P 0712", font=font(MING, 32), fill=INK)
-    d.text((1050, 115), "藥袋數       1/1", font=font(JH, 26), fill=INK)
-    qr(d, 1180, 160, 130, rng)
+    lab, small = font(MING, 32), font(MING, 28)
+
+    def field(x, y, label, value, color=INK, f=lab, width=None):
+        """Label in black, value after it (wrapped with a hanging indent); returns the next y."""
+        d.text((x, y), label, font=f, fill=INK)
+        vx = x + d.textlength(label, font=f)
+        return text_block(d, (vx, y), value, f, (width or W - 80 - vx), fill=color, gap=10)
+
+    def rule(y):
+        d.line([60, y, W - 60, y], fill=T, width=2)
+    # header
+    d.ellipse([330, 40, 420, 130], outline=T, width=4)
+    d.text((440, 40), "東元醫療社團法人", font=font(JH, 20), fill=T)
+    d.text((440, 62), "東元綜合醫院", font=font(JHB, 46), fill=T)
+    d.text((440, 116), "TON-YEN GENERAL HOSPITAL", font=font(JHB, 20), fill=T)
+    d.text((1010, 60), "領藥號碼", font=font(JH, 26), fill=INK); d.rectangle([1130, 48, 1330, 100], outline=INK, width=2)
+    d.text((1150, 56), "P 0712", font=font(MING, 34), fill=INK)
+    d.text((1010, 115), "藥袋數", font=font(JH, 26), fill=INK); d.text((1150, 112), "1 / 1", font=font(MING, 30), fill=INK)
+    qr(d, 1190, 160, 120, rng)
     y = 180
-    d.text((80, y), "姓    名：王ＯＯ", font=lab, fill=INK); d.text((620, y), "年齡：ＯＯ歲", font=lab, fill=INK)
-    d.text((80, y + 50), "病 歷 號：ＯＯＯＯＯＯＯＯ", font=lab, fill=INK); d.text((620, y + 50), "性別：Ｏ", font=lab, fill=INK)
-    d.line([60, y + 110, W - 60, y + 110], fill=INK, width=2)
-    y += 130
+    field(80, y, "姓    名：", "王ＯＯ", BLUE, width=400); field(560, y, "年齡：", "ＯＯ歲Ｏ個月", width=400)
+    field(80, y + 46, "病 歷 號：", "ＯＯＯＯＯＯＯＯ", width=400); field(560, y + 46, "性別：", "Ｏ", width=300)
+    rule(y + 100)
+    y += 116
     dose = "0.5" if dr["half"] else str(dr["k"])
     if style == "symbols":
         line2 = f"每次 {dose} 顆"
@@ -517,35 +627,59 @@ def render_f5(e, dr, rng, label_id, style):
     # meal goes on line 1 (as on the real bag) unless line 2 already says it, or the style is symbols-only
     line1 = "(內服藥) 口服" + ("" if style == "symbols" or (meal_word and meal_word in line2) else meal_word)
     d.text((80, y), f"用    法：{line1}", font=lab, fill=INK)
-    d.text((240, y + 50), line2, font=lab, fill=INK)
-    d.text((1050, y + 50), "天數：共 14 日份", font=font(MING, 30), fill=INK)
-    y += 110
+    d.text((240, y + 46), line2, font=lab, fill=INK)
+    d.text((1070, y + 46), "天數：共 14 日份", font=small, fill=INK)
+    y += 104
+    # name block, as on W5: 學名 = code + generic name + strength (red), 中文名 and 商品名 (brand) in blue
+    u = "CAP" if is_capsule(e) else "TAB"
+    top, nw = y, 760
     d.text((80, y), "學    名：", font=lab, fill=INK)
-    y2 = text_block(d, (80 + d.textlength("學    名：", font=lab), y), f"C11 {printed_en(e)}", lab, 620, gap=16)
-    d.text((80, y2), f"中 文 名：{e['name_zh']}", font=lab, fill=INK)
-    d.text((80, y2 + 50), f"總    量：{quantity(dr, 14)} 顆", font=lab, fill=INK)
-    pill_photo(d, (900, y + 60, 1300, y + 280), e["color"], e["shape"])
-    y += 300
-    d.text((80, y), f"外    觀：{appearance_zh(e)}", font=lab, fill=INK)
-    d.text((80, y + 60), "適 應 症：依醫師指示", font=lab, fill=INK)
-    y = text_block(d, (80, y + 120), "副 作 用：副作用並非每位病人都會發生，若發生不適，請立即與醫師或藥師聯繫。", font(MING, 30), W - 160)
-    y = text_block(d, (80, y + 10), "警    語：請依醫師指示服用，勿自行調整劑量。", font(MING, 30), W - 160)
-    d.rectangle([80, y + 20, W - 80, y + 70], outline=RED, width=3)
-    d.text((100, y + 28), "注    意：（請預防跌倒）", font=font(MING, 30), fill=INK)
-    y += 110
-    d.text((80, y), "醫    師：ＯＯＯ          調劑藥師：ＯＯＯ          核對藥師：ＯＯＯ", font=font(MING, 30), fill=INK)
-    y += 70
-    cells = [("早上", "Morning", "morning"), ("中午", "Noon", "noon"), ("晚上", "Evening", "evening"),
-             ("睡前", "Bedtime", "bedtime"), ("飯前", "Before meals", "before"), ("飯後", "After meals", "after")]
-    cw, ch = (W - 160) / 6, 210
-    for i, (zh, eng, key) in enumerate(cells):
-        x = 80 + i * cw
-        d.rectangle([x, y, x + cw, y + ch], outline=T, width=3)
-        checkbox(d, x + 10, y + 10, ticked(dr, key, style), s=34)
-        icon(d, key, x + cw / 2 - 45, y + 50, 90, T)
-        d.text((x + cw / 2, y + 160), zh, font=font(JH, 26), fill=INK, anchor="mm")
-        d.text((x + cw / 2, y + 190), eng, font=font(JH, 18), fill=INK, anchor="mm")
-    d.text((W / 2, y + ch + 50), "藥袋使用完畢請勿任意丟棄，以防個人資料外流", font=font(JH, 26), fill=RED, anchor="mm")
+    x = 80 + d.textlength("學    名：", font=lab)
+    d.text((x, y), "C11 ", font=lab, fill=BLUE)
+    y = text_block(d, (x + d.textlength("C11 ", font=lab), y), f"{generic(e).title()} {e['strength'].lower()}/{u}",
+                   lab, nw - (x - 80) - 60, fill=RED, gap=10)
+    y = field(80, y, "中 文 名：", e["name_zh"], BLUE, width=nw - 160)
+    y = field(80, y, "商 品 名：", f"{printed_en(e)}/{u}", BLUE, width=nw - 160)
+    y = field(80, y, "總    量：", f"{quantity(dr, 14)} 顆", RED, width=nw - 160)
+    pill_photo(d, (900, top + 10, 1300, top + 230), e["color"], e["shape"])
+    y = max(y, top + 240) + 6
+    rule(y)
+    y += 16
+    y = field(80, y, "外    觀：", appearance_zh(e)) + 4
+    y = field(80, y, "適 應 症：", "依醫師指示") + 4
+    y = field(80, y, "副 作 用：", "副作用是否發生因人而異，若發生困擾的副作用，請盡速諮詢醫師或回診。") + 4
+    y = field(80, y, "警    語：", "服藥期間請避免飲酒；如有嗜睡情形，請小心開車或操作機械。") + 4
+    y = field(80, y, "注    意：", "（請預防跌倒）【數量請當場確認清楚】") + 4
+    y = field(80, y, "預約回診：", "115/12/25(Ｏ) ＯＯ科 ＯＯ診ＯＯ號") + 4
+    y = field(80, y, "藥品異動：", "115/12/01起更換廠商") + 6
+    rule(y)
+    y += 16
+    for c1, c2, c3 in ((("科    別：", "ＯＯ科"), ("處方醫師：", "ＯＯＯ"), ("處方時間：", "115/12/11 14:30:05")),
+                       (("調劑藥師：", "ＯＯＯ"), ("核對藥師：", "ＯＯＯ"), ("發藥藥師：", ""))):
+        for x, (l, v) in zip((80, 520, 900), (c1, c2, c3)):
+            field(x, y, l, v, f=small, width=380)
+        y += 46
+    y += 14
+    # pictogram row: info QR | 6 cells (tick box, icon, Chinese + Indonesian, English + Vietnamese) | QR
+    ch, side = 220, 120
+    d.rectangle([60, y, 60 + side, y + ch], outline=T, width=2)
+    d.text((60 + side / 2, y + 22), "藥品資訊", font=font(JH, 20), fill=INK, anchor="mm")
+    qr(d, 75, y + 60, side - 30, rng)
+    cx0, cw = 60 + side + 10, (W - 60 - side - 10 - 60 - side - 10) / 6
+    for i, (zh, idn, eng, vn, key) in enumerate(F5_CELLS):
+        x = cx0 + i * cw
+        d.rectangle([x, y, x + cw, y + ch], outline=T, width=2)
+        checkbox(d, x + 8, y + 8, ticked(dr, key, style), s=30)
+        icon(d, key, x + cw / 2 - 38, y + 42, 76, T)
+        d.text((x + 8, y + ch - 82), zh, font=font(JH, 22), fill=INK)
+        d.text((x + cw - 8, y + ch - 78), eng, font=font("segoeui.ttf", 16), fill=INK, anchor="ra")
+        d.text((x + cw / 2, y + ch - 42), idn, font=font("segoeui.ttf", 15), fill=INK, anchor="mm")
+        d.text((x + cw / 2, y + ch - 20), vn, font=font("segoeui.ttf", 15), fill=INK, anchor="mm")
+    qr(d, W - 60 - side + 15, y + 60, side - 30, rng)
+    y += ch + 30
+    d.text((W / 2, y), "請核對姓名、當面清點藥品種類及數量，並保留藥袋至藥品使用完畢。", font=font(JH, 24), fill=RED, anchor="mm")
+    d.text((W / 2, y + 36), "【本藥品使用完畢，請送至各藥局回收站處理。】", font=font(JH, 24), fill=RED, anchor="mm")
+    assert y + 60 < H - 70, f"F5 content overflows the footer ({y + 60} >= {H - 70})"
     finish(d, W, H, label_id)
     return img
 
@@ -617,36 +751,48 @@ def f7_line(dr, style):
 
 
 def render_f7(e, dr, rng, label_id, style):
-    W, H = 1240, 1754
+    """W7 clinic bag: tractor holes, ruled header rows, pictogram row, instruction rows and a bottom section."""
+    W, H = 1240, 1980
     G = (46, 125, 80)
     LAB, VAL = (lambda s: font(KAI, s)), (lambda s: font(MING, s))
     img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
-    d.text((W / 2, 90), "安馨民雄診所", font=LAB(64), fill=G, anchor="mm")
+    for yy in range(70, H - 40, 80):  # punched tractor holes on both edges (W7 is continuous-form paper)
+        for xx in (26, W - 26):
+            d.ellipse([xx - 12, yy - 12, xx + 12, yy + 12], fill=(185, 185, 185))
+    d.ellipse([110, 45, 200, 135], outline=G, width=5)
+    d.text((240, 90), "安馨民雄診所", font=LAB(64), fill=G, anchor="lm")
+    d.text((W - 80, 98), "0Ｏ-ＯＯＯＯＯＯＯ 轉 ＯＯＯＯ", font=VAL(24), fill=G, anchor="rm")
     d.text((180, 190), "看診日期：  115 / 12 / 11", font=LAB(40), fill=INK)
-    d.rounded_rectangle([60, 250, W - 60, 1640], radius=60, outline=G, width=5)
+    box_bottom = H - 110
+    d.rounded_rectangle([60, 250, W - 60, box_bottom], radius=60, outline=G, width=5)
 
     def pair(x, y, label, value):
         d.text((x, y), label, font=LAB(44), fill=INK)
         d.text((x + d.textlength(label, font=LAB(44)) + 16, y + 2), value, font=VAL(40), fill=INK)
-    y = 290
+
+    def rule(y):
+        d.line([60, y, W - 60, y], fill=G, width=3)
+    y = 280
     pair(90, y, "姓名：", "王ＯＯ"); pair(560, y, "性別：", "Ｏ"); pair(900, y, "年齡：", "ＯＯ")
-    y += 80
+    y += 75; rule(y - 8)
     pair(90, y, "處方醫師：", "ＯＯＯ"); pair(620, y, "調劑藥師：", "ＯＯＯ")
-    y += 80
-    pair(90, y, "天數：", "7"); pair(440, y, "發劑量：", f"{quantity(dr, 7)} 粒")
-    y += 80
-    d.line([60, y - 10, W - 60, y - 10], fill=G, width=3)
-    d.text((90, y + 10), "藥品名稱：", font=LAB(44), fill=INK)
-    y = text_block(d, (320, y + 14), printed_en(e), VAL(40), W - 100 - 320) + 20
+    y += 75; rule(y - 8)
+    pair(90, y, "天數：", "7"); pair(410, y, "發劑量：", f"{quantity(dr, 7)} 粒"); pair(820, y, "藥袋數：", "1/1袋")
+    y += 75; rule(y - 8)
+    d.text((90, y + 6), "藥品名稱：", font=LAB(44), fill=INK)
+    y = text_block(d, (320, y + 10), printed_en(e), VAL(40), W - 100 - 320) + 10
+    rule(y)
+    y += 14
     for x, t, on in ((110, "口服藥", True), (480, "外用藥", False), (860, "注射藥", False)):
         d.text((x, y), t, font=LAB(44), fill=INK); checkbox(d, x + 140, y + 6, on, s=36)
-    y += 100
+    y += 70; rule(y)
+    y += 24
     d.text((90, y), "中文名稱：", font=LAB(44), fill=INK)
-    y = text_block(d, (320, y + 4), e["name_zh"], VAL(40), W - 100 - 320) + 30
+    y = text_block(d, (320, y + 4), e["name_zh"], VAL(40), W - 100 - 320) + 20
     d.text((90, y), "適應症：", font=LAB(44), fill=INK); d.text((320, y + 4), "依醫師指示", font=VAL(40), fill=INK)
-    y += 80
+    y += 75
     d.text((90, y), "藥廠：", font=LAB(44), fill=INK); d.text((320, y + 4), "範例藥廠股份有限公司", font=VAL(40), fill=INK)
-    y += 100
+    y += 85
     d.text((90, y), "服用方法：", font=LAB(44), fill=INK)
     cells = [("早上", "morning"), ("中午", "noon"), ("晚上", "evening"), ("睡前", "bedtime"), ("飯前", "before"), ("飯後", "after")]
     cx0, cw, ch = 290, 142, 170
@@ -656,14 +802,25 @@ def render_f7(e, dr, rng, label_id, style):
         d.text((x + 10, y + 8), zh, font=LAB(32), fill=INK)
         checkbox(d, x + 95, y + 8, ticked(dr, key, style), s=34)
         icon(d, key, x + 25, y + 60, 90, G)
-    y += ch + 60
+    y += ch + 45
     d.text((160, y), f7_line(dr, style), font=VAL(44), fill=INK)
-    y += 100
+    y += 85
+    vx, vw = 320, W - 100 - 320
     d.text((90, y), "外觀形狀：", font=LAB(44), fill=INK)
-    d.text((320, y + 4), appearance_en(e, "/"), font=VAL(40), fill=INK)
-    y += 80
-    d.text((90, y), "藥品儲存：", font=LAB(44), fill=INK); d.text((320, y + 4), "室溫乾燥陰暗處", font=VAL(40), fill=INK)
-    finish(d, W, H, label_id, footer_y=1690)
+    y = text_block(d, (vx, y + 4), appearance_zh(e, "/"), VAL(40), vw) + 14
+    d.text((90, y), "用藥須知：", font=LAB(44), fill=INK)
+    y = text_block(d, (vx, y + 4), "若發生皮疹、呼吸困難等過敏症狀，應立即停藥並就醫。", VAL(40), vw) + 14
+    d.text((90, y), "副作用：", font=LAB(44), fill=INK)
+    y = text_block(d, (vx, y + 4), "副作用因人而異，如有不適請洽醫師或藥師。", VAL(40), vw) + 14
+    rule(y)
+    y += 16
+    for label, value in (("注意事項：", ""), ("警　　語：", ""), ("藥品儲存：", "室溫乾燥陰暗處"), ("有效期限：", "未標示者為二個月")):
+        d.text((90, y), label, font=LAB(40), fill=INK)
+        if value:
+            d.text((vx + 40, y + 4), value, font=VAL(38), fill=INK)
+        y += 56
+    assert y < box_bottom - 10, f"F7 content overflows the box ({y} >= {box_bottom - 10})"
+    finish(d, W, H, label_id, footer_y=H - 55)
     return img
 
 
@@ -707,7 +864,7 @@ def main():
             assert kind in SLOTS_PRINTED, "symbols-only needs printed times"
         n[fmt] += 1
         label_id = f"{fmt}_{n[fmt]}"
-        e, dr = pick(rng, gpool if fmt == "F6" else pool, kind), make_direction(rng, kind)
+        e, dr = pick(rng, gpool if fmt in ("F5", "F6") else pool, kind), make_direction(rng, kind)
         args = (e, dr, rng, label_id) + ((style,) if fmt in STYLED else ())
         RENDER[fmt](*args).save(out / f"{label_id}.png")
         truth = truth_of(e, dr)

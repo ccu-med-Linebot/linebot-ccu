@@ -1,0 +1,9 @@
+label_id,drug_no,name_zh,name_en,pills_per_dose,slots,meal
+W1,1,癲通 長效膜衣錠 200毫克 (卡巴氮平),TEGRETOL CR.FC tab 200 mg (Carbamazepine),1,morning;noon;evening,after
+W2,1,乙醯胺酚錠劑,Acetaminophen 80mg tab,1,morning;noon;evening,after
+W3,1,阿斯匹靈錠,ASPIRIN tablet 100mg,1,morning,before
+W4,1,,Kascoal 40mg,1,,before
+W4,2,,Trancolon 7.5mg,1,,before
+W5,1,安柏寧,Alprazolam 0.5mg/TAB,,morning;noon;evening,after
+W6,1,希樂葆膠囊,Celebrex Cap -200mg,1,morning,after
+W7,1,非炎 Diclofenac sodium 50mg,Voren EMC 50mg Cap,1,morning;evening,after
