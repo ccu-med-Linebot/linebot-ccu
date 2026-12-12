@@ -1,0 +1,123 @@
+image,source,label_id,drug_no,name_zh,name_en,pills_per_dose,slots,meal,format,direction_type,time_style,condition
+mock_labels/F1_01.png,mock_digital,F1_01,1,“十全”舒胃達錠１０毫克,"SUWEIDA TABLETS 10MG (DOMPERIDONE)""S.C.""",1,morning,before,F1,explicit,,digital
+mock_labels/F1_02.png,mock_digital,F1_02,1,達勝癌膠囊0.25毫克,Talzenna Capsules 0.25 mg,2,,after,F1,freq_only,,digital
+mock_labels/F1_03.png,mock_digital,F1_03,1,達克芬腸溶膜衣錠２５毫克,"DICLOFENAC E.F.C. TABLETS 25MG ""KOJAR""",1,morning;noon;evening,before,F1,explicit,,digital
+mock_labels/F1_04.png,mock_digital,F1_04,1,“亞培”無鬱寧膜衣錠 50 毫克,"LUVOX 50, film-coated tablets 50mg",1,evening,before,F1,explicit,,digital
+mock_labels/F1_05.png,mock_digital,F1_05,1,霓紓疼膠囊12.5毫克,Nibsutib 12.5mg,1,morning,,F1,no_meal,,digital
+mock_labels/F1_06.png,mock_digital,F1_06,1,達利全錠25毫克,DILATREND TABLETS 25MG,1,morning;noon;evening,after,F1,three_meals,,digital
+mock_labels/F1_07.png,mock_digital,F1_07,1,優坦平膜衣錠20毫克,Eusartan Film Coated Tablets 20mg,1,,,F1,freq_only,,digital
+mock_labels/F1_08.png,mock_digital,F1_08,1,"""信東""摩斯羅膜衣錠400毫克",Mosflow Film Coated Tablets 400mg,1,noon,,F1,no_meal,,digital
+mock_labels/F1_09.png,mock_digital,F1_09,1,"""大豐""咳必定錠20毫克","COUGH-PIDINE TABLETS 20MG ""T.F.""",1,,,F1,prn,,digital
+mock_labels/F1_10.png,mock_digital,F1_10,1,"""正和"" 袪脂優錠 160 毫克","FENOLIP-U TABLETS 160MG ""C.H.""",,evening,after,F1,half,,digital
+mock_labels/F1_11.png,mock_digital,F1_11,1,敏樂錠５公絲〝井田〞,"MINRO TABLETS 5MG ""CHINTENG""",2,morning;noon;evening,before,F1,three_meals,,digital
+mock_labels/F1_12.png,mock_digital,F1_12,1,立克癌 膠囊 150 毫克,Zykadia capsules 150 mg,1,morning;noon;evening,after,F1,explicit,,digital
+mock_labels/F2_01.png,mock_digital,F2_01,1,“福元”賽孚樂錠４毫克,"CYPRO TABLETS 4MG ""F.Y.""",,morning;evening,before,F2,half,,digital
+mock_labels/F2_02.png,mock_digital,F2_02,1,銳虎持續性藥效錠15毫克,RINVOQ Extended-Release Tablets 15 mg,1,morning;noon,,F2,no_meal,,digital
+mock_labels/F2_03.png,mock_digital,F2_03,1,喜博欣膜衣錠250毫克,Ciprogen F.C. Tablets 250mg,1,,after,F2,freq_only,,digital
+mock_labels/F2_04.png,mock_digital,F2_04,1,中化利平順膜衣錠5毫克,Solinacin F.C. Tablets 5mg,1,,,F2,prn,,digital
+mock_labels/F2_05.png,mock_digital,F2_05,1,顛痛停膠囊劑75毫克,Pregabalina Kern Pharma 75mg Capsule,1,evening,before,F2,explicit,,digital
+mock_labels/F2_06.png,mock_digital,F2_06,1,伯力黴素微粒膠囊50公絲,BORY MYCIN PELLET-FILLED CAPSULES 50MG,1,,before,F2,freq_only,,digital
+mock_labels/F2_07.png,mock_digital,F2_07,1,"""大豐""伊痛凝膠100毫克/公克","YI TON GEL 100MG/GM ""T.F.""",2,morning,,F2,no_meal,,digital
+mock_labels/F2_08.png,mock_digital,F2_08,1,安保添能膜衣錠300毫克,Apo-Tenofovir F.C. Tablets 300mg,1,morning;noon,before,F2,explicit,,digital
+mock_labels/F2_09.png,mock_digital,F2_09,1,"""信東"" 來特平錠１００毫克",Zapine Tablets 100mg,1,morning;noon;evening,before,F2,three_meals,,digital
+mock_labels/F2_10.png,mock_digital,F2_10,1,憂解膜衣錠５０毫克,YOU-JET  F.C. TABLETS 50MG,1,morning;noon;evening,after,F2,explicit,,digital
+mock_labels/F2_11.png,mock_digital,F2_11,1,心壓妥錠80毫克,Telmisa Tablets 80mg,1,noon,after,F2,explicit,,digital
+mock_labels/F2_12.png,mock_digital,F2_12,1,瑰樂平膜衣錠25毫克,Quepine F.C. Tablet 25mg,2,morning;noon;evening,before,F2,three_meals,,digital
+mock_labels/F3_01.png,mock_digital,F3_01,1,"""柏理"" 信美寧膠囊150毫克",Silima Capsules 150mg “Pine Lawer”,1,morning;bedtime,,F3,no_meal,,digital
+mock_labels/F3_02.png,mock_digital,F3_02,1,"""杏輝""剋伏膠囊20毫克","Golfer Capsules 20mg ""Sinphar""",1,,before,F3,freq_only,,digital
+mock_labels/F3_03.png,mock_digital,F3_03,1,名佳平膜衣錠10毫克,Micapine F.C. Tablets 10mg,1,,,F3,prn,,digital
+mock_labels/F3_04.png,mock_digital,F3_04,1,佐能安膜衣錠100毫克,Zonegran Film-coated Tablets 100 mg,,morning;noon,before,F3,half,,digital
+mock_labels/F3_05.png,mock_digital,F3_05,1,健得靜持續性藥效錠1.0毫克,GENDERGIN-SR TABLET 1.0MG,1,evening;bedtime,after,F3,explicit,,digital
+mock_labels/F3_06.png,mock_digital,F3_06,1,安林錠０．２５公絲（阿若南）,ARRING TABLETS 0.25MG (TRIAZOLAM),1,morning;noon;evening,after,F3,three_meals,,digital
+mock_labels/F3_07.png,mock_digital,F3_07,1,千憂解 30毫克,CYMBALTA 30MG,1,,before,F3,freq_only,,digital
+mock_labels/F3_08.png,mock_digital,F3_08,1,"""明德"" 美舒痛膜衣錠500公絲","MEXTON F.C. TABLETS 500MG ""MEIDER",1,noon,after,F3,explicit,,digital
+mock_labels/F3_09.png,mock_digital,F3_09,1,挺立壯膜衣錠5毫克,Taden F.C. Tablets 5mg,1,evening,after,F3,explicit,,digital
+mock_labels/F3_10.png,mock_digital,F3_10,1,治干佳膜衣錠300毫克,Virclean F.C. Tablets 300mg,2,morning;noon;evening;bedtime,after,F3,explicit,,digital
+mock_labels/F3_11.png,mock_digital,F3_11,1,"""嘉林"" 快克敏錠5毫克","QUITAZINE TABLETS 5MG ""C.L.""",1,morning;noon;evening,before,F3,three_meals,,digital
+mock_labels/F3_12.png,mock_digital,F3_12,1,“優生”速克糖錠 2 毫克,Supernide Tablets 2mg ”YuSheng”,1,morning;bedtime,,F3,no_meal,,digital
+mock_labels/F4_01.png,mock_digital,F4_01,1,,"TOPIMO TABLETS 2MG ""S.C."" (PIMOZIDE) ",1,morning;bedtime,,F4,no_meal,,digital
+mock_labels/F4_01.png,mock_digital,F4_01,2,,"EUMI TABLETS 100MG ""H.S."" (TRIMETHOPRIM)",2,morning;noon;evening,after,F4,explicit,,digital
+mock_labels/F4_01.png,mock_digital,F4_01,3,,Mirzapine F.C. Tablets 30mg(Mirtazapine),1,,before,F4,freq_only,,digital
+mock_labels/F4_01.png,mock_digital,F4_01,4,,MELICAM TABLETS 15MG (MELOXICAM),1,bedtime,,F4,explicit,,digital
+mock_labels/F4_01.png,mock_digital,F4_01,5,,"LITON TABLETS (ACETAMINOPHEN) ""TAI YU"" 300mg",1,morning;evening,,F4,no_meal,,digital
+mock_labels/F4_02.png,mock_digital,F4_02,1,,Glimaryl Tablets 4mg (Glimepiride),1,morning;noon,after,F4,explicit,,digital
+mock_labels/F4_02.png,mock_digital,F4_02,2,,"HOPAN TABLETS 10MG ""KOJAR"" (HALOPERIDOL)",2,morning;noon;evening,before,F4,three_meals,,digital
+mock_labels/F4_02.png,mock_digital,F4_02,3,,SPITERIN F.C. TABLETS 2MG (RISPERIDONE),1,morning;noon;evening,before,F4,three_meals,,digital
+mock_labels/F4_02.png,mock_digital,F4_02,4,,"SWEGA TABLETS 400MG (CIMETIDINE) ""H.S.""",1,,,F4,prn,,digital
+mock_labels/F4_02.png,mock_digital,F4_02,5,,DIAMIN TABLETS 80MG (GLICLAZIDE),1,bedtime,,F4,explicit,,digital
+mock_labels/F4_03.png,mock_digital,F4_03,1,,Irbecard 300 (Irbesartan Tablets 300mg),1,noon,after,F4,explicit,,digital
+mock_labels/F4_03.png,mock_digital,F4_03,2,,LELIMIDE 25 (Lenalidomide Capsules 25mg),1,,after,F4,freq_only,,digital
+mock_labels/F4_03.png,mock_digital,F4_03,3,,Zydalis 5 (Tadalafil Tablets USP 5mg),1,evening,,F4,no_meal,,digital
+mock_labels/F4_03.png,mock_digital,F4_03,4,,"KEFEN TABLETS 1MG (KETOTIFEN) ""H.S""",2,morning;noon;evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_04.png,mock_digital,F4_04,1,,LAMTA TABLETS 50MG (LAMOTRIGINE),1,morning;noon;evening;bedtime,,F4,no_meal,,digital
+mock_labels/F4_04.png,mock_digital,F4_04,2,,Levin-500 (Levofloxacin Tablets 500mg),1,,,F4,prn,,digital
+mock_labels/F4_04.png,mock_digital,F4_04,3,,TADAFIL 5 (Tadalafil Tablets USP 5mg),2,evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_04.png,mock_digital,F4_04,4,,Diamin MR Tablets 30mg (Gliclazide),1,morning;evening,,F4,no_meal,,digital
+mock_labels/F4_05.png,mock_digital,F4_05,1,,"LIHO TROCHE 2MG (CETYLPYRIDINIUM) ""H.S.""",1,morning;bedtime,before,F4,explicit,,digital
+mock_labels/F4_05.png,mock_digital,F4_05,2,,BININ-U TABLETS 5MG (HALOPERIDOL),1,morning;noon;evening;bedtime,,F4,no_meal,,digital
+mock_labels/F4_05.png,mock_digital,F4_05,3,,BENZON TABLETS 50MG (BENZBROMARONE),1,,after,F4,freq_only,,digital
+mock_labels/F4_05.png,mock_digital,F4_05,4,,EACO TABLETS 30MG (DEXTROMETHORPHAN),,morning,after,F4,half,,digital
+mock_labels/F4_06.png,mock_digital,F4_06,1,,LOPID CAPSULES 300MG (GEMFIBROZIL),2,morning;noon;evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_06.png,mock_digital,F4_06,2,,DOMPER TABLETS 10MG (DOMPERIDONE),1,evening;bedtime,before,F4,explicit,,digital
+mock_labels/F4_06.png,mock_digital,F4_06,3,,LOZUTIN TABLETS 20MG (LOVASTATIN),1,morning,after,F4,explicit,,digital
+mock_labels/F4_06.png,mock_digital,F4_06,4,,GEMBIT CAPSULES 300MG (GEMFIBROZIL),1,morning;noon;evening,before,F4,three_meals,,digital
+mock_labels/F4_07.png,mock_digital,F4_07,1,,"AZU TABLETS 2 MG ""CHEN TA"" (AZULENE)",1,noon,,F4,no_meal,,digital
+mock_labels/F4_07.png,mock_digital,F4_07,2,,TADAFIL 10 (Tadalafil Tablets USP 10mg),1,,,F4,prn,,digital
+mock_labels/F4_07.png,mock_digital,F4_07,3,,"IMOLEX TABLETS 2MG ""SINPHAR""(LOPERAMIDE)",1,evening;bedtime,,F4,no_meal,,digital
+mock_labels/F4_07.png,mock_digital,F4_07,4,,UPTRAVI (CM) film-coated tablets 600 mcg,1,,before,F4,freq_only,,digital
+mock_labels/F4_07.png,mock_digital,F4_07,5,,CETIZINE F.C. TABLET 10MG (CETIRIZINE),,morning;bedtime,before,F4,half,,digital
+mock_labels/F4_08.png,mock_digital,F4_08,1,,EMETROL TABLET 10MG (DOMPERIDONE) ,1,evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_08.png,mock_digital,F4_08,2,,Taigexyn Capsule 250mg (Nemonoxacin),2,morning;noon;evening,after,F4,three_meals,,digital
+mock_labels/F4_08.png,mock_digital,F4_08,3,,Monte-H 10 (Montelukast Tablets 10mg),1,morning;noon;evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_09.png,mock_digital,F4_09,1,,GLUSAFE TABLETS 2MG (GLIMEPIRIDE),1,morning;noon;evening,after,F4,three_meals,,digital
+mock_labels/F4_09.png,mock_digital,F4_09,2,,PROSCAR (FINASTERIDE) 5MG TABLET,1,morning;noon;evening,after,F4,three_meals,,digital
+mock_labels/F4_09.png,mock_digital,F4_09,3,,U-CAL TABLETS 500MG (CALCIUM CARBONATE),1,morning;noon;evening;bedtime,before,F4,explicit,,digital
+mock_labels/F4_09.png,mock_digital,F4_09,4,,Evoxac (cevimeline HCl) Capsules 30mg,1,,before,F4,freq_only,,digital
+mock_labels/F4_09.png,mock_digital,F4_09,5,,Risdone Tablets 2mg (Risperidone),1,morning;noon;evening,before,F4,three_meals,,digital
+mock_labels/F4_10.png,mock_digital,F4_10,1,,UPTRAVI (CM) film-coated tablets 200 mcg,2,noon,,F4,no_meal,,digital
+mock_labels/F4_10.png,mock_digital,F4_10,2,,Zyrova 20 (Rosuvastatin Tablets 20mg),,morning;evening,after,F4,half,,digital
+mock_labels/F4_10.png,mock_digital,F4_10,3,,SPITERIN F.C. Tablets 3mg (Risperidone),,bedtime,,F4,half,,digital
+mock_labels/F4_10.png,mock_digital,F4_10,4,,POTARLON TABLETS 250MG (MEFENAMIC ACID),1,morning;noon,after,F4,explicit,,digital
+mock_labels/F4_10.png,mock_digital,F4_10,5,,"RESCO TABLETS 20MG (EPRAZINONE) ""GENTLE""",,morning;noon,after,F4,half,,digital
+mock_labels/F4_11.png,mock_digital,F4_11,1,,Febuton F.C. Tablets 80mg (Febuxostat),1,morning;noon;evening;bedtime,after,F4,explicit,,digital
+mock_labels/F4_11.png,mock_digital,F4_11,2,,Diabetmin Tablet 500mg (F/Coated),1,,before,F4,freq_only,,digital
+mock_labels/F4_11.png,mock_digital,F4_11,3,,FOCUS CAPSULES 10MG (PIROXICAM),2,,after,F4,freq_only,,digital
+mock_labels/F4_12.png,mock_digital,F4_12,1,,"SUNLING TABLETS 2MG (SALBUTAMOL)""KOJAR""",2,morning;noon,after,F4,explicit,,digital
+mock_labels/F4_12.png,mock_digital,F4_12,2,,U-CHU APRAZO TABLETS 0.5MG (ALPRAZOLAM),,morning;noon,after,F4,half,,digital
+mock_labels/F4_12.png,mock_digital,F4_12,3,,Nucoxia 60 (Etoricoxib Tablets 60mg),1,evening;bedtime,before,F4,explicit,,digital
+mock_labels/F5_01.png,mock_digital,F5_01,1,易寧優錠2毫克（哈羅嗶利杜）,BININ-U TABLETS 2MG (HALOPERIDOL),1,,,F5,freq_only,both,digital
+mock_labels/F5_02.png,mock_digital,F5_02,1,立妥適膜衣錠,Linetero (Linezolid Tablets 600mg),1,,,F5,prn,text,digital
+mock_labels/F5_03.png,mock_digital,F5_03,1,滴必克錠５００公絲（梯尼達諾）,TIBICAN TABLETS 500MG (TINIDAZOLE),2,,before,F5,freq_only,text,digital
+mock_labels/F5_04.png,mock_digital,F5_04,1,Ｒ律靜膠囊１０公絲（歐拉）,LUTIN R CAPSULES 10MG (OXAZOLAM),1,morning;noon;evening,after,F5,three_meals,symbols,digital
+mock_labels/F5_05.png,mock_digital,F5_05,1,痛定膜衣錠30毫克(尼夫平),CAPAIN F.C. TABLETS 30MG (NEFOPAM),1,morning;noon;evening;bedtime,after,F5,explicit,symbols,digital
+mock_labels/F5_06.png,mock_digital,F5_06,1,愛絡舒錠２００毫克（美非歐隆）,ASLEX TABLETS 200MG (MEPHENOXALONE),1,evening,after,F5,explicit,symbols,digital
+mock_labels/F5_07.png,mock_digital,F5_07,1,“信東”欣胃定錠200毫克,"CIMEDIN TABLETS 200MG (CIMETIDINE) ""TBC""",1,evening,,F5,no_meal,symbols,digital
+mock_labels/F5_08.png,mock_digital,F5_08,1,克喘芬錠１公絲（可多替芬）,"KETIFEN TABLETS 1MG (KETOTIFEN) ""H.S.""",1,morning;noon;evening,after,F5,explicit,both,digital
+mock_labels/F5_09.png,mock_digital,F5_09,1,骨敏捷(R)錠15毫克(希臘廠),Mobic (R) Tablets 15mg,1,morning;noon;evening,before,F5,three_meals,both,digital
+mock_labels/F5_10.png,mock_digital,F5_10,1,"""信東"" 脂樂潔錠10毫克",PRATIN TABLETS 10MG (PRAVASTATIN SODIUM),1,morning;noon,after,F5,explicit,both,digital
+mock_labels/F5_11.png,mock_digital,F5_11,1,速鎮錠10毫克（貝可芬）,"BACONE TABLETS 10MG ""H.S."" (BACLOFEN)",2,evening;bedtime,,F5,no_meal,text,digital
+mock_labels/F5_12.png,mock_digital,F5_12,1,英智錠１００公絲（阿曼他定）,ENZIL TABLETS 100MG (AMANTADINE),,morning;noon;evening,before,F5,half,text,digital
+mock_labels/F6_01.png,mock_digital,F6_01,1,完疲痠痛膠囊20毫克（匹洛卡）,TORICAM CAPSULES 20MG (PIROXICAM),1,evening;bedtime,,F6,no_meal,,digital
+mock_labels/F6_02.png,mock_digital,F6_02,1,意妥明錠,Etumine Tablets 40mg (Clotiapine),1,,,F6,prn,,digital
+mock_labels/F6_03.png,mock_digital,F6_03,1,敵疱治錠４００公絲（艾可賽威）,ACYLETE TABLETS 400MG (ACYCLOVIR),,morning;noon;evening;bedtime,before,F6,half,,digital
+mock_labels/F6_04.png,mock_digital,F6_04,1,豪樂錠５００毫克（二甲二脈）,VOLV TABLETS 500MG (METFORMIN),2,noon,,F6,no_meal,,digital
+mock_labels/F6_05.png,mock_digital,F6_05,1,樂通腸溶糖衣錠5毫克,Dolton E.S.C. Tablets 5mg(Bisacodyl),1,bedtime,,F6,explicit,,digital
+mock_labels/F6_06.png,mock_digital,F6_06,1,安克疼錠３０公絲（尼夫平）,"ANOPAIN TABLETS 30MG (NEFOPAM) ""GENTLE""",1,morning;bedtime,before,F6,explicit,,digital
+mock_labels/F6_07.png,mock_digital,F6_07,1,達多幫錠５公絲（奧斯必得寧）,DITROPAN TABLETS 5MG (OXYBUTYNIN),1,morning;bedtime,after,F6,explicit,,digital
+mock_labels/F6_08.png,mock_digital,F6_08,1,"""信東"" 利爾錠膜衣錠１５０公絲","RANIDINE F.C.TAB. (RANITIDINE) ""S.T."" 150mg",2,,before,F6,freq_only,,digital
+mock_labels/F6_09.png,mock_digital,F6_09,1,可諾拉膜衣錠20毫克,CAROZA 20 (Rosuvastatin Tablets 20 mg),2,,,F6,freq_only,,digital
+mock_labels/F6_10.png,mock_digital,F6_10,1,諾怡錠５毫克（安脈狄平）,NOBAR TABLETS 5MG  (AMLODIPINE BESYLATE),2,morning;noon;evening,before,F6,three_meals,,digital
+mock_labels/F6_11.png,mock_digital,F6_11,1,可諾拉膜衣錠10毫克,CAROZA 10 (Rosuvastatin Tablets 10 mg),1,noon,after,F6,explicit,,digital
+mock_labels/F6_12.png,mock_digital,F6_12,1,唯隔糖錠50毫克,VILGLAD (Vildagliptin Tablets 50 mg),1,morning;noon;evening,before,F6,three_meals,,digital
+mock_labels/F7_01.png,mock_digital,F7_01,1,美爾胰膜衣錠 2/500 毫克,Amaryl M Film-coated Tablets 2/500mg,1,morning;evening,,F7,no_meal,symbols,digital
+mock_labels/F7_02.png,mock_digital,F7_02,1,蓋抹滅清毒膠囊200毫克,Norit Capsules 200mg,2,,after,F7,freq_only,both,digital
+mock_labels/F7_03.png,mock_digital,F7_03,1,"""國嘉""利疱舒錠200毫克","Lipaoshu Tablets 200mg ""KOJAR""",1,morning;noon;evening,before,F7,three_meals,symbols,digital
+mock_labels/F7_04.png,mock_digital,F7_04,1,美克糖錠500毫克,ANKOMIN TABLETS 500MG,1,morning;bedtime,before,F7,explicit,symbols,digital
+mock_labels/F7_05.png,mock_digital,F7_05,1,倍理通持續性藥效錠6毫克,Berydone Extended-Release Tablets 6mg,1,morning;noon,after,F7,explicit,symbols,digital
+mock_labels/F7_06.png,mock_digital,F7_06,1,"""永勝"" 敏福錠５公絲","MINO TABLETS 5MG ""EVEREST""",1,morning;bedtime,,F7,no_meal,both,digital
+mock_labels/F7_07.png,mock_digital,F7_07,1,黛恩朵錠2毫克,Diendo Tablets 2 mg,1,morning;noon;evening,before,F7,explicit,both,digital
+mock_labels/F7_08.png,mock_digital,F7_08,1,"""永信""恩舒邁錠250毫克","Ansumycin Tablets 250mg ""Yung Shin""",,morning;bedtime,after,F7,half,both,digital
+mock_labels/F7_09.png,mock_digital,F7_09,1,敏帝膜衣錠180毫克,Alledine F.C. Tablets 180mg,1,morning;noon;evening,before,F7,three_meals,text,digital
+mock_labels/F7_10.png,mock_digital,F7_10,1,柏那膜衣錠10毫克,VENA F.C. TABLETS 10mg,1,,,F7,prn,text,digital
+mock_labels/F7_11.png,mock_digital,F7_11,1,"""正和"" 驅糖樂持續錠500毫克","C.T.L. XR Tablets 500mg ""C.H.""",1,,after,F7,freq_only,text,digital
+mock_labels/F7_12.png,mock_digital,F7_12,1,津普速 口溶錠5毫克,ZYPREXA ZYDIS 5MG ORODISPERSIBLE TABLETS,2,evening,before,F7,explicit,text,digital

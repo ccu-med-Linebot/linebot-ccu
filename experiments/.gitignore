@@ -1,0 +1,8 @@
+data/photos/
+data/mock_labels/
+prototypes/samples/
+results/raw/
+data/web_candidates/**/*.pdf
+data/web_candidates/**/*.jpg
+data/web_candidates/**/*.png
+__pycache__/

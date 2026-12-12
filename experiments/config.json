@@ -1,0 +1,9 @@
+{
+  "gemini_model": "gemini-3.5-flash-lite",
+  "tesseract_runs": 3,
+  "pair_threshold": 50,
+  "text_found_threshold": 90,
+  "seed": 2026,
+  "labels_per_format": 12,
+  "n_groups": 12
+}
