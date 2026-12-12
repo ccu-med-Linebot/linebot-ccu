@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>藥袋辨識</title>
+<style>body{font:17px system-ui;color:#173236;background:#f6f8f7;max-width:1100px;margin:5vh auto;padding:16px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}section{background:white;padding:20px;border-radius:10px}img{max-width:100%;max-height:65vh}label,input,button{display:block;margin:8px 0}button{font:inherit;padding:8px 20px}dt{color:#456963}dd{margin:0 0 10px;font-weight:600}@media(max-width:700px){main{grid-template-columns:1fr}}</style>
+<h1>藥袋辨識 · v7</h1><main><section><form id="upload"><label>病人代號<input name="patient_id" required value="demo001"></label><label>上傳已遮蔽個資的藥袋照片<input name="photo" type="file" required accept="image/png,image/jpeg,image/webp"></label><img id="photoPreview" alt=""><button id="go">辨識藥袋並儲存草稿</button></form></section><section><h2>辨識結果（請與原藥袋核對）</h2><p id="statusText" role="status"></p><div id="results"></div></section></main>
+<script>
+const form=document.querySelector('form'), file=form.elements.photo, out=document.querySelector('#results'), statusText=document.querySelector('#statusText');
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+let imageUrl;
+file.onchange=()=>{out.replaceChildren();statusText.textContent='';if(imageUrl)URL.revokeObjectURL(imageUrl);if(file.files[0])photoPreview.src=imageUrl=URL.createObjectURL(file.files[0]);else photoPreview.removeAttribute('src')};
+form.onsubmit=async event=>{
+ event.preventDefault();out.replaceChildren();go.disabled=true;file.disabled=false;const payload=new FormData(form);file.disabled=true;statusText.textContent='正在辨識藥袋…';
+ try{
+ const mode=await (await fetch('/api/status/f1')).json();
+ if(mode.bag_reader==='demo')throw Error('請關閉示範模式後重新啟動');
+ const response=await fetch('/api/schedule/extract',{method:'POST',body:payload}),data=await response.json();
+ if(response.status===422 && typeof data.detail?.ocr_text==='string'){
+   statusText.textContent='已辨識文字，但無法確認藥品與用法的對應關係。尚未儲存草稿。';
+   const panel=add(out,'details',''); add(panel,'summary','查看 OCR 辨識原文');
+   const raw=add(panel,'pre',data.detail.ocr_text);
+   raw.style.whiteSpace='pre-wrap';
+   if(data.detail.gemini_reason)add(out,'p','Gemini: '+data.detail.gemini_reason);
+   return;
+ }
+ if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'請檢查照片與病人代號');
+ statusText.textContent='草稿已儲存 · '+data.schedule_id+' · 待家屬核對';
+ for(const drug of data.drugs){
+ const prefix=drug.drug_id+': ', notes=data.flags.filter(f=>f.startsWith(prefix)).map(f=>f.slice(prefix.length));
+ const freq=notes.find(n=>/^printed daily frequency: [0-9]+$/.test(n));
+ const list=add(out,'dl','');
+ for(const [key,value] of [['藥品名稱',drug.name],['每次用量',drug.pills_per_dose == null ? null : drug.pills_per_dose+' 顆'],['每日次數',freq ? freq.split(': ')[1]+' 次' : null],['與用餐的關係',({before:'飯前',after:'飯後',none:'不受用餐時間限制'})[drug.meal]]]){add(list,'dt',key);add(list,'dd',value??'未標示或無法辨識')}
+ const warnings={
+ 'strength missing or unclear':'藥品含量不明，請核對。',
+ 'quantity per dose missing or invalid':'每次用量不明，請核對。',
+ 'meal timing missing or unclear':'飯前或飯後未標示或不明。',
+ 'fixed time slots missing or unclear':'服藥時段未標示或不明。',
+ 'daily frequency requires review':'請核對每日服用次數。',
+ 'frequency conflicts with printed slots':'每日次數與服藥時段不一致。',
+ 'frequency alone does not identify a time slot':'僅標示次數，無法確定時段。',
+ 'fractional or complex directions: review printed instructions':'有分次、分量或複雜用法，請核對原文。',
+ 'as needed: confirm directions before scheduling':'需要時使用，請確認後再安排。',
+ 'name not in TFDA lookup':'在 TFDA 對照資料中找不到此藥名。',
+ 'several TFDA products match this name, check manually':'此名稱對應多項藥品，請人工確認。',
+ 'conflicting quantities in the printed directions':'用量標示不一致。',
+ 'conflicting meal timing':'用餐時間標示不一致。'
+ };
+ for(const note of notes.filter(n=>n!==freq)){
+   if(note.startsWith('printed: '))add(out,'p','藥袋原文：'+note.slice(9));
+   else if(note.startsWith('OCR 補讀') || note.startsWith('OCR 與'))add(out,'p',note);
+   else if(note.startsWith('OCR'))add(out,'p','文字辨識結果，請逐項核對原藥袋。');
+   else if(warnings[note])add(out,'p',warnings[note]);
+   else {const details=add(out,'details','');add(details,'summary','此項資料需核對（查看原始提示）');add(details,'p',note)}
+ }
+ }
+ }catch(e){statusText.textContent='辨識失敗 · '+e.message}finally{go.disabled=false;file.disabled=false}
+};
+</script></html>
