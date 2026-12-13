@@ -3,7 +3,7 @@
 Agreed 2026-12-13 after an 8-stage methods review. Decisions and their reasons are listed in `DECISIONS.md`.
 
 ## 1. Question
-On mock medicine-bag labels that reproduce 7 real Taiwanese bag layouts, how do the app's vision-language model reader (Gemini) and traditional OCR (Tesseract, with the app's parser and with a layout-free baseline) differ in
+On mock medicine-bag labels that reproduce 7 real Taiwanese bag layouts, how do the app's vision-language model reader (Gemini) and traditional OCR (Tesseract with a layout-free rule extractor) differ in
 
 - **field-level accuracy**, especially confidently wrong times and doses;
 - **processing time**, plus practical cost (free plan) and privacy;
@@ -18,7 +18,7 @@ and does the difference hold on phone photos of the same labels?
 | Method | Description |
 |---|---|
 | `gemini` | `f1_prepare.vlm._gemini`, Sam's prompt, model `gemini-3.5-flash-lite`, unchanged |
-| `tesseract` | `f1_prepare.ocr_fallback.read_ocr`: Tesseract + Sam's layout parser, unchanged |
+| *(not scored)* | `tesseract`: Tesseract + Sam's layout parser. Still run, because its OCR text feeds `tesseract_base`; dropped from scoring by deviation #28 |
 | `tesseract_base` | Layout-free baseline: the same Tesseract text, Sam's own word rules for dose / meal / times without the layout check, names found by anchor words only (no drug dictionary) |
 | `combined` | The app's real path: Gemini, then Tesseract gap-filling or full fallback (`vlm.extract_drugs` logic, rebuilt offline) |
 
@@ -67,8 +67,8 @@ and does the difference hold on phone photos of the same labels?
 | Item | Choice |
 |---|---|
 | Data | 122 digital drugs |
-| Comparisons | `gemini` vs `tesseract`, and `gemini` vs `tesseract_base` |
-| Test | Exact McNemar test per comparison, Holm-corrected at α = 0.05 |
+| Comparison | `gemini` vs `tesseract_base` (one comparison; deviation #28) |
+| Test | Exact McNemar test at α = 0.05 (Holm over one comparison = unchanged p) |
 | Effect size | Paired difference in % with a 95 % cluster-bootstrap interval (resampling images; 10,000 resamples; seed 2026) |
 | Errors and crashes | Count as not correct |
 | Decision rule | "Gemini is better" only if Holm-adjusted p < 0.05 **and** the interval excludes 0; otherwise "no detectable difference" (never "equal") |
@@ -100,7 +100,7 @@ The 95 % Wilson interval at 80 % observed is 72–86 % for n = 122, 59–94 % fo
 
 ## 7. Threats, ranked
 1. Mock labels are not real bags (external).
-2. "Traditional OCR" means these two implementations (construct).
+2. "Traditional OCR" means one implementation: Tesseract + simple word rules (construct).
 3. Small, clustered sample with many breakdowns (statistical).
 4. Photos passed through PDF compression and were rotated upright, so the photo check mixes camera and compression and does not test orientation (internal / ecological).
 5. Lab vs app: no caregiver review, unknown LINE processing (ecological).

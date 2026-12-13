@@ -2,6 +2,12 @@
 
 Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest first.
 
+## 2026-12-14: after the freeze
+
+| # | Decision | Reason |
+|---|---|---|
+| 28 | **Drop the `tesseract` method (Tesseract + Sam's layout parser) from scoring and reporting.** The primary test becomes one comparison: `gemini` vs `tesseract_base`, now simply called "Tesseract". The runner is unchanged (it still produces the OCR text the baseline needs); `combined` still uses Sam's parser, as the app does. Changed: `score.py` (`MAIN_METHODS`, `ALL_METHODS`, `COMPARATORS`, text-level input). User decision, logged as a post-freeze deviation | In the pilot, Sam's parser rejected all 7 layouts before reading any drug (even with the mock label ID removed), so it measures layout coverage, not OCR. It adds no information to an "LLM vs traditional OCR" comparison |
+
 ## 2026-12-13: pilot deviations (decided after the 7-label pilot, before the freeze)
 
 | # | Decision | Reason |

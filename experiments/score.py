@@ -21,8 +21,11 @@ if str(SAM) not in sys.path:
 from f1_prepare import check_fields, names, vlm
 
 RESULTS = ROOT / "experiments" / "results"
-MAIN_METHODS = ("gemini", "tesseract", "tesseract_base", "combined")
-ALL_METHODS = ("gemini", "tesseract", "tesseract_base", "combined", "gemini_r2", "gemini_r3")
+# Deviation #28 (2026-12-14): the `tesseract` method (Sam's layout parser) is no longer scored or reported.
+# Its raw JSONs are still loaded, only for their OCR text (text-level metric).
+MAIN_METHODS = ("gemini", "tesseract_base", "combined")
+ALL_METHODS = ("gemini", "tesseract_base", "combined", "gemini_r2", "gemini_r3")
+COMPARATORS = ("tesseract_base",)
 FIELDS = ("name", "pills_per_dose", "slots", "meal")
 SOURCES = ("mock_digital", "mock_photo", "group_photo", "web_photo")
 
@@ -679,7 +682,7 @@ PRIMARY_COLS = [
 
 def build_primary(drug_records: list[dict], seed: int) -> pd.DataFrame:
     items = []
-    for other in ("tesseract", "tesseract_base"):
+    for other in COMPARATORS:
         res = _paired_comparison(drug_records, "gemini", other, "raw", "mock_digital", seed=seed)
         if res is not None:
             items.append(res)
@@ -705,7 +708,7 @@ def build_sensitivity(
 
     def add_check(name: str, recs: list[dict], gem_name: str = "gemini", stage: str = "raw", pred_fn=None):
         items = []
-        for other in ("tesseract", "tesseract_base"):
+        for other in COMPARATORS:
             res = _paired_comparison(recs, gem_name, other, stage, "mock_digital", pred_fn=pred_fn, seed=seed)
             if res is not None:
                 items.append(res)
@@ -880,13 +883,14 @@ def main():
     img_set = set(gt_by_img.keys())
     raw_by_method = {m: load_raw_results(m, img_set) for m in ALL_METHODS}
     raw_by_method = {m: v for m, v in raw_by_method.items() if v}
+    tess_text_raw = load_raw_results("tesseract", img_set)  # OCR text only (deviation #28)
 
     per_field_rows, drug_records, image_records = evaluate_dataset(gt_by_img, raw_by_method, pair_threshold)
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(per_field_rows).to_csv(RESULTS / "per_field.csv", index=False, encoding="utf-8")
     build_summary(drug_records, image_records).to_csv(RESULTS / "summary.csv", index=False, encoding="utf-8")
-    build_text_level(gt_by_img, raw_by_method.get("tesseract", {}), drug_records, text_threshold).to_csv(
+    build_text_level(gt_by_img, tess_text_raw, drug_records, text_threshold).to_csv(
         RESULTS / "text_level.csv", index=False, encoding="utf-8"
     )
     build_breakdown(drug_records).to_csv(RESULTS / "breakdown.csv", index=False, encoding="utf-8")

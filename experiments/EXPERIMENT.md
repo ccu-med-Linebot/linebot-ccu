@@ -17,8 +17,7 @@ On mock medicine-bag labels that reproduce 7 real Taiwanese bag layouts, how do 
 | Method | What it is | Output |
 |---|---|---|
 | **Gemini** | Vision-language model (VLM): reads the image and answers directly in structured fields | JSON: one object per drug |
-| **Tesseract** | Classic OCR (optical character recognition) + Sam's rule-based parser that looks for fixed field labels, as shipped in the app | JSON: same fields |
-| **Tesseract-base** | Fair layout-free baseline: the same OCR text, Sam's own word rules for dose / meal / times without the layout check, names found by anchor words (藥名, 品名, Drug name …), no drug dictionary | JSON: same fields |
+| **Tesseract** (traditional OCR) | Classic OCR (optical character recognition) on the whole image, then a layout-free rule extractor: Sam's own word rules for dose / meal / times without his layout check, the same OCR text, Sam's own word rules for dose / meal / times without the layout check, names found by anchor words (藥名, 品名, Drug name …), no drug dictionary | JSON: same fields |
 | **Combined** | What the app actually does: Gemini first; Tesseract fills missing fields, or takes over completely if Gemini fails | JSON: same fields |
 
 All three return the same JSON fields per drug:
@@ -54,7 +53,7 @@ All three return the same JSON fields per drug:
 |---|---|
 | Name CER | Character error rate on the drug name: share of characters wrong (0 = perfect). Example: KOJAR read as K0JAR → 1 of 5 → 0.2 |
 | Recall / precision | Drugs found out of drugs on the bag / found drugs that really exist |
-| Tesseract text level | Does the drug name appear anywhere in Tesseract's raw OCR text? Separates OCR errors from parser errors |
+| Tesseract text level | Does the drug name appear anywhere in Tesseract's raw OCR text? Separates OCR reading errors from rule-extraction errors |
 | Processing time | Seconds per image: median and 90th percentile (the slowest 10 %) |
 
 Every percentage has a **95 % confidence interval** (Wilson method), because the test set is small.
@@ -66,7 +65,7 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 | Privacy | Gemini sends the photo to Google's cloud; Tesseract runs on the device (see 3.4b) |
 
 ### 1.5 Statistics
-- **Primary test:** on the 122 digital drugs, Gemini vs Tesseract and Gemini vs Tesseract-base, using the exact McNemar test (for paired yes/no results), Holm-corrected for 2 comparisons.
+- **Primary test:** on the 122 digital drugs, Gemini vs Tesseract (layout-free), using the exact McNemar test (for paired yes/no results). One comparison, so no multiple-testing correction is needed.
 - **Effect size:** difference in % with a 95 % cluster-bootstrap interval (resampling whole images, because an F4 bag holds up to 5 drugs).
 - **Decision rule:** "Gemini is better" only if the adjusted p < 0.05 **and** the interval excludes 0; otherwise "no detectable difference".
 - **Detectable size:** 80 % power to detect a gap of about 13–21 percentage points (simulated). Photos (17 drugs) and subgroups are descriptive only.
@@ -140,7 +139,7 @@ photos (13) + W7 ──► build_ground_truth.py ──► ground_truth.csv (98 
                                                     │
 run_eval.py: Gemini, Tesseract ──► JSON per image ──┤
 run_combined.py: Combined      ──► JSON per image ──┤
-run_baseline.py: Tesseract-base ─► JSON per image ──┤
+run_baseline.py: Tesseract     ─► JSON per image ──┤
                                                     ▼
                           score.py ──► tables (CSV) ──► figures.py / make_report.py
 ```
@@ -157,7 +156,6 @@ run_baseline.py: Tesseract-base ─► JSON per image ──┤
 |---|---|---|---|
 | Gemini | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 | Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
-| Tesseract-base | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 | Combined | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 
 **Primary test:**
@@ -165,16 +163,15 @@ run_baseline.py: Tesseract-base ─► JSON per image ──┤
 | Comparison | Difference [95 % CI] | Adjusted p | Decision |
 |---|---|---|---|
 | Gemini vs Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
-| Gemini vs Tesseract-base | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 
-Key-slide wording (fill in): *On 84 mock labels reproducing 7 real Taiwanese medicine-bag layouts, the app's Gemini reader extracted X % of drugs fully correctly [CI], compared with Y % for its Tesseract reader and Z % for a layout-free Tesseract baseline. The gap was largest on ⟨direction type⟩. These results describe the app's implementations on mock labels, not LLMs versus OCR in general.*
+Key-slide wording (fill in): *On 84 mock labels reproducing 7 real Taiwanese medicine-bag layouts, the app's Gemini reader extracted X % of drugs fully correctly [CI], compared with Y % for traditional OCR (Tesseract with rule-based extraction). The gap was largest on ⟨direction type⟩. These results describe the app's implementations on mock labels, not LLMs versus OCR in general.*
 
 Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
 
 ### 3.2 Where each method fails
 - By direction type: `results/figures/by_direction_type.png` ⟨TBD key finding⟩
 - By format: `results/figures/by_format.png` ⟨TBD⟩
-- Tesseract: OCR vs parser (`text_level.png`) ⟨TBD⟩
+- Tesseract: OCR reading vs rule extraction (`text_level.png`) ⟨TBD⟩
 
 ### 3.3 Digital vs photo (same 13 labels)
 ⟨TBD: change in fully correct % per method⟩
@@ -185,7 +182,6 @@ Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
 |---|---|---|
 | Gemini | ⟨TBD⟩ | ⟨TBD⟩ |
 | Tesseract | ⟨TBD⟩ | ⟨TBD⟩ |
-| Tesseract-base | ⟨TBD⟩ | ⟨TBD⟩ |
 | Combined | ⟨TBD⟩ | ⟨TBD⟩ |
 
 ### 3.4b Consistency, cost and privacy
@@ -206,8 +202,8 @@ Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): b
 - Mock labels are cleaner than real bags: no stamps, handwriting, stickers or fading.
 - Only 17 photo drugs and 1 real bag: the photo result is a check, not a precise score (80 % on 17 drugs means 59–94 %).
 - All photos were taken in `clear` conditions; tilt, dim light and glare are not tested. Photos were rotated upright, so sideways photos (which the app does not straighten) are not tested. They also passed through PDF compression, so the photo result reflects camera + compression.
-- "Traditional OCR" means these two implementations; a stronger OCR (e.g. PaddleOCR) could do better.
+- "Traditional OCR" means this one implementation (Tesseract + simple word rules); a stronger OCR (e.g. PaddleOCR) could do better.
 - The app's caregiver review step is not modelled, so real harm from wrong fields is probably lower than measured.
 - Gemini has no fixed temperature, so answers can vary between runs (measured on 26 images).
 - Gemini timing includes the network and depends on the time of day.
-- Sam's Tesseract parser expects specific field labels, so its structured accuracy mostly measures parser coverage; the text-level metric shows the OCR part separately.
+- The app's own Tesseract parser (which requires a fixed layout) is not scored: it rejected every pilot label before reading any drug, so it measures layout coverage, not OCR. It still runs inside the Combined method, as in the app.
