@@ -7,16 +7,16 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
-SAM = ROOT / "Sam_Function1_LINE_Bot"
+APP = ROOT / "LINE-Yao"
 DATA = ROOT / "experiments" / "data"
 
 
 def setup():
-    """Add Sam_Function1_LINE_Bot to sys.path, load its .env, and return config.json."""
-    sam_str = str(SAM)
-    if sam_str not in sys.path:
-        sys.path.insert(0, sam_str)
-    load_dotenv(SAM / ".env")
+    """Add LINE-Yao to sys.path, load its .env, and return config.json."""
+    app_str = str(APP)
+    if app_str not in sys.path:
+        sys.path.insert(0, app_str)
+    load_dotenv(APP / ".env")
     cfg_path = ROOT / "experiments" / "config.json"
     return json.loads(cfg_path.read_text(encoding="utf-8"))
 

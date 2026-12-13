@@ -1,6 +1,6 @@
 # Experiments: Gemini vs Tesseract for reading medicine bags
 
-This folder evaluates the two photo readers in `Sam_Function1_LINE_Bot`:
+This folder evaluates the two photo readers in `LINE-Yao`:
 
 | Method | What runs |
 |---|---|
@@ -10,7 +10,7 @@ This folder evaluates the two photo readers in `Sam_Function1_LINE_Bot`:
 
 All three are run on the same labelled test images. The results are the Accuracy, Time and Sample Results for the Computer Vision course report.
 
-Nothing in `Sam_Function1_LINE_Bot/` is changed. The scripts import its code as it is.
+Nothing in `LINE-Yao/` is changed. The scripts import its code as it is.
 
 ## What each reader returns
 
@@ -35,7 +35,7 @@ A value that is not printed on the bag must come back as `null`.
 | F6 | Cardinal Tien Hospital | 1 |
 | F7 | Clinic checkbox bag (pictogram row) | 1 |
 
-- **Drug names** come from the TFDA lookup in `Sam_Function1_LINE_Bot/f1_prepare/data/tfda_lookup.json`.
+- **Drug names** come from the TFDA lookup in `LINE-Yao/f1_prepare/data/tfda_lookup.json`.
 - **All patient, dose and contact data are synthetic.** People, addresses and phone numbers are masked (ＯＯ).
 - **Every label carries a red `MOCK LABEL – FOR TESTING ONLY` footer.**
 - **Same seed, same files.** The labels are fully reproducible from the seed in `config.json`.
@@ -72,25 +72,25 @@ Images, PDFs and raw results are kept out of Git (see `.gitignore`). The mock la
 
 ## Setup (Windows, PowerShell)
 
-1. Create the Python environment in `Sam_Function1_LINE_Bot`:
+1. Create the Python environment in `LINE-Yao`:
    ```powershell
-   cd Sam_Function1_LINE_Bot
+   cd LINE-Yao
    py -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt pandas matplotlib pytest
    ```
 2. Install Tesseract OCR 5 (UB Mannheim build) with the `chi_tra` and `eng` language data.
-3. Copy `Sam_Function1_LINE_Bot/.env.example` to `.env` and set:
+3. Copy `LINE-Yao/.env.example` to `.env` and set:
    - `GEMINI_API_KEY` (your own key, never shared or committed);
    - `TESSERACT_PATH` (full path to `tesseract.exe`).
 
-   Do not set `VLM=fixture`.
+   Do not set `VLM=fixture`. The same `.env` also holds the bot's LINE credentials. The experiments only use the two settings above.
 
 ## How to run
 
 From the repository root:
 
 ```powershell
-$py = "Sam_Function1_LINE_Bot\.venv\Scripts\python.exe"
+$py = "LINE-Yao\.venv\Scripts\python.exe"
 & $py experiments\generate_labels.py       # 84 labels, print_A4.pdf, mock_ground_truth.csv, groups.csv
 & $py experiments\build_ground_truth.py    # data/ground_truth.csv from labels + photos
 & $py experiments\check_ground_truth.py    # must print "OK: ..."
