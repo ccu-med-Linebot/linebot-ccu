@@ -6,3 +6,4 @@ data/web_candidates/**/*.jpg
 data/web_candidates/**/*.png
 __pycache__/
 data/fresh_labels/
+results/figures/samples/

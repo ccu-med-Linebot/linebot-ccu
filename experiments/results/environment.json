@@ -1,0 +1,11 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "cpu_count": 8,
+  "python": "3.14.3",
+  "tesseract_version": "tesseract v5.4.0.20240606",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "sam_commit": "042ad20d67aea5a8fc9df32e92754b13fcd0e925",
+  "git_head": "c6497a96f686d4e467a021409e2b52547577d9c7",
+  "date": "2026-12-14"
+}
