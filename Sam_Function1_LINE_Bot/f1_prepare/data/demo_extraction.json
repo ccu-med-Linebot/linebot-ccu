@@ -1,8 +1,0 @@
-{
-  "drugs": [
-    {"name": "Amlodipine Sandoz 5mg", "pills_per_dose": 1, "slots": ["morning"], "meal": "after", "color": "white", "shape": "oval"},
-    {"name": "Glucomine F.C. 500mg", "pills_per_dose": null, "slots": ["morning", "evening"], "meal": "after", "color": null, "shape": null},
-    {"name": "Omezol Cap. 20mg", "pills_per_dose": 1, "slots": ["morning"], "meal": "before", "color": "orange", "shape": "capsule"},
-    {"name": "降壓寧錠 10mg", "pills_per_dose": 1, "slots": null, "meal": null, "color": "yellow", "shape": "round"}
-  ]
-}

@@ -939,7 +939,7 @@ def main():
     per_fmt = args.per_format
     n_groups = cfg["n_groups"]
 
-    tfda_path = root_dir / "Sam_Function1_LINE_Bot" / "f1_prepare" / "data" / "tfda_lookup.json"
+    tfda_path = root_dir / "LINE-Yao" / "f1_prepare" / "data" / "tfda_lookup.json"
     out_dir = exp_dir / "data" / "mock_labels"
     out_dir.mkdir(parents=True, exist_ok=True)
 

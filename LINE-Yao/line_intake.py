@@ -1,71 +1,53 @@
-"""Private caregiver input for the LINE reminder demo."""
+"""Caregiver input: read a prescription, check it one row at a time, approve it, set reminder times."""
 
-from line_editor import GuidedEditor
-from line_menu import SLOT_LABELS, TILES, card, message_action, quick_replies, text_line
-
+import json
 import logging
 import re
-from contextlib import closing
-from io import BytesIO
 from datetime import datetime, time, timedelta, timezone
-import json
 
 import httpx
-from PIL import Image, ImageOps
 from pydantic import ValidationError
 
 from contract.schema import SLOTS, Schedule
-from f1_prepare import prepare, vlm
+from f1_prepare import prepare, tfda_photos, vlm
 from f1_prepare.api import MAX_PHOTO_BYTES, get_lookup
+from f1_prepare.images import thumbnail
 from f1_prepare.ocr_fallback import LayoutReview
+from line_editor import GuidedEditor, edit_button
+from line_menu import SLOT_LABELS, TILES, card, message_action, quick_replies, text_line
 
 log = logging.getLogger(__name__)
-MAX_MEDICINES = 3
+MAX_MEDICINES = 10
+WARN = "#87490B"
+MUTED = "#42635D"
 HELP = (
     "照顧者指令\n/label：上傳藥袋或處方照片\n"
-    "/review：查看目前的草稿\n/pill d1：上傳第 1 項藥品的參考照片\n"
+    "/review：逐項核對草稿\n/row 2：查看第 2 項\n/pill-draft d1：為 d1 拍攝藥品照片\n"
     "/edit d1 | 藥名 | 每次數量 | morning,noon | after\n"
     "時段：morning、noon、evening、bedtime；飯前／飯後：before、after、none。\n"
     "/remove d1：從草稿移除誤讀項目"
 )
 HELP_EN = (
     "Caregiver commands\n/label — upload a prescription photo\n"
-    "/review — view the draft\n/pill d1 — add a reference photo for item d1\n"
+    "/review — check the draft row by row\n/row 2 — show row 2\n/pill-draft d1 — take a photo for item d1\n"
     "/edit d1 | Medication name | 1 | morning,noon | after\n"
     "Times: morning, noon, evening, bedtime. Meals: before, after, none.\n"
     "/remove d1 — remove a row that was read by mistake"
 )
-def thumbnail(data):
-    try:
-        with Image.open(BytesIO(data)) as original:
-            if original.width * original.height > 24_000_000:
-                raise ValueError("Photo resolution is too large.")
-            oriented = ImageOps.exif_transpose(original)
-            oriented.thumbnail((768, 768))
-            output = BytesIO()
-            oriented.convert("RGB").save(output, "JPEG", quality=85, optimize=True)
-            return output.getvalue()
-    except (OSError, Image.DecompressionBombError) as error:
-        raise ValueError("Invalid medication photo.") from error
+
+
+def complete(drug):
+    return bool(drug.name.strip() and drug.slots and drug.pills_per_dose and drug.meal)
+
+
+def preview(url):
+    return {"type": "image", "url": url, "size": "full", "aspectRatio": "4:3", "aspectMode": "fit"}
 
 
 class CaregiverIntake(GuidedEditor):
     def __init__(self, bot):
         self.bot = bot
-        with closing(bot.connect()) as db, db:
-            db.executescript("""
-                CREATE TABLE IF NOT EXISTS line_intake (
-                    key TEXT PRIMARY KEY, value TEXT NOT NULL
-                );
-                CREATE TABLE IF NOT EXISTS line_image_receipts (id TEXT PRIMARY KEY);
-            """)
-        if active := self.read("active"):
-            bot.schedule = Schedule.model_validate_json(active)
-        bot.sharing_paused = self.read("sharing_paused") == "1"
-        if settings := self.read("reminder_settings"):
-            settings = json.loads(settings)
-            bot.planned_times = {slot: time.fromisoformat(value) for slot, value in settings["times"].items()}
-            bot.times = bot.planned_times if settings["enabled"] else {}
+        self.family = bot.family
 
     def t(self, chinese, english):
         return english if self.bot.english(self.bot.caregiver) else chinese
@@ -85,22 +67,31 @@ class CaregiverIntake(GuidedEditor):
         )
         return result
 
-    def read(self, key):
-        with closing(self.bot.connect()) as db:
-            row = db.execute("SELECT value FROM line_intake WHERE key = ?", (key,)).fetchone()
-        return row[0] if row else None
+    # Stored state
 
-    @staticmethod
-    def save(db, key, value):
-        db.execute("INSERT OR REPLACE INTO line_intake VALUES (?, ?)", (key, value))
+    def read(self, key):
+        return self.bot.store.get(self.family, key)
+
+    def save(self, key, value):
+        self.bot.store.update(self.family, {key: value})
 
     def clear_mode(self):
-        with closing(self.bot.connect()) as db, db:
-            db.execute("DELETE FROM line_intake WHERE key='mode'")
+        self.bot.store.update(self.family, delete=("mode",))
 
     def draft(self):
         data = self.read("draft")
         return Schedule.model_validate_json(data) if data else None
+
+    def confirmed_rows(self):
+        return set(json.loads(self.read("row_confirmed") or "[]"))
+
+    def save_draft(self, schedule, *, confirmed=None, confirm=(), unconfirm=()):
+        rows = set(confirmed) if confirmed is not None else self.confirmed_rows()
+        rows = ((rows | set(confirm)) - set(unconfirm)) & {drug.drug_id for drug in schedule.drugs}
+        self.bot.store.update(self.family, {"draft": schedule.model_dump_json(), "row_confirmed": json.dumps(sorted(rows))})
+
+    def saved_photos(self, schedule):
+        return self.bot.store.photos(self.family, schedule.schedule_id)
 
     def download(self, message_id):
         if not re.fullmatch(r"[0-9]+", message_id):
@@ -117,25 +108,7 @@ class CaregiverIntake(GuidedEditor):
         vlm.image_mime(data)
         return data
 
-    def saved_photos(self, schedule):
-        with closing(self.bot.connect()) as db:
-            return {row[0] for row in db.execute(
-                "SELECT drug_id FROM line_pill_photos WHERE schedule_id=?", (schedule.schedule_id,))}
-
-    def next_photo(self, schedule):
-        saved = self.saved_photos(schedule)
-        for index, drug in enumerate(schedule.drugs, start=1):
-            if drug.drug_id not in saved:
-                with closing(self.bot.connect()) as db, db:
-                    self.save(db, "mode", f"pill:{schedule.schedule_id}:{drug.drug_id}")
-                prompt = self.photo_prompt(self.t("1 · 上傳藥品照片", "1 · Upload pill photo"), self.t(
-                    f"{index}/{len(schedule.drugs)}　{drug.name}：請拍攝這項藥品或從相簿選取。",
-                    f"{index}/{len(schedule.drugs)} · {drug.name}. Take or choose a photo of this medicine."))
-                prompt["quickReply"]["items"].extend(quick_replies(
-                    message_action(self.t("更正藥名", "Edit details"), "/correct"),
-                    message_action(self.t("換一張藥袋", "Replace entire list"), "/replace-label"))["items"])
-                return prompt
-        return self.review(schedule)
+    # Reminder times
 
     def clock_settings(self, notice=None):
         times = self.bot.planned_times
@@ -174,10 +147,9 @@ class CaregiverIntake(GuidedEditor):
                                               f"Set the missing reminder times. {labels}").strip())
         settings = {"times": {slot: value.strftime("%H:%M") for slot, value in times.items()}, "enabled": enabled}
         with self.bot.schedule_lock:
-            with closing(self.bot.connect()) as db, db:
-                self.save(db, "reminder_settings", json.dumps(settings))
-                db.execute("DELETE FROM line_intake WHERE key='mode'")
-                self.bot.revise_pending_times(db, times if enabled else {})
+            self.bot.revise_pending_times(times if enabled else {})
+            self.bot.store.update(self.family, {"reminder_settings": json.dumps(settings)}, delete=("mode",))
+            self.bot.start_reminders_now()
             self.bot.planned_times = times
             self.bot.times = times if enabled else {}
         notice = self.t("已儲存提醒設定。", "Reminder settings saved.") if enabled else self.t(
@@ -192,8 +164,7 @@ class CaregiverIntake(GuidedEditor):
         return {slot for drug in schedule.drugs for slot in drug.slots or [] if slot not in times} if schedule else set()
 
     def clock_prompt(self, slot, invalid=False):
-        with closing(self.bot.connect()) as db, db:
-            self.save(db, "mode", "clock:" + slot)
+        self.save("mode", "clock:" + slot)
         instructions = self.t("請輸入 24 小時制時間（例如 08:30）。", "Enter a 24-hour time such as 08:30.")
         if invalid:
             instructions = self.t("時間格式不正確，請輸入 00:00 至 23:59。", "Use a time from 00:00 to 23:59.")
@@ -238,6 +209,8 @@ class CaregiverIntake(GuidedEditor):
         actions.append(message_action(self.t("返回選單", "Caregiver menu"), "/menu"))
         return card(self.t("3 · 本週提醒", "3 · Weekly schedule"), rows, actions)
 
+    # Photos
+
     def image(self, message):
         message_id = message["id"]
         image_set = message.get("imageSet") or {}
@@ -246,31 +219,29 @@ class CaregiverIntake(GuidedEditor):
                 return None
             return {"type": "text", "text": self.t(
                 "請一次傳一張。先單獨傳藥袋，再依提示傳藥品照片。",
-                "Send one photo at a time. Send the label alone first, then add the pill photo when asked.")}
-        with closing(self.bot.connect()) as db:
-            if db.execute("SELECT 1 FROM line_image_receipts WHERE id = ?", (message_id,)).fetchone():
-                return None
+                "Send one photo at a time. Send the label alone first, then add a pill photo when asked.")}
+        store = self.bot.store
+        if store.receipt_seen(self.family, message_id):
+            return None
         if message.get("contentProvider", {}).get("type") != "line":
             return {"type": "text", "text": self.t("請直接上傳 JPG 或 PNG 照片。", "Please upload a JPG or PNG photo directly.")}
-        mode = self.read("mode")
-        if mode not in {"label", "add-label"} and not (mode or "").startswith("pill:"):
-            return {"type": "text", "text": self.t("請先輸入 /label 上傳處方，或 /pill d1 上傳藥品參考照片。", "Open /menu and choose whether to upload a prescription or a pill photo.")}
+        mode = self.read("mode") or ""
+        if mode not in {"label", "add-label"} and not mode.startswith("pill:"):
+            return {"type": "text", "text": self.t("請先從選單選擇上傳處方或藥品照片。", "Open /menu and choose whether to upload a prescription or a pill photo.")}
         image = self.download(message_id)
         if mode.startswith("pill:"):
             _, schedule_id, drug_id = mode.split(":")
-            image = thumbnail(image)
             draft = self.draft()
-            with closing(self.bot.connect()) as db, db:
-                db.execute("INSERT OR REPLACE INTO line_pill_photos VALUES (?, ?, ?)", (schedule_id, drug_id, image))
-                db.execute("INSERT INTO line_image_receipts VALUES (?)", (message_id,))
-                if self.bot.schedule and schedule_id == self.bot.schedule.schedule_id:
-                    db.execute("INSERT OR REPLACE INTO patient_update VALUES(1, ?)", (f"photo/{message_id}",))
-                if draft and schedule_id == draft.schedule_id:
-                    draft.version += 1
-                    self.save(db, "draft", draft.model_dump_json())
-                db.execute("DELETE FROM line_intake WHERE key = 'mode'")
+            store.put_photo(self.family, schedule_id, drug_id, thumbnail(image), source="caregiver")
+            store.add_receipt(self.family, message_id)
+            self.clear_mode()
+            if self.bot.schedule and schedule_id == self.bot.schedule.schedule_id:
+                self.bot.share_update(f"photo/{message_id}")
             if draft and schedule_id == draft.schedule_id:
-                return self.next_photo(draft)
+                draft.version += 1
+                self.save_draft(draft, unconfirm={drug_id})
+                index = next((i for i, d in enumerate(draft.drugs) if d.drug_id == drug_id), 0)
+                return self.row_card(draft, index, notice=self.t("已儲存照片，請確認此項。", "Photo saved. Check this row."))
             return {"type": "text", "text": self.t(f"{drug_id} 的照片已加入目前提醒。",
                                                   f"Photo saved to the active schedule for {drug_id}.")}
         if vlm.mode() == "demo":
@@ -280,96 +251,178 @@ class CaregiverIntake(GuidedEditor):
             return {"type": "text", "text": self.t("沒有讀到藥品，請重新拍攝。", "No medication was found. Please take another photo.")}
         current = (self.draft() or self.bot.schedule) if mode == "add-label" else None
         if len(raw) + (len(current.drugs) if current else 0) > MAX_MEDICINES:
-            return card(self.t("最多三項藥品", "Up to 3 medicines"), [
+            return card(self.t(f"最多 {MAX_MEDICINES} 項藥品", f"Up to {MAX_MEDICINES} medicines"), [
                 text_line(self.t("這張藥袋超過剩餘名額。請上傳一張藥品較少的藥袋或先移除一項。",
                                  "This label exceeds the available spaces. Send a label with fewer medicines or remove an item."))],
                 [message_action(self.t("核對藥單", "Review list"), "/review")])
         previous = self.draft()
         label_preview = thumbnail(image)
         extracted = prepare.draft(raw, self.bot.patient_key, get_lookup())
-        with closing(self.bot.connect()) as db, db:
-            if current:
-                schedule = previous or self.copy_active_draft(db)
-                # Never recycle removed ids, because older cards can still reference a photo.
-                mapping = {drug.drug_id: f"d_{message_id}_{index}" for index, drug in enumerate(extracted.drugs, 1)}
-                schedule.drugs.extend(drug.model_copy(update={"drug_id": mapping[drug.drug_id]}) for drug in extracted.drugs)
-                for flag in extracted.flags:
-                    drug_id, sep, detail = flag.partition(":")
-                    schedule.flags.append(mapping.get(drug_id, drug_id) + sep + detail)
-                schedule.version += 1
-                for drug_id in mapping.values():
-                    db.execute("INSERT INTO line_pill_photos VALUES (?, ?, ?)",
-                               (schedule.schedule_id, "_label_" + drug_id, label_preview))
-            else:
-                schedule = extracted
-                if previous:
-                    db.execute("DELETE FROM line_pill_photos WHERE schedule_id=?", (previous.schedule_id,))
-                db.execute("INSERT INTO line_pill_photos VALUES (?, ?, ?)",
-                           (schedule.schedule_id, "_label", label_preview))
-            self.save(db, "draft", schedule.model_dump_json())
-            db.execute("INSERT INTO line_image_receipts VALUES (?)", (message_id,))
-            db.execute("DELETE FROM line_intake WHERE key = 'mode'")
-        return self.next_photo(schedule)
+        if current:
+            schedule = previous or self.copy_active_draft()
+            # Never recycle removed ids, because older cards can still reference a photo.
+            mapping = {drug.drug_id: f"d_{message_id}_{index}" for index, drug in enumerate(extracted.drugs, 1)}
+            schedule.drugs.extend(drug.model_copy(update={"drug_id": mapping[drug.drug_id]}) for drug in extracted.drugs)
+            for flag in extracted.flags:
+                drug_id, sep, detail = flag.partition(":")
+                schedule.flags.append(mapping.get(drug_id, drug_id) + sep + detail)
+            schedule.version += 1
+            for drug_id in mapping.values():
+                store.put_photo(self.family, schedule.schedule_id, "_label_" + drug_id, label_preview, source="label")
+            confirmed, new_ids = self.confirmed_rows(), set(mapping.values())
+        else:
+            schedule = extracted
+            if previous:
+                store.delete_photos(self.family, previous.schedule_id)
+            store.put_photo(self.family, schedule.schedule_id, "_label", label_preview, source="label")
+            confirmed, new_ids = set(), {drug.drug_id for drug in schedule.drugs}
+        new_drugs = [drug for drug in schedule.drugs if drug.drug_id in new_ids]
+        found = tfda_photos.attach(store, self.family, schedule.schedule_id, new_drugs)
+        self.save_draft(schedule, confirmed=confirmed)
+        store.add_receipt(self.family, message_id)
+        self.clear_mode()
+        count = len(new_drugs)
+        notice = self.t(f"讀到 {count} 項藥品，{len(found)} 項已附上衛福部參考照片。請逐項核對。",
+                        f"Found {count} medicine{'s' if count != 1 else ''}. {len(found)} have a TFDA reference photo. "
+                        "Check each row.")
+        return self.row_card(schedule, schedule.drugs.index(new_drugs[0]), notice=notice)
 
-    def review(self, schedule, page=0):
+    # Row-by-row review
+
+    def row_card(self, schedule, index, notice=None):
+        if not schedule or not schedule.drugs:
+            return self.review(None)
+        drugs = schedule.drugs
+        index = max(0, min(index, len(drugs) - 1))
+        drug = drugs[index]
+        confirmed = self.confirmed_rows()
+        photos = self.saved_photos(schedule)
+        label_key = "_label_" + drug.drug_id if "_label_" + drug.drug_id in photos else "_label"
+        urls = self.bot.photo_urls(schedule.schedule_id, [drug.drug_id, label_key])
+        missing = self.t("未填", "Missing")
+        body = []
+        if notice:
+            body.append(text_line(notice, bold=True, color="#177668"))
+        if label_key in urls:
+            body.extend([text_line(self.t("原始藥袋：請對照這一列", "Original label: compare this row"), color=MUTED),
+                         preview(urls[label_key])])
+        body.append({"type": "separator", "color": "#DCEBE6"})
+        body.append(text_line(drug.name or missing, bold=True, size="lg"))
+        if drug.verified:
+            body.append(text_line(self.t(f"✓ 衛福部藥品資料：{drug.name_en or drug.tfda_permit}",
+                                         f"✓ TFDA match: {drug.name_en or drug.tfda_permit}"), color="#177668"))
+        else:
+            body.append(text_line(self.t("⚠ 衛福部資料查無此藥名，請核對拼字。",
+                                         "⚠ Not matched in the TFDA list. Check the spelling."), color=WARN))
+        meals = {"before": self.t("飯前", "Before food"), "after": self.t("飯後", "After food"),
+                 "none": self.t("不限用餐", "No meal restriction")}
+        count = drug.pills_per_dose
+        dose = self.t(f"每次 {count} 顆", f"{count} {'pill' if count == 1 else 'pills'} per dose") if count else \
+            self.t("每次數量：未填", "Dose: missing")
+        slots = self.t("、", ", ").join(self.t(SLOT_LABELS[s], s.capitalize()) for s in drug.slots or []) or \
+            self.t("時段：未填", "Times: missing")
+        body.append(text_line(f"{dose}　·　{slots}　·　{meals.get(drug.meal, missing)}", color=MUTED))
+        flags = [f.split(":", 1)[1].strip() for f in schedule.flags if f.split(":", 1)[0] == drug.drug_id]
+        if flags:
+            body.append(text_line("\n".join(flags)[:600], color=WARN))
+        meta = photos.get(drug.drug_id)
+        if meta:
+            body.append(text_line(self.t("衛福部參考照片：請確認與手上的藥相同。", "TFDA reference photo: check it matches the pill you have.")
+                                  if meta["source"] == "tfda" else self.t("你拍攝的藥品照片", "Your pill photo"), bold=True))
+            body.append(preview(urls[drug.drug_id]) if drug.drug_id in urls else
+                        text_line(self.t("照片暫時無法顯示", "Preview unavailable"), color=WARN))
+        else:
+            body.append(text_line(self.t("沒有參考照片，請拍攝這項藥品。", "No reference photo. Please take a photo of this pill."),
+                                  bold=True, color=WARN))
+        if drug.drug_id in confirmed:
+            body.append(text_line(self.t("✓ 已確認此項", "✓ Row confirmed"), bold=True, color="#177668"))
+        prefix = f"fix:{schedule.schedule_id}:{schedule.version}:{drug.drug_id}:"
+        actions = []
+        if not meta:
+            actions.append(message_action(self.t("拍攝藥品照片", "Take pill photo"), f"/pill-draft {drug.drug_id}"))
+        elif complete(drug) and drug.drug_id not in confirmed:
+            actions.append({"type": "postback", "label": self.t("✓ 這一項正確", "✓ This row is correct"),
+                            "data": f"row=confirm:{schedule.schedule_id}:{schedule.version}:{drug.drug_id}"})
+        actions.append(edit_button(self.t("更正", "Edit"), prefix + "choose"))
+        if meta:
+            actions.append(message_action(self.t("改用我的照片", "Use my own photo") if meta["source"] == "tfda"
+                                          else self.t("重拍照片", "Retake photo"), f"/pill-draft {drug.drug_id}"))
+        if index > 0:
+            actions.append(message_action(self.t("上一項", "Previous row"), f"/row {index}"))
+        if index < len(drugs) - 1:
+            actions.append(message_action(self.t("下一項", "Next row"), f"/row {index + 2}"))
+        actions.append(message_action(self.t("總覽", "Summary"), "/summary"))
+        result = card(self.t(f"2 · 第 {index + 1}/{len(drugs)} 項", f"2 · Row {index + 1} of {len(drugs)}"), body, actions)
+        extra = [message_action(self.t("新增藥品", "Add medicine"), "/add-label")] if len(drugs) < MAX_MEDICINES else []
+        result["quickReply"] = quick_replies(*extra,
+            message_action(self.t("重新開始藥單", "Replace entire list"), "/replace-label"),
+            message_action(self.t("返回選單", "Back to menu"), "/menu"))
+        return result
+
+    def next_row(self, schedule, after=-1, notice=None):
+        confirmed = self.confirmed_rows()
+        count = len(schedule.drugs)
+        for step in range(1, count + 1):
+            index = (after + step) % count
+            if schedule.drugs[index].drug_id not in confirmed:
+                return self.row_card(schedule, index, notice)
+        return self.summary(schedule, notice)
+
+    def review(self, schedule, notice=None):
         if not schedule:
             return card(self.t("目前沒有草稿", "No draft yet"), [text_line(self.t("先拍攝或上傳處方照片。", "Take or upload a prescription photo to get started."))],
                         [message_action(self.t("上傳處方", "Upload prescription"), "/label")])
-        meal_names = {"before": self.t("飯前", "Before food"), "after": self.t("飯後", "After food"),
-                      "none": self.t("無", "No meal restriction")}
-        missing = self.t("未填", "Missing")
-        body = [text_line(self.t("請比對原始處方，再核准用藥資料。", "Check the name, dose, time and meal instructions against the original."), color="#42635D")]
+        return self.next_row(schedule, notice=notice)
+
+    def confirm_row(self, data):
+        sid, version, drug_id = data.removeprefix("row=confirm:").split(":", 2)
+        schedule = self.draft()
+        if not schedule or (sid, version) != (schedule.schedule_id, str(schedule.version)):
+            return self.review(schedule, self.t("草稿已更新，請看最新版本。", "The draft changed. Here is the latest version."))
+        index = next((i for i, d in enumerate(schedule.drugs) if d.drug_id == drug_id), None)
+        if index is None:
+            return self.review(schedule)
+        drug = schedule.drugs[index]
+        if not complete(drug) or drug_id not in self.saved_photos(schedule):
+            return self.row_card(schedule, index, self.t("請先補全資料與照片。", "Complete the details and photo first."))
+        self.save_draft(schedule, confirm={drug_id})
+        return self.next_row(schedule, after=index, notice=self.t(f"第 {index + 1} 項已確認。", f"Row {index + 1} confirmed."))
+
+    def summary(self, schedule, notice=None):
+        if not schedule:
+            return self.review(None)
+        confirmed = self.confirmed_rows()
+        meals = {"before": self.t("飯前", "before food"), "after": self.t("飯後", "after food"), "none": ""}
+        body = []
+        if notice:
+            body.append(text_line(notice, bold=True, color="#177668"))
         body.append(text_line(self.recipient_status(), bold=True))
+        for index, drug in enumerate(schedule.drugs, 1):
+            slots = self.t("、", ", ").join(self.t(SLOT_LABELS[s], s.capitalize()) for s in drug.slots or [])
+            details = " · ".join(part for part in (
+                self.t(f"{drug.pills_per_dose} 顆", f"{drug.pills_per_dose} pill(s)") if drug.pills_per_dose else "",
+                slots, meals.get(drug.meal, "")) if part)
+            mark = "✓" if drug.drug_id in confirmed else "○"
+            status = "" if drug.drug_id in confirmed else self.t("（尚未確認）", " (not checked yet)")
+            body.append(text_line(f"{mark} {index}. {drug.name}{status}", bold=True))
+            if details:
+                body.append(text_line(f"    {details}", color=MUTED))
+        unchecked = [d for d in schedule.drugs if d.drug_id not in confirmed]
         actions = []
-        ids = [drug.drug_id for drug in schedule.drugs]
-        saved = self.saved_photos(schedule)
-        label_ids = {item for item in saved if item.startswith("_label")}
-        urls = self.bot.photo_urls(schedule.schedule_id, ids + sorted(label_ids))
-        def preview(url):
-            return {"type": "image", "url": url, "size": "full", "aspectRatio": "4:3", "aspectMode": "fit"}
-        page = min(max(0, page), (len(ids)-1)//3) if ids else 0
-        if page == 0 and "_label" in urls:
-            body.extend([text_line(self.t("原始藥袋", "Original label"), bold=True), preview(urls["_label"])])
-        for drug in schedule.drugs[page*3:page*3+3]:
-            slots = self.t("、", ", ").join(self.t(SLOT_LABELS[slot], slot.capitalize())
-                                           for slot in drug.slots or []) or missing
-            meal = meal_names.get(drug.meal, missing)
-            count = drug.pills_per_dose
-            dose = self.t(f"{count} 顆", f"{count} {'pill' if count == 1 else 'pills'}") if count else missing
-            body.extend([{"type": "separator", "color": "#DCEBE6"},
-                         text_line(drug.name or missing, bold=True),
-                         text_line(self.t(f"每次 {dose}", f"Dose: {dose}") + f"　·　{slots}　·　{meal}", color="#42635D")])
-            if label_url := urls.get("_label_" + drug.drug_id):
-                body.extend([text_line(self.t("此藥品的原始藥袋", "Original label for this medicine")), preview(label_url)])
-            if drug.drug_id in urls:
-                body.append(preview(urls[drug.drug_id]))
-            else:
-                body.append(text_line(self.t("缺少照片" if drug.drug_id not in saved else "照片暫時無法顯示",
-                                             "Photo needed" if drug.drug_id not in saved else "Preview unavailable")))
-        if schedule.flags:
-            flags = [f for f in schedule.flags if f.split(":", 1)[0] in ids[page*3:page*3+3]]
-            if flags:
-                body.append(text_line("\n".join(flags)[:1200], color="#87490B"))
-        if not set(ids) <= saved:
-            actions.append(message_action(self.t("補上藥品照片", "Add missing photo"), "/upload"))
-        elif not set(ids) <= urls.keys() or not label_ids <= urls.keys():
-            actions.append(message_action(self.t("重試照片預覽", "Retry preview"), "/review"))
-        elif page*3+3 < len(ids):
-            actions.append(message_action(self.t("下一頁", "Next medicines"), f"/review {page+1}"))
-        elif len(ids) > MAX_MEDICINES:
-            body.append(text_line(self.t("請移除藥品，最多保留三項。", "Remove medicines until 3 or fewer remain.")))
+        if len(schedule.drugs) > MAX_MEDICINES:
+            body.append(text_line(self.t(f"請移除藥品，最多保留 {MAX_MEDICINES} 項。",
+                                         f"Remove medicines until {MAX_MEDICINES} or fewer remain."), color=WARN))
+        elif unchecked:
+            actions.append(message_action(self.t("核對下一項", "Check next row"), "/review"))
         elif self.bot.times and self.missing_clocks(schedule, self.bot.times):
             actions.append(message_action(self.t("補上提醒時間", "Set missing times"), "/clocks"))
-        elif all(d.name.strip() and d.slots and d.pills_per_dose and d.meal for d in schedule.drugs):
-            actions.append({"type": "postback", "label": self.t("確認資料與照片", "Confirm all"),
+        else:
+            actions.append({"type": "postback", "label": self.t("全部確認並啟用", "Confirm all"),
                             "data": f"approve={schedule.schedule_id}:{schedule.version}"})
-        if page:
-            actions.append(message_action(self.t("上一頁", "Previous medicines"), f"/review {page-1}"))
-        actions.extend([message_action(self.t("更正或移除藥品", "Edit / remove item"), "/correct"),
-                        message_action(self.t("更換照片", "Change pill photo"), "/photos-draft")])
-        if len(ids) < MAX_MEDICINES:
+        if len(schedule.drugs) < MAX_MEDICINES:
             actions.append(message_action(self.t("新增藥品", "Add medicine"), "/add-label"))
-        result = card(self.t("2 · 核對資料與照片", "2 · Check details and photos"), body, actions)
+        actions.append(message_action(self.t("更正或移除藥品", "Edit / remove item"), "/correct"))
+        result = card(self.t("2 · 核對總覽", "2 · Check & confirm"), body, actions)
         result["quickReply"] = quick_replies(message_action(
             self.t("重新開始藥單", "Replace entire list"), "/replace-label"))
         return result
@@ -379,32 +432,36 @@ class CaregiverIntake(GuidedEditor):
         if not schedule or data != f"approve={schedule.schedule_id}:{schedule.version}":
             return self.t("這份草稿已更新，請輸入 /review。", "This draft has changed. Open /review to see the latest version.")
         if not 1 <= len(schedule.drugs) <= MAX_MEDICINES:
-            return self.t("藥單需保留一至三項藥品。", "Keep 1 to 3 medicines in the list.")
+            return self.t(f"藥單需保留一至 {MAX_MEDICINES} 項藥品。", f"Keep 1 to {MAX_MEDICINES} medicines in the list.")
         if self.bot.times and self.missing_clocks(schedule, self.bot.times):
             return self.t("請設定所有使用時段的提醒時間。", "Set a reminder time for each slot used.")
-        if any(not (d.name.strip() and d.slots and d.pills_per_dose and d.meal)
-                                     for d in schedule.drugs):
+        if any(not complete(d) for d in schedule.drugs):
             return self.t("請先補全藥名、每次數量、時段與用餐時間。輸入 /help 查看更正方式。", "Fill in the medication name, amount, time and meal instructions. Use /help for the edit format.")
         saved = self.saved_photos(schedule)
         if any(d.drug_id not in saved for d in schedule.drugs):
             return self.t("請先補上藥品照片。", "Add the missing pill photos first.")
+        if any(d.drug_id not in self.confirmed_rows() for d in schedule.drugs):
+            return self.t("請逐項確認每一項藥品。", "Confirm every row first.")
         approved = prepare.approve(schedule, prepare.Approval(approved_by="LINE caregiver"), require_pill_class=False)
+        store = self.bot.store
         with self.bot.schedule_lock:
-            with closing(self.bot.connect()) as db, db:
-                self.save(db, "active", approved.model_dump_json())
-                db.execute("INSERT OR REPLACE INTO patient_update VALUES(1, ?)",
-                           (f"{approved.schedule_id}/{approved.version}",))
-                db.execute("DELETE FROM line_pill_photos WHERE schedule_id=? AND substr(drug_id,1,6)='_label'", (schedule.schedule_id,))
-                db.execute("DELETE FROM line_intake WHERE key IN ('draft', 'mode', 'sharing_paused')")
-                db.execute("UPDATE doses SET cancelled = 1 WHERE confirmed = 0 AND alerted = 0")
-            self.bot.schedule = approved
+            store.update(self.family, {"active": approved.model_dump_json()},
+                         delete=("draft", "mode", "sharing_paused", "row_confirmed"))
+            store.delete_photos(self.family, approved.schedule_id, [key for key in saved if key.startswith("_label")])
+            store.keep_photos(self.family, {approved.schedule_id})
+            store.cancel_open_doses(self.family)
+            self.bot.set_schedule(approved)
             self.bot.sharing_paused = False
+            self.bot.start_reminders_now()
+            self.bot.share_update(f"{approved.schedule_id}/{approved.version}")
         if not self.bot.patient:
             return self.t("藥單已儲存。配對長者後才會寄送。", "Prescription saved. Pair a patient to send it.")
         if self.bot.times:
             return self.t("已核准，將依設定時間提醒。", "Approved. Reminders will use the configured times.")
         return self.t("已核准，提醒已使用這份藥單。請用長者的 LINE 傳送 /test 測試。",
                       "Approved. Reminders now use this schedule. Send /test from the patient's LINE chat to try it.")
+
+    # Commands
 
     def command(self, text):
         mode = self.read("mode") or ""
@@ -422,7 +479,7 @@ class CaregiverIntake(GuidedEditor):
             return card(self.t("換一張藥袋？", "Replace this draft?"), [
                 text_line(self.t("新藥袋讀取成功後會取代目前草稿。", "The new label will replace this draft once it is read."))],
                 [message_action(self.t("上傳新藥袋", "Upload new label"), "/label"),
-                 message_action(self.t("繼續目前草稿", "Continue draft"), "/upload")])
+                 message_action(self.t("繼續目前草稿", "Continue draft"), "/review")])
         if text == "/clocks":
             return self.clock_settings()
         if text in {"/clock-enable", "/clock-test"}:
@@ -432,14 +489,16 @@ class CaregiverIntake(GuidedEditor):
         if text == "/week":
             return self.weekly()
         if text == "/upload":
-            draft = self.draft()
-            if draft:
-                return self.next_photo(draft)
-            if self.bot.schedule:
-                return self.command("/review")
-            text = "/label"
-        if re.fullmatch(r"/review [0-9]{1,4}", text):
-            return self.review(self.draft(), int(text.split()[1]))
+            if self.draft():
+                text = "/review"
+            elif self.bot.schedule:
+                text = "/review"
+            else:
+                text = "/label"
+        if row := re.fullmatch(r"/row ([0-9]{1,4})", text):
+            return self.row_card(self.draft(), int(row.group(1)) - 1)
+        if text == "/summary":
+            return self.summary(self.draft())
         if text == "/review-existing":
             return self.correction(review=True)
         if text == "/correct":
@@ -461,7 +520,7 @@ class CaregiverIntake(GuidedEditor):
             text = "/menu"
         if text in {"/menu", "/start", "menu", "選單", "你好", "สวัสดี"}:
             result = card(self.t("照顧者選單", "Caregiver menu"), [
-                text_line(self.t("先上傳處方，再核對並核准藥單。", "Start with a prescription photo, then review and approve it.")),
+                text_line(self.t("先上傳處方，再逐項核對並核准藥單。", "Start with a prescription photo, then check each row and approve it.")),
                 text_line(self.recipient_status(), bold=True)],
                 [message_action(self.t(zh, en), cmd) for zh, en, cmd in TILES])
             result["quickReply"] = quick_replies(message_action(self.t("配對與角色", "Pairing & role"), "/family"),
@@ -487,12 +546,11 @@ class CaregiverIntake(GuidedEditor):
             current = self.draft() or self.bot.schedule
             if text == "/add-label" and current and len(current.drugs) >= MAX_MEDICINES:
                 return self.command("/review")
-            with closing(self.bot.connect()) as db, db:
-                self.save(db, "mode", text[1:])
+            self.save("mode", text[1:])
             note = self.t("上傳另一張藥袋。已加入的藥品會保留。",
                           "Send another label. The medicines already in the list will stay.") if text == "/add-label" else self.t(
-                "先上傳清楚的藥袋，再依序拍攝每項藥品。請遮住個資。",
-                "First send one clear label photo, then a photo of each medicine. Cover personal details.")
+                "上傳一張清楚的藥袋照片，之後會逐項核對。請遮住個資。",
+                "Send one clear photo of the label. You will then check it one row at a time. Cover personal details.")
             return self.photo_prompt(self.t("1 · 上傳藥袋照片", "1 · Upload label photo"), note)
         picker = re.fullmatch(r"(/photos(?:-active|-draft)?)(?: ([0-9]{1,4}))?", text)
         if picker:
@@ -529,8 +587,7 @@ class CaregiverIntake(GuidedEditor):
             drug_id = text.split()[-1]
             if not any(drug.drug_id == drug_id for drug in schedule.drugs):
                 return {"type": "text", "text": self.t("找不到這項藥品，請檢查編號。", "Medication not found. Check the item number.")}
-            with closing(self.bot.connect()) as db, db:
-                self.save(db, "mode", f"pill:{schedule.schedule_id}:{drug_id}")
+            self.save("mode", f"pill:{schedule.schedule_id}:{drug_id}")
             name = next(d.name for d in schedule.drugs if d.drug_id == drug_id)
             return self.photo_prompt(self.t("拍攝藥品照片", "Take a pill photo"), self.t(
                 f"請上傳 {name} 的一張藥品參考照片。", f"Upload one reference photo for {name}."))
@@ -548,26 +605,26 @@ class CaregiverIntake(GuidedEditor):
             drugs = [drug for drug in schedule.drugs if drug.drug_id != drug_id]
             if not drugs or len(drugs) == len(schedule.drugs):
                 return {"type": "text", "text": self.t("無法移除這項藥品，草稿至少要保留一項。", "This item could not be removed. Keep at least one medication in the draft.")}
-        else:
-            drug_id, name, count, slots, meal = (part.strip() for part in fields.split("|"))
-            if not name or not any(drug.drug_id == drug_id for drug in schedule.drugs):
-                raise ValueError("Missing name or invalid drug ID.")
-            slot_list = list(dict.fromkeys(part.strip() for part in slots.split(",")))
-            if not set(slot_list) <= set(SLOTS) or meal not in {"before", "after", "none"}:
-                raise ValueError("Invalid slot or meal.")
-            edit = prepare.DrugEdit(drug_id=drug_id, name=name, pills_per_dose=int(count), slots=slot_list, meal=meal)
-            drugs = [type(drug).model_validate({
-                **drug.model_dump(), **edit.model_dump(exclude_unset=True),
-                **({"verified": False, "tfda_permit": None, "name_en": None, "pill_class": None}
-                   if drug.name != name else {}),
-            }) if drug.drug_id == drug_id else drug for drug in schedule.drugs]
-        edited = schedule.model_copy(update={"drugs": drugs, "version": schedule.version + 1})
-        with closing(self.bot.connect()) as db, db:
-            self.save(db, "draft", edited.model_dump_json())
-            if command == "/remove":
-                db.execute("DELETE FROM line_pill_photos WHERE schedule_id=? AND drug_id IN (?,?)",
-                           (schedule.schedule_id, drug_id, "_label_" + drug_id))
-        return self.review(edited)
+            edited = schedule.model_copy(update={"drugs": drugs, "version": schedule.version + 1})
+            self.bot.store.delete_photos(self.family, schedule.schedule_id, [drug_id, "_label_" + drug_id])
+            self.save_draft(edited, unconfirm={drug_id})
+            return self.review(edited, self.t("已移除該項。", "Row removed."))
+        drug_id, name, count, slots, meal = (part.strip() for part in fields.split("|"))
+        if not name or not any(drug.drug_id == drug_id for drug in schedule.drugs):
+            raise ValueError("Missing name or invalid drug ID.")
+        slot_list = list(dict.fromkeys(part.strip() for part in slots.split(",")))
+        if not set(slot_list) <= set(SLOTS) or meal not in {"before", "after", "none"}:
+            raise ValueError("Invalid slot or meal.")
+        edit = prepare.DrugEdit(drug_id=drug_id, name=name, pills_per_dose=int(count), slots=slot_list, meal=meal)
+        index = next(i for i, d in enumerate(schedule.drugs) if d.drug_id == drug_id)
+        old = schedule.drugs[index]
+        updated = type(old).model_validate({**old.model_dump(), **edit.model_dump(exclude_unset=True)})
+        schedule.drugs[index] = updated
+        if updated.name != old.name:
+            self.renamed(schedule, updated)
+        schedule.version += 1
+        self.save_draft(schedule, unconfirm={drug_id})
+        return self.row_card(schedule, index, notice=self.t("已更新，請再確認此項。", "Updated. Check this row again."))
 
     def handle(self, event):
         message = event.get("message", {})
@@ -578,11 +635,12 @@ class CaregiverIntake(GuidedEditor):
             if data.startswith("fix:"):
                 self.clear_mode()
                 return self.guided(data)
+            if data.startswith("row=confirm:"):
+                return self.confirm_row(data)
             if data.startswith("approve="):
                 notice = self.approve(data)
                 if self.draft():
-                    return card(self.t("請重新核對", "Review needed"), [text_line(notice)],
-                                [message_action(self.t("核對藥單", "Review draft"), "/review")])
+                    return self.summary(self.draft(), notice)
                 actions = []
                 if not self.bot.patient:
                     actions.append(message_action(self.t("配對長者", "Pair patient"), "/invite"))

@@ -1,61 +1,110 @@
-# LINE-Yao (來吃藥) • Pairing v2
+# LINE-Yao (來吃藥)
 
-- ดับเบิลคลิก **START-LINE-BOT.cmd** เพื่อเปิด หรือ **STOP-LINE-BOT.cmd** เพื่อหยุด
-- ใช้ Python 3.11 ขึ้นไปและอินเทอร์เน็ต กด START ครั้งแรกเพื่อสร้าง `.env` ในโฟลเดอร์นี้ กรอก `LINE_CHANNEL_SECRET` และ `LINE_CHANNEL_ACCESS_TOKEN` ของบัญชี LINE ที่จะใช้ แล้วเปิด START อีกครั้งเพื่อให้ติดตั้งไลบรารี
-- เวอร์ชันนี้เริ่มด้วยฐานข้อมูลของตัวเองใน `.localdb/` ให้จับคู่ในแชตและใช้ฉลากตัวอย่างสำหรับทดสอบ
-- เปิดทีละเวอร์ชัน หากบอตเดิมเปิดอยู่ให้กด STOP ของเวอร์ชันเดิมก่อน
-- ถ้านำ `.env` เก่ามาใช้ ให้คง `LINE_IMPORT_LEGACY` ว่างไว้สำหรับการจับคู่ผ่านแชต หากตั้งใจนำเข้าคู่เดิม ให้ตั้งเป็น `1` พร้อม LINE ID ทั้งสองบัญชีและที่อยู่ไฟล์ใบยาที่มีอยู่จริง
+A LINE bot that helps a family caregiver manage an elder's medicines.
 
-- ใน LINE เปิด `/menu` → **Pairing & role** เพื่อสร้างรหัสเชิญหรือเปลี่ยนคู่และบทบาท
+1. The caregiver photographs a prescription label. Gemini reads it, with Tesseract OCR as a fallback.
+2. The bot looks up each medicine in the TFDA drug list and attaches the official pill photo when it finds a match. It asks for a photo only for medicines it can't match.
+3. The caregiver checks the prescription one row at a time: confirm, edit, or remove each medicine. Then they tap **Confirm all**.
+4. At each reminder time, the paired elder gets a card with the pill photos and a **Taken** button. If the elder doesn't tap it within 30 minutes, the caregiver is alerted.
 
-# Sam's Function 1 and LINE Bot
+Each family is one caregiver and one elder. They pair with a one-time code that the caregiver shares.
 
-This folder is a standalone handoff for the LINE-Yao (來吃藥) project. It contains the Function 1 prescription reader (Gemini and Tesseract fallback), the LINE caregiver upload/review flow, and the LINE reminder bot. The team's schedule contract and demo fixtures are included so this folder can run independently of the rest of the team repository.
+## How it runs
 
-- `f1_prepare/` — label reader, field checks, TFDA lookup and Schedule API.
-- `line_bot.py` and `line_intake.py` — LINE webhooks, caregiver menu, photo input, and reminders.
-- `contract/` — shared data models, pill class definitions, and sample data.
-- `f2_check/slot_times.json` — default reminder times from the team project.
-
-## Set up locally
-
-From this folder, use Python 3.11 or later. On Windows PowerShell:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
+```
+LINE app ──webhook──► Render web service (Docker: FastAPI + Tesseract)
+                         │  ├─► Gemini API (label reading)
+cron-job.org ─every minute─►  /tasks/tick (sends due reminders, keeps the free instance awake)
+                         │
+                         └─► Supabase: Postgres (schema line_yao) + Storage bucket (photos)
 ```
 
-Put Gemini and LINE credentials in the local `.env`. For local OCR, install Tesseract with Traditional Chinese (`chi_tra`) and English (`eng`) language data and set `TESSERACT_PATH` if the executable is outside PATH. The default data store is local JSON/SQLite.
+- **Render free tier.** A free Render service sleeps after 15 idle minutes. The every-minute cron-job.org call keeps it awake.
+- **If the bot is woken anyway**, nothing is lost:
+  - The first request runs a catch-up that sends any reminder that came due in the last 6 hours, marked late, plus the caregiver alert if it is overdue.
+  - A label photo gets an instant "Reading it now…" reply. Gemini runs straight away, and the result arrives as a second message.
+  - LINE redelivers events the sleeping instance missed, and each event is handled once.
+- **Health data.** Prescriptions and photos are health data. Supabase stores them in a private schema and a private bucket that only the bot's service key can reach. Use a paid Gemini key before reading real patients' prescriptions, because the free tier may use inputs to improve Google's products.
 
-To open the local label reader, run `.\.venv\Scripts\python.exe -m uvicorn f1_app:app --port 8000` and visit [the label reader](http://127.0.0.1:8000/api/label-reader). It saves a draft. The API is documented at [local API docs](http://127.0.0.1:8000/docs). Keep this server on the local machine.
+## One-time setup
 
-## Run the LINE demo
+You need a LINE Messaging API channel, a Gemini API key, and free accounts on Supabase, Render and cron-job.org.
 
-On Windows, double-click `START-LINE-BOT.cmd` after configuring `.env`. It starts the local bot, connects a temporary HTTPS tunnel if needed, and verifies the Webhook URL with LINE. Keep the window open during the demo, and double-click `STOP-LINE-BOT.cmd` to shut down the bot and tunnel. If LINE reports that **Use webhook** is off, switch it on once in the LINE Developers Console. The equivalent manual steps follow.
+### 1. Supabase
+1. Create a project. Pick a region near Taiwan, for example Tokyo or Singapore.
+2. Copy these three values into `LINE-Yao/.env` on your computer. Don't paste them into chat or commit them.
+   - **`DATABASE_URL`:** Connect → **Session pooler** connection string, which uses port 5432. Render needs this pooler address because Supabase's direct connection is IPv6 only. Don't use the Transaction pooler on port 6543: the bot refuses it, because it keeps a setting on each connection. Replace `[YOUR-DATABASE-PASSWORD]` with the password, percent-encoding special characters (`@` → `%40`, `#` → `%23`, `/` → `%2F`).
+   - **`SUPABASE_URL`:** Project Settings → API → Project URL, for example `https://<project-ref>.supabase.co`.
+   - **`SUPABASE_SERVICE_ROLE_KEY`:** Project Settings → API → the `service_role` key. It bypasses every security rule, so keep it secret.
+3. Run `python tools/check_supabase.py`. It connects through the pooler, creates the `line_yao` schema, its tables and the private `line-yao-photos` bucket if they're missing, and tests a read, a write and a photo upload. It prints a fix for anything that fails and never prints a secret.
 
-1. Start the bot from this folder with `.\.venv\Scripts\python.exe -m uvicorn line_bot:app --port 8001 --no-access-log`.
-2. Point a public HTTPS tunnel at port 8001. Register its `/line/webhook` URL in the LINE Developers Console, use **Verify**, and turn on **Use webhook**.
-3. Add the bot on both phones. The caregiver chooses **Caregiver**, opens **Pairing & role → Invite**, copies the one-time code and shares it privately with the patient. The patient chooses **Patient** and pastes the code within 15 minutes. Each caregiver can pair with one patient.
-4. Use **1 Upload photos** to send a label followed by one reference photo per medicine. **2 Check & confirm** shows the original label, extracted directions and matching photographs. Edit details or replace a photo, then confirm. **3 Weekly schedule** shows the approved daily plan for Monday through Sunday in Taipei. Test mode shows a preview. Pairing and language are available from the caregiver chat menu.
-5. The patient sends `/test` to see a reminder and tap **Taken**. If there is no confirmation within the configured delay, the caregiver receives an alert. The demo only records a self-reported confirmation. The HTTPS tunnel must be online to display photo previews.
+You can create the bucket by hand (Storage → New bucket, Public off), but you don't have to. The bot creates it on first start.
 
-The LINE workflow persists its approved schedule separately so it can send reminders without requiring an F2 detector class. The team web approval path still requires its normal detector class mapping.
+Latency: Render has no Tokyo region, and Singapore is the closest. Each query between them takes about 70 ms, so a caregiver card that makes several queries takes a fraction of a second longer. If that becomes noticeable, a Singapore Supabase project would remove most of it.
 
-## Medicines and reminder times
+### 2. Render
+1. **New → Blueprint**, then choose this GitHub repository. Render reads [`render.yaml`](../render.yaml). While the bot is being tested, `render.yaml` deploys the `feature/cloud-v1` branch, so pick that branch when Render asks. If you create the service by hand instead, use runtime Docker, root directory `LINE-Yao`, health check path `/healthz`, and region Singapore.
+2. Paste the secrets it asks for: the LINE channel secret and access token, `GEMINI_API_KEY`, and the three Supabase values.
+3. Render builds the Docker image and deploys it. From then on, every push to the deployed branch that passes the GitHub Actions tests deploys automatically. That branch is `feature/cloud-v1` while testing, and `main` after the merge.
+4. Note the service URL (`https://line-yao-xxxx.onrender.com`) and the generated `TICK_TOKEN` (**Environment** tab).
 
-- **1 Upload photos** starts a draft. Use **Add medicine** to append a label and pill photo to a list of up to three medicines. **Edit / remove item** changes one medicine. **Replace entire list** starts a new draft. **Confirm all** applies the draft to the patient's reminders.
-- **3 Weekly schedule → Set reminder times** sets the clock for Morning, Noon, Evening and Bedtime. Enter times in 24-hour format using Taipei time. **Enable auto alerts** switches the current family from previews to automatic LINE reminders. **Switch to test mode** enables the patient's `/test` flow again. Setting the time alone keeps the current mode.
+### 3. LINE webhook
+Run this once from your computer, with `LINE_CHANNEL_ACCESS_TOKEN` in `LINE-Yao/.env`:
+```bash
+python tools/set_webhook.py https://line-yao-xxxx.onrender.com
+```
+It checks `/healthz`, has LINE verify the webhook, and saves it. In the LINE Developers Console (Messaging API tab), turn on **Use webhook** and **Webhook redelivery**, and turn off auto-reply messages.
 
-- Setting a slot to a new upcoming time schedules a regular reminder at that time. Taken confirms that specific reminder. The same slot and clock time are delivered once per date.
+### 4. cron-job.org
+Create a cron job with these settings:
+- **URL:** `https://line-yao-xxxx.onrender.com/tasks/tick`
+- **Schedule:** every minute
+- **Request method:** POST. Under **Advanced → Headers**, add `X-Tick-Token` with the `TICK_TOKEN` value from Render.
+- **Notifications:** turn on failure notifications so you hear if the bot stops answering. The first call after a sleep can take up to a minute, so an occasional timeout there is expected.
 
-## Tunnel options
+### 5. Try it on two phones
+1. Both people add the bot as a friend.
+2. The caregiver taps **Caregiver**, then **Pairing & role → Invite**, and sends the code to the elder privately. The elder taps **Patient** and pastes the code within 15 minutes.
+3. The caregiver uses **1 Upload photos** to send a label, then checks each row. A row with a TFDA photo says "check it matches the pill you have". A row without one asks for a photo.
+4. In **Set reminder times**, the caregiver sets the clock for each slot, then taps **Enable auto alerts**.
+5. At the reminder time, the elder taps **Taken** and gets "Recorded ✓".
 
-If Cloudflare Quick Tunnel reports HTTP 429, keep the START window open while it retries. The waiting time is saved locally across Stop and Start. For a fixed URL, point an existing managed HTTPS tunnel to `http://127.0.0.1:8001` and set `LINE_PUBLIC_WEBHOOK_URL=https://your-host.example/line/webhook` in this folder's `.env`. START verifies and registers that URL with LINE. Run the managed tunnel separately.
+## Using the bot
 
-## Check before sharing
+| Caregiver | Where |
+|---|---|
+| Start with a label | **1 Upload photos** (rich menu), or `/label` |
+| Check rows | **2 Check & confirm**, `/review`, `/row 3`, `/summary` |
+| Edit a row | **Edit** on the row card (guided), or `/edit d1 \| name \| 1 \| morning,evening \| after` |
+| Use your own pill photo | **Use my own photo** on the row card |
+| Add another label (up to 10 medicines) | **Add medicine** |
+| Reminder times and test mode | **3 Weekly schedule → Set reminder times** |
 
-Commit `.env.example` only. Keep `.env`, `.localdb/`, photos, logs, and tokens out of Git. If a credential ever appeared in Git, revoke or rotate it with its provider before coordinating any history cleanup with the team.
+The elder can use `/meds` to see current medicines and `/test` for a test reminder (test mode only). They can switch language with `/en` or `/zh`.
 
-Run the included checks with `python -m pip install pytest`, then `python -m pytest -q contract f1_prepare/tests/test_line_intake.py f1_prepare/tests/test_line_families.py`.
+## Local development
+
+Use Python 3.11 or later. Tesseract with `chi_tra` and `eng` is optional. Without it, the bot only uses Gemini.
+
+```bash
+cd LINE-Yao
+python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt pytest
+cp .env.example .env    # STORE=sqlite keeps data in .localdb/
+.venv/bin/python -m uvicorn line_bot:app --port 8001
+```
+
+To talk to it from LINE, point an HTTPS tunnel at port 8001, for example `cloudflared tunnel --url http://127.0.0.1:8001`. Then run `tools/set_webhook.py <tunnel URL>`. Use a separate test LINE channel so you don't take over the live bot's webhook.
+
+The standalone label reader is at `.venv/bin/python -m uvicorn f1_app:app --port 8000`, then open http://127.0.0.1:8000/api/label-reader.
+
+### Tests
+```bash
+.venv/bin/python -m pytest -q                                   # SQLite
+TEST_DATABASE_URL=postgresql://postgres:test@localhost:55432/lineyao \
+  TEST_STORE=postgres .venv/bin/python -m pytest -q             # everything on Postgres
+```
+
+To get a throwaway Postgres for the second command, run `docker run -d --rm -p 55432:5432 -e POSTGRES_PASSWORD=test -e POSTGRES_DB=lineyao postgres:16-alpine`. GitHub Actions runs both suites and a Docker build on every push.
+
+## Keep out of Git
+Only commit `.env.example`. Keep `.env`, `.localdb/`, photos, logs and keys out of the repository. If a credential ever reaches Git, revoke it with its provider first.
