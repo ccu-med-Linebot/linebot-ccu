@@ -70,7 +70,7 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 - **Effect size:** difference in % with a 95 % cluster-bootstrap interval (resampling whole images, because an F4 bag holds up to 5 drugs).
 - **Decision rule:** "Gemini is better" only if the adjusted p < 0.05 **and** the interval excludes 0; otherwise "no detectable difference".
 - **Detectable size:** 80 % power to detect a gap of about 13–21 percentage points (simulated). Photos (17 drugs) and subgroups are descriptive only.
-- **Sensitivity checks:** without three-meal drugs; single-drug images only; after Sam's safety rules; matching threshold 40 / 60; Gemini runs 2 and 3.
+- **Sensitivity checks:** without three-meal drugs; single-drug images only; after Sam's safety rules; matching threshold 40 / 60; Gemini runs 2 and 3; Gemini's meal "none" treated as blank (added after the pilot, before the freeze).
 
 **Not used:** full-text CER and WER. Gemini in the app outputs only JSON fields (no raw text); bag text has no single reading order (tables, two columns, two languages); and Chinese has no spaces, so "words" are undefined.
 
