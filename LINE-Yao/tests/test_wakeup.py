@@ -88,3 +88,23 @@ def test_tick_accepts_get_and_post_with_the_token(store, app_env):
         assert client.get("/tasks/tick").status_code == 403
         assert client.get("/tasks/tick", headers={"x-tick-token": "tick"}).status_code == 200
         assert client.post("/tasks/tick", headers={"x-tick-token": "tick"}).json() == {"families": 1}
+
+
+def test_scheduled_tick_waits_for_a_catch_up_in_progress_instead_of_skipping(store):
+    import asyncio
+    from types import SimpleNamespace
+
+    make_family(store)
+
+    async def scenario():
+        state = SimpleNamespace(store=store, sessions={}, secret=b"test", token="test", tick_lock=asyncio.Lock(),
+                                last_tick=datetime(2000, 1, 1, tzinfo=TAIPEI), last_purge=datetime(2000, 1, 1, tzinfo=TAIPEI))
+        now = datetime.now(TAIPEI)
+        async with state.tick_lock:  # a wake-up catch-up is running
+            assert await line_bot.tick_all(state, now, wait=False) is None  # another catch-up just skips
+            scheduled = asyncio.create_task(line_bot.tick_all(state, now))
+            await asyncio.sleep(0.05)
+            assert not scheduled.done()  # cron's call waits rather than reporting 0
+        return await scheduled
+
+    assert asyncio.run(scenario()) == 1

@@ -410,10 +410,14 @@ def session(state, family):
     return state.sessions[family]
 
 
-async def tick_all(state, now):
-    """Send due reminders and alerts for every family. Overlapping calls share one run."""
-    if state.tick_lock.locked():
-        return 0
+async def tick_all(state, now, *, wait=True):
+    """Send due reminders and alerts for every family; returns how many families were checked.
+
+    Runs never overlap. A scheduled call (wait=True) waits for a run in progress and then runs;
+    an opportunistic wake-up catch-up (wait=False) skips instead and returns None.
+    """
+    if not wait and state.tick_lock.locked():
+        return None
     async with state.tick_lock:
         families = await asyncio.to_thread(state.store.families)
         sessions = [session(state, family) for family in families]
@@ -431,7 +435,7 @@ async def catch_up(state):
     if now - state.last_tick < timedelta(seconds=55):
         return
     try:
-        await tick_all(state, now)
+        await tick_all(state, now, wait=False)
     except Exception:
         log.exception("Reminder catch-up failed")
 
