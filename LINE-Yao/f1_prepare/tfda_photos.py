@@ -16,6 +16,8 @@ from f1_prepare.images import thumbnail
 ALLOWED_HOST = "mcp.fda.gov.tw"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 15
+# TFDA's image server answers 403 to the default python-httpx User-Agent, so name the client.
+HEADERS = {"User-Agent": "LINE-Yao/1.0 (medication reminder bot)"}
 log = logging.getLogger(__name__)
 
 
@@ -28,7 +30,7 @@ def fetch(url: str) -> bytes:
     if not allowed(url):
         raise ValueError("not a TFDA photo link")
     data = bytearray()
-    with httpx.stream("GET", url, timeout=TIMEOUT, follow_redirects=False) as response:
+    with httpx.stream("GET", url, headers=HEADERS, timeout=TIMEOUT, follow_redirects=False) as response:
         response.raise_for_status()
         if not response.headers.get("content-type", "").startswith("image/"):
             raise ValueError("TFDA link did not return an image")
