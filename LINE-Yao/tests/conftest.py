@@ -1,3 +1,4 @@
+import os
 import sys
 from datetime import datetime
 from io import BytesIO
@@ -40,9 +41,46 @@ class Clock:
         return self.when
 
 
+class MemoryBucket:
+    """Stands in for a Cloud Storage bucket when tests run FirestoreStore against the emulator."""
+
+    def __init__(self):
+        self.blobs = {}
+
+    def blob(self, name):
+        bucket = self
+
+        class Blob:
+            def upload_from_string(self, data, content_type=None):
+                bucket.blobs[name] = bytes(data)
+
+            def download_as_bytes(self):
+                if name not in bucket.blobs:
+                    from google.api_core.exceptions import NotFound
+                    raise NotFound(name)
+                return bucket.blobs[name]
+
+            def delete(self):
+                bucket.blobs.pop(name, None)
+
+        return Blob()
+
+
+def firestore_store():
+    import uuid
+
+    from line_store_gcp import FirestoreStore
+    return FirestoreStore(project="demo-line-yao", prefix=f"t{uuid.uuid4().hex[:8]}_", bucket=MemoryBucket())
+
+
+def use_firestore():
+    """TEST_STORE=firestore plus FIRESTORE_EMULATOR_HOST runs every bot test against Firestore."""
+    return os.environ.get("TEST_STORE") == "firestore" and bool(os.environ.get("FIRESTORE_EMULATOR_HOST"))
+
+
 @pytest.fixture
 def store(tmp_path):
-    return SqliteStore(tmp_path)
+    return firestore_store() if use_firestore() else SqliteStore(tmp_path)
 
 
 def make_family(store, schedule=None, *, patient=PATIENT, caregiver=CAREGIVER):

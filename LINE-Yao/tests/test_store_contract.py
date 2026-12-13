@@ -5,38 +5,12 @@ SQLite always runs. Firestore runs when FIRESTORE_EMULATOR_HOST points at the Fi
 """
 
 import os
-import uuid
 
 import pytest
 
 import line_store
+from conftest import firestore_store
 from line_store import SqliteStore
-
-
-class MemoryBucket:
-    def __init__(self):
-        self.blobs = {}
-
-    def blob(self, name):
-        bucket = self
-
-        class Blob:
-            def upload_from_string(self, data, content_type=None):
-                bucket.blobs[name] = bytes(data)
-
-            def download_as_bytes(self):
-                if name not in bucket.blobs:
-                    from google.api_core.exceptions import NotFound
-                    raise NotFound(name)
-                return bucket.blobs[name]
-
-            def delete(self):
-                bucket.blobs.pop(name, None)
-
-        return Blob()
-
-    def list_blobs(self, prefix=""):
-        return [type("B", (), {"name": n})() for n in list(self.blobs) if n.startswith(prefix)]
 
 
 def backends():
@@ -47,10 +21,7 @@ def backends():
 
 @pytest.fixture(params=list(backends()))
 def store(request, tmp_path):
-    if request.param == "sqlite":
-        return SqliteStore(tmp_path)
-    from line_store_gcp import FirestoreStore
-    return FirestoreStore(project="demo-line-yao", prefix=f"t{uuid.uuid4().hex[:8]}_", bucket=MemoryBucket())
+    return SqliteStore(tmp_path) if request.param == "sqlite" else firestore_store()
 
 
 def advance(monkeypatch, seconds):
