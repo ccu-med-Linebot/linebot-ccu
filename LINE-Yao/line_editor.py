@@ -1,8 +1,10 @@
 """Edit one prescription field at a time in the caregiver chat."""
-from contextlib import closing
 from uuid import uuid4
 
-from contract.schema import Drug, SLOTS
+from contract.schema import Appearance, Drug, SLOTS
+from f1_prepare import tfda_photos
+from f1_prepare.api import get_lookup
+from f1_prepare.tfda import verify
 from line_menu import SLOT_LABELS, card, text_line
 
 
@@ -11,20 +13,19 @@ def edit_button(label, data):
 
 
 class GuidedEditor:
-    def copy_active_draft(self, db):
+    def copy_active_draft(self):
+        """Start a draft from the approved prescription. Its rows were already checked once."""
         active = self.bot.schedule
         schedule = active.model_copy(deep=True, update={
             "schedule_id": "sch_" + uuid4().hex, "approved": False, "approved_at": None, "approved_by": None})
-        self.save(db, "draft", schedule.model_dump_json())
-        db.execute("""INSERT INTO line_pill_photos SELECT ?,drug_id,image FROM line_pill_photos
-                      WHERE schedule_id=?""", (schedule.schedule_id, active.schedule_id))
+        self.bot.store.copy_photos(self.family, active.schedule_id, schedule.schedule_id)
+        self.save_draft(schedule, confirmed={drug.drug_id for drug in schedule.drugs})
         return schedule
 
     def editable_schedule(self):
         schedule = self.draft()
         if not schedule and self.bot.schedule:
-            with closing(self.bot.connect()) as db, db:
-                schedule = self.copy_active_draft(db)
+            schedule = self.copy_active_draft()
         return schedule
 
     def correction(self, *, review=False):
@@ -32,6 +33,17 @@ class GuidedEditor:
         if review or not schedule:
             return self.review(schedule)
         return self.pick_drug(schedule, 0)
+
+    def renamed(self, schedule, drug):
+        """Recheck a renamed drug against TFDA and replace a TFDA photo that no longer fits."""
+        drug.verified, drug.tfda_permit, drug.name_en, drug.pill_class = False, None, None, None
+        drug.appearance = Appearance()
+        flags = verify(drug, get_lookup())
+        schedule.flags = [f for f in schedule.flags if f.split(":", 1)[0] != drug.drug_id] + flags
+        photos = self.bot.store.photos(self.family, schedule.schedule_id)
+        if photos.get(drug.drug_id, {}).get("source") == "tfda":
+            self.bot.store.delete_photos(self.family, schedule.schedule_id, [drug.drug_id])
+        tfda_photos.attach(self.bot.store, self.family, schedule.schedule_id, [drug])
 
     def pick_drug(self, schedule, offset):
         prefix = f"fix:{schedule.schedule_id}:{schedule.version}:"
@@ -52,6 +64,7 @@ class GuidedEditor:
         drug = next((d for d in schedule.drugs if d.drug_id == drug_id), None)
         if not drug:
             return self.review(schedule)
+        index = schedule.drugs.index(drug)
         prefix = f"fix:{sid}:{version}:{drug_id}:"
         back = edit_button(self.t("返回", "Back"), prefix+"choose")
         fields = {"name": self.t("藥名", "Name"), "pills_per_dose": self.t("每次數量", "Dose"),
@@ -66,7 +79,11 @@ class GuidedEditor:
             return card(drug.name or drug_id, [text_line(f"{label} · {value or '—'}")
                         for label, value in zip(fields.values(), values)],
                         [edit_button(label, prefix+key) for key,label in fields.items()] +
-                        ([edit_button(self.t("移除此項", "Remove item"), prefix+"remove")] if len(schedule.drugs) > 1 else []))
+                        ([edit_button(self.t("移除此項", "Remove item"), prefix+"remove")] if len(schedule.drugs) > 1 else []) +
+                        [edit_button(self.t("返回此項", "Back to row"), prefix+"row")])
+        if action == "row":
+            self.clear_mode()
+            return self.row_card(schedule, index)
         if action == "remove":
             return card(self.t("移除此項？", "Remove this item?"), [text_line(drug.name or drug_id)],
                         [edit_button(self.t("確認移除", "Remove from draft"), prefix+"remove-ok"), back])
@@ -74,8 +91,7 @@ class GuidedEditor:
             return self.edit("/remove " + drug_id)
         if action in {"name", "pills_per_dose"}:
             if typed is None:
-                with closing(self.bot.connect()) as db, db:
-                    self.save(db, "mode", data)
+                self.save("mode", data)
                 prompt = self.t("請輸入正確藥名。", "Type the correct medication name.") if action == "name" else self.t(
                     "請輸入每次的整數顆數。", "Type the whole number of pills per dose.")
                 return card(fields[action], [text_line(drug.name or drug_id, bold=True), text_line(prompt)], [back])
@@ -83,8 +99,6 @@ class GuidedEditor:
                     (not typed.isascii() or not typed.isdigit() or not 1 <= int(typed) <= 999)):
                 return self.guided(data)
             changes = {action: typed if action == "name" else int(typed)}
-            if action == "name" and typed != drug.name:
-                changes.update(verified=False, name_en=None, tfda_permit=None, pill_class=None, appearance={})
         elif action == "meal":
             return card(fields["meal"], [text_line(drug.name or drug_id)],
                         [edit_button(label, prefix+"meal="+key) for key,label in meals.items()]+[back])
@@ -108,7 +122,7 @@ class GuidedEditor:
         else:
             return self.review(schedule)
         updated = Drug.model_validate({**drug.model_dump(), **changes})
-        schedule.drugs = [updated if d.drug_id == drug_id else d for d in schedule.drugs]
+        schedule.drugs[index] = updated
         resolved = {
             "pills_per_dose": "quantity per dose missing or invalid",
             "slots": "fixed time slots missing or unclear",
@@ -116,10 +130,9 @@ class GuidedEditor:
         }
         cleared = {f"{drug_id}: {value}" for field in changes for value in (field, resolved.get(field)) if value}
         schedule.flags = [flag for flag in schedule.flags if flag not in cleared]
+        if changes.get("name", drug.name) != drug.name:
+            self.renamed(schedule, updated)
         schedule.version += 1
-        with closing(self.bot.connect()) as db, db:
-            if "appearance" in changes:
-                db.execute("DELETE FROM line_pill_photos WHERE schedule_id=? AND drug_id=?", (sid,drug_id))
-            self.save(db,"draft",schedule.model_dump_json())
-            db.execute("DELETE FROM line_intake WHERE key='mode'")
-        return self.review(schedule)
+        self.clear_mode()
+        self.save_draft(schedule, unconfirm={drug_id})
+        return self.row_card(schedule, index, notice=self.t("已更新，請再確認此項。", "Updated. Check this row again."))
