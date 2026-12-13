@@ -18,7 +18,7 @@ On mock medicine-bag labels that reproduce 7 real Taiwanese bag layouts, how do 
 |---|---|---|
 | **Gemini** | Vision-language model (VLM): reads the image and answers directly in structured fields | JSON: one object per drug |
 | **Tesseract** (traditional OCR) | Classic OCR (optical character recognition) on the whole image, then a layout-free rule extractor: Sam's own word rules for dose / meal / times without his layout check, the same OCR text, Sam's own word rules for dose / meal / times without the layout check, names found by anchor words (藥名, 品名, Drug name …), no drug dictionary | JSON: same fields |
-| **Tesseract (tuned)** | Same OCR text, rules extended in 5 general categories and **tuned on the test labels**. Secondary result: a best case for rule-based OCR, optimistic by design | JSON: same fields |
+| **Tesseract (tuned)** | Same OCR text, rules extended in 5 general categories and **tuned on the test labels**. Secondary result: a best case for rule-based OCR, optimistic by design. Also checked once on 84 **fresh** labels (new drugs and doses, same formats) to see whether the tuning generalises | JSON: same fields |
 | **Combined** | What the app actually does: Gemini first; Tesseract fills missing fields, or takes over completely if Gemini fails | JSON: same fields |
 
 All three return the same JSON fields per drug:
