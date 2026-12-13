@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 
 from contract.schema import Schedule  # noqa: E402
 from line_bot import TAIPEI, Bot  # noqa: E402
-from line_store import SqliteStore  # noqa: E402
+from line_store import MissingObject, SqliteStore  # noqa: E402
 
 PATIENT, CAREGIVER, OTHER = ("U" + c * 32 for c in "123")
 
@@ -42,7 +42,7 @@ class Clock:
 
 
 class MemoryBucket:
-    """Stands in for a Cloud Storage bucket when tests run FirestoreStore against the emulator."""
+    """Stands in for the Supabase Storage bucket when tests run PostgresStore."""
 
     def __init__(self):
         self.blobs = {}
@@ -56,8 +56,7 @@ class MemoryBucket:
 
             def download_as_bytes(self):
                 if name not in bucket.blobs:
-                    from google.api_core.exceptions import NotFound
-                    raise NotFound(name)
+                    raise MissingObject(name)
                 return bucket.blobs[name]
 
             def delete(self):
@@ -66,21 +65,32 @@ class MemoryBucket:
         return Blob()
 
 
-def firestore_store():
+def postgres_store():
+    """A PostgresStore in a fresh schema of TEST_DATABASE_URL, so tests never share rows."""
     import uuid
 
-    from line_store_gcp import FirestoreStore
-    return FirestoreStore(project="demo-line-yao", prefix=f"t{uuid.uuid4().hex[:8]}_", bucket=MemoryBucket())
+    from line_store_pg import PostgresStore
+    return PostgresStore(os.environ["TEST_DATABASE_URL"], schema=f"t_{uuid.uuid4().hex[:10]}", bucket=MemoryBucket())
 
 
-def use_firestore():
-    """TEST_STORE=firestore plus FIRESTORE_EMULATOR_HOST runs every bot test against Firestore."""
-    return os.environ.get("TEST_STORE") == "firestore" and bool(os.environ.get("FIRESTORE_EMULATOR_HOST"))
+def use_postgres():
+    """TEST_STORE=postgres plus TEST_DATABASE_URL runs every bot test against Postgres."""
+    return os.environ.get("TEST_STORE") == "postgres" and bool(os.environ.get("TEST_DATABASE_URL"))
+
+
+@pytest.fixture(autouse=True)
+def ignore_local_env_file(monkeypatch):
+    """Tests set their own settings; a developer's LINE-Yao/.env must not leak into them."""
+    import line_bot
+    monkeypatch.setattr(line_bot, "load_dotenv", lambda *a, **k: False)
+    for key in ("LINE_ALERT_MINUTES", "LINE_SLOT_TIMES", "LINE_TEST_ONLY", "STORE", "SCHEDULER", "GEMINI_API_KEY",
+                "GEMINI_MODELS", "GEMINI_MODEL", "VLM", "PUBLIC_BASE_URL", "TICK_TOKEN", "DATABASE_URL"):
+        monkeypatch.delenv(key, raising=False)
 
 
 @pytest.fixture
 def store(tmp_path):
-    return firestore_store() if use_firestore() else SqliteStore(tmp_path)
+    return postgres_store() if use_postgres() else SqliteStore(tmp_path)
 
 
 def make_family(store, schedule=None, *, patient=PATIENT, caregiver=CAREGIVER):

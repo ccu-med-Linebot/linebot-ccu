@@ -1,7 +1,7 @@
 """The same behaviour from every Store backend.
 
-SQLite always runs. Firestore runs when FIRESTORE_EMULATOR_HOST points at the Firestore emulator
-(CI starts one); its photos and cache go to an in-memory bucket stand-in.
+SQLite always runs. Postgres runs when TEST_DATABASE_URL is set (CI starts a Postgres service);
+its photos and cache go to an in-memory stand-in for the Supabase Storage bucket.
 """
 
 import os
@@ -9,19 +9,19 @@ import os
 import pytest
 
 import line_store
-from conftest import firestore_store
+from conftest import postgres_store
 from line_store import SqliteStore
 
 
 def backends():
     yield "sqlite"
-    if os.environ.get("FIRESTORE_EMULATOR_HOST"):
-        yield "firestore"
+    if os.environ.get("TEST_DATABASE_URL"):
+        yield "postgres"
 
 
 @pytest.fixture(params=list(backends()))
 def store(request, tmp_path):
-    return SqliteStore(tmp_path) if request.param == "sqlite" else firestore_store()
+    return SqliteStore(tmp_path) if request.param == "sqlite" else postgres_store()
 
 
 def advance(monkeypatch, seconds):
@@ -29,8 +29,8 @@ def advance(monkeypatch, seconds):
     later = real_time.time() + seconds
     monkeypatch.setattr(line_store.time, "time", lambda: later)
     try:
-        import line_store_gcp
-        monkeypatch.setattr(line_store_gcp.time, "time", lambda: later)
+        import line_store_pg
+        monkeypatch.setattr(line_store_pg.time, "time", lambda: later)
     except ImportError:
         pass
 
@@ -89,7 +89,10 @@ def test_state_language_and_receipts(store):
     assert store.language("caregiver") == "en" and store.language("someone-new") == "zh"
     assert store.membership("someone-new") is None
     assert not store.receipt_seen(family, "1")
-    store.add_receipt(family, "1")
+    assert store.add_receipt(family, "1")
+    assert not store.add_receipt(family, "1")
+    assert store.receipt_seen(family, "1")
+    store.purge_receipts(days=7)
     assert store.receipt_seen(family, "1")
 
 

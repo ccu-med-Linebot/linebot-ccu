@@ -1,6 +1,11 @@
 # LINE-Yao (來吃藥)
 
-LINE-Yao is a LINE bot demo for pairing caregivers and patients, reviewing medicine labels and photos, and sending scheduled reminders.
+LINE-Yao is a LINE bot for caregivers and elders:
+- The caregiver photographs a prescription.
+- The bot reads it with Gemini (Tesseract as fallback) and attaches official TFDA pill photos.
+- The caregiver checks it one row at a time.
+- The paired elder gets reminders with a **Taken** button.
 
-- [LINE-Yao Pairing v2](LINE-Yao/) includes the standalone Windows START and STOP buttons and setup instructions.
-- [Experiments](experiments/) contains the label-reading evaluation.
+- [LINE-Yao](LINE-Yao/) is the bot. It runs on Render with Supabase and cron-job.org; setup steps are in its README.
+- [Experiments](experiments/) contains the Gemini vs Tesseract label-reading evaluation.
+- [render.yaml](render.yaml) is the Render deployment blueprint. [.github/workflows/tests.yml](.github/workflows/tests.yml) runs the tests that gate each deploy.

@@ -404,17 +404,36 @@ def session(state, family):
         bot = Bot(state.store, family, state.secret.decode(), state.token,
                   default_times=slot_times(), test_only=os.environ.get("LINE_TEST_ONLY") == "1",
                   delay=int(os.environ.get("LINE_ALERT_MINUTES", "30")),
-                  public_url=os.environ.get("PUBLIC_BASE_URL"))
+                  public_url=os.environ.get("PUBLIC_BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL"))
         state.sessions[family] = SimpleNamespace(bot=bot, intake=CaregiverIntake(bot),
                                                 intake_lock=asyncio.Lock(), token=state.token, store=state.store)
     return state.sessions[family]
 
 
 async def tick_all(state, now):
-    families = await asyncio.to_thread(state.store.families)
-    sessions = [session(state, family) for family in families]
-    await asyncio.gather(*(asyncio.to_thread(s.bot.tick, now) for s in sessions))
-    return len(sessions)
+    """Send due reminders and alerts for every family. Overlapping calls share one run."""
+    if state.tick_lock.locked():
+        return 0
+    async with state.tick_lock:
+        families = await asyncio.to_thread(state.store.families)
+        sessions = [session(state, family) for family in families]
+        await asyncio.gather(*(asyncio.to_thread(s.bot.tick, now) for s in sessions))
+        state.last_tick = now
+        if now - state.last_purge > timedelta(hours=1):
+            await asyncio.to_thread(state.store.purge_receipts)
+            state.last_purge = now
+        return len(sessions)
+
+
+async def catch_up(state):
+    """A free Render instance sleeps when idle. Whatever request wakes it also sends overdue reminders."""
+    now = taipei_now()
+    if now - state.last_tick < timedelta(seconds=55):
+        return
+    try:
+        await tick_all(state, now)
+    except Exception:
+        log.exception("Reminder catch-up failed")
 
 
 @asynccontextmanager
@@ -429,10 +448,13 @@ async def lifespan(app):
     state.sessions = {}
     state.pairing_lock = asyncio.Lock()
     state.rich = RichMenu(state.token)
+    state.tick_lock = asyncio.Lock()
+    state.last_tick = state.last_purge = datetime(2000, 1, 1, tzinfo=TAIPEI)
     stop = asyncio.Event()
 
     async def local_scheduler():
-        # Hosted deployments set SCHEDULER=cloud and call /tasks/tick from Cloud Scheduler instead.
+        # Hosted deployments set SCHEDULER=cloud: cron-job.org calls /tasks/tick every minute,
+        # and any request that wakes a sleeping instance runs catch_up() as well.
         while not stop.is_set():
             try:
                 await tick_all(state, taipei_now())
@@ -450,6 +472,8 @@ async def lifespan(app):
     tasks = [asyncio.create_task(refresh_caregiver_menus())]
     if os.environ.get("SCHEDULER", "local") == "local":
         tasks.append(asyncio.create_task(local_scheduler()))
+    else:
+        tasks.append(asyncio.create_task(catch_up(state)))  # just woke up: send anything overdue
     try:
         yield
     finally:
@@ -466,8 +490,9 @@ def healthz():
     return {"ok": True}
 
 
-@app.post("/tasks/tick")
+@app.api_route("/tasks/tick", methods=["GET", "POST"])
 async def scheduled_tick(request: Request):
+    """cron-job.org calls this every minute. It sends due reminders and keeps a free instance awake."""
     expected = os.environ.get("TICK_TOKEN", "")
     given = request.headers.get("x-tick-token", "")
     if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
@@ -502,8 +527,18 @@ def welcome():
         message_action("照顧者 · Caregiver", "/caregiver"), message_action("長者 · Patient", "/patient")])
 
 
+def reading_notice(intake, event):
+    """An instant reply for a label photo, so the caregiver knows the bot woke up and is reading it."""
+    if event.get("message", {}).get("type") != "image" or (intake.read("mode") or "") not in {"label", "add-label"}:
+        return None
+    return {"type": "text", "text": intake.t("📷 收到藥袋照片，正在讀取，約 10–30 秒…",
+                                             "📷 Label received. Reading it now, about 10–30 seconds…")}
+
+
 async def caregiver_input(state, event):
     try:
+        if notice := await asyncio.to_thread(reading_notice, state.intake, event):
+            await reply(state, event, notice)  # the result follows as a push message
         async with state.intake_lock:
             member = state.store.membership(event["source"]["userId"])
             if member != (state.bot.family, "caregiver"):
@@ -603,9 +638,14 @@ async def webhook(request: Request, background: BackgroundTasks):
     expected = base64.b64encode(hmac.digest(state.secret, body, hashlib.sha256))
     if not hmac.compare_digest(request.headers.get("x-line-signature", "").encode(), expected):
         raise HTTPException(401, "Invalid LINE signature")
+    background.add_task(catch_up, state)
     for event in json.loads(body).get("events", []):
         source = event.get("source", {})
         if source.get("type") != "user" or event.get("mode") == "standby":
+            continue
+        # LINE redelivers events a sleeping instance did not answer in time; handle each one once.
+        if (event_id := event.get("webhookEventId")) and not await asyncio.to_thread(
+                state.store.add_receipt, "_events", event_id):
             continue
         user_id = source.get("userId")
         command = (event["message"].get("text") or "").strip().lower() if event["type"] == "message" else ""

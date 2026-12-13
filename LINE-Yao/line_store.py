@@ -1,8 +1,8 @@
 """Everything the LINE bot keeps between messages.
 
 `Store` is the interface. `SqliteStore` keeps it in one local file for tests and local development;
-`line_store_gcp.FirestoreStore` keeps it in Firestore and Cloud Storage for the hosted bot.
-`make_store()` picks one from STORE (sqlite by default, or firestore).
+`line_store_pg.PostgresStore` keeps it in Supabase (Postgres + Storage) for the hosted bot.
+`make_store()` picks one from STORE (sqlite by default, or postgres).
 
 Data model, the same in both backends:
 - users: LINE user id -> family and role (caregiver or patient), language, the caregiver's home family,
@@ -11,7 +11,7 @@ Data model, the same in both backends:
 - state: per-family key/value strings (draft, active, mode, reminder_settings, ...).
 - photos: JPEG bytes per (family, schedule, drug) with their sha256 and source (caregiver or tfda).
 - doses: one row per reminder: slot, due (ISO text), reminded, confirmed, alerted, cancelled.
-- receipts: LINE image message ids already handled.
+- receipts: LINE message and webhook event ids already handled (purged after a week).
 - cache: shared bytes by key, e.g. resized TFDA reference photos.
 """
 
@@ -29,6 +29,10 @@ ROOT = Path(__file__).resolve().parent
 INVITE_SECONDS = 900
 LEAVE_SECONDS = 300
 DOSE_FIELDS = ("id", "slot", "due", "reminded", "confirmed", "alerted", "cancelled", "confirmed_at")
+
+
+class MissingObject(KeyError):
+    """A stored photo or cache object does not exist."""
 
 
 def invite_digest(code: str) -> str:
@@ -71,7 +75,8 @@ class Store(Protocol):
     def cancel_open_doses(self, family: str) -> None: ...  # unconfirmed and not yet alerted
     # Image receipts and shared cache
     def receipt_seen(self, family: str, message_id: str) -> bool: ...
-    def add_receipt(self, family: str, message_id: str) -> None: ...
+    def add_receipt(self, family: str, message_id: str) -> bool: ...  # False if it was already there
+    def purge_receipts(self, days: int = 7) -> None: ...
     def cache_get(self, key: str) -> bytes | None: ...
     def cache_put(self, key: str, value: bytes) -> None: ...
 
@@ -97,7 +102,8 @@ class SqliteStore:
                     reminded INTEGER NOT NULL DEFAULT 0, confirmed INTEGER NOT NULL DEFAULT 0,
                     alerted INTEGER NOT NULL DEFAULT 0, cancelled INTEGER NOT NULL DEFAULT 0,
                     confirmed_at TEXT, PRIMARY KEY(family, id));
-                CREATE TABLE IF NOT EXISTS receipts(family TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY(family, id));
+                CREATE TABLE IF NOT EXISTS receipts(
+                    family TEXT NOT NULL, id TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(family, id));
                 CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, value BLOB NOT NULL);
             """)
 
@@ -307,7 +313,12 @@ class SqliteStore:
 
     def add_receipt(self, family, message_id):
         with closing(self.connect()) as db, db:
-            db.execute("INSERT OR IGNORE INTO receipts VALUES(?,?)", (family, message_id))
+            return db.execute("INSERT OR IGNORE INTO receipts VALUES(?,?,?)",
+                              (family, message_id, int(time.time()))).rowcount > 0
+
+    def purge_receipts(self, days=7):
+        with closing(self.connect()) as db, db:
+            db.execute("DELETE FROM receipts WHERE created < ?", (int(time.time()) - days * 86400,))
 
     def cache_get(self, key):
         with closing(self.connect()) as db:
@@ -320,7 +331,7 @@ class SqliteStore:
 
 
 def make_store() -> Store:
-    if os.environ.get("STORE") == "firestore":
-        from line_store_gcp import FirestoreStore
-        return FirestoreStore()
+    if os.environ.get("STORE") == "postgres":
+        from line_store_pg import PostgresStore
+        return PostgresStore()
     return SqliteStore(Path(os.environ.get("LOCAL_DB", ROOT / ".localdb")))

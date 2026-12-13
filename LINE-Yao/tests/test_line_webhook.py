@@ -6,7 +6,7 @@ import json
 from fastapi.testclient import TestClient
 
 import line_bot
-from conftest import CAREGIVER, OTHER, PATIENT, firestore_store, fixture_schedule, png, use_firestore
+from conftest import CAREGIVER, OTHER, PATIENT, fixture_schedule, png, postgres_store, use_postgres
 
 
 def action(card, index=0):
@@ -28,10 +28,12 @@ def test_pairing_corrections_and_leaving_through_the_webhook(tmp_path, monkeypat
     async def unlink(*_):
         pass
 
-    if use_firestore():
-        shared = firestore_store()  # one store for every restart below, like a real database
+    if use_postgres():
+        shared = postgres_store()  # one store for every restart below, like a real database
         monkeypatch.setattr(line_bot, "make_store", lambda: shared)
     monkeypatch.setattr(line_bot, "reply", collect)
+    pushed = []
+    monkeypatch.setattr(line_bot.Bot, "push", lambda bot, user, message, key: pushed.append((user, key)))
     monkeypatch.setattr(line_bot, "link_menu", lambda *_: None)
     monkeypatch.setattr(line_bot, "unlink_menu", unlink)
 
