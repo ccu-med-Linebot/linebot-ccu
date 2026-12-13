@@ -1,0 +1,26 @@
+# Decisions log
+
+Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest first.
+
+## 2026-12-13: methods review (8 stages)
+
+| # | Decision | Reason |
+|---|---|---|
+| 1 | Main claim: compare the LLM reader (Gemini) with traditional OCR (Tesseract) | Purpose of the course results section |
+| 2 | Traditional side = Sam's parser as shipped **plus** a layout-free baseline (`tesseract_base`) | Sam's parser is expected to reject almost every layout; comparing only against it would be a straw man |
+| 3 | Baseline uses Sam's existing word rules (dose, meal, times) without the layout check; no new rules written | Rules written by us from our own labels would overfit; Sam's rules predate the labels |
+| 4 | Baseline finds names by anchor words only (藥名 / 品名 / 藥品名稱 / Drug name, or else the first line with TABLETS / CAPSULES / mg / 錠 / 膠囊); **no TFDA dictionary** | All mock drugs come from the same 6,118-drug TFDA list, so a dictionary search would be an unfair advantage |
+| 5 | No real bags beyond W7; claim limited to mock labels with real layouts | No access to real bags |
+| 6 | ≤ 1 week, no new photos | Deadline |
+| 7 | Design A: current 98 images; W1–W6 and simulated damage are future work | Deadline and unknown Gemini quota |
+| 8 | Gemini repeated 3× on 26 images (13 photos + their digital twins) | Measure run-to-run variation; no temperature is set in Sam's code |
+| 9 | Primary metric: drug fully correct %; everything else secondary | One pre-chosen number prevents choosing the best-looking metric afterwards |
+| 10 | Keep the lenient three-meal rule (三餐 = morning + noon + evening); report that type separately; sensitivity check without it | It is what the bag means; neither method was given the rule |
+| 11 | Ask for the original phone photos (not the iLovePDF copies) | The PDF compression would mix compression with camera effects |
+| 12 | Feed photos **as shot**, no rotation; record each file's EXIF orientation | Closest to the app, which never straightens photos; the orientation tag shows when Tesseract sees sideways text |
+| 13 | Pilot on 7 digital labels (F1_01 … F7_01) before freezing; the pilot may fix bugs only | Catch bugs and ceiling or floor effects early without tuning on results |
+| 14 | Consensus audit after the full run | Catch answer-sheet errors |
+| 15 | Add cost per image (logged token counts × Google's published price, cited on the run date) and a privacy row (cloud vs on-device) | Reviewer's strongest practical point |
+| 16 | Primary test: exact McNemar, 2 comparisons, Holm; cluster-bootstrap interval; decision rule requires both p < 0.05 and an interval excluding 0 | Paired yes/no data; F4 drugs share an image |
+| 17 | Photos, breakdowns and combined vs Gemini are descriptive only | Power too low (17 photo drugs need a gap of 50+ points) |
+| 18 | Full-text CER and WER dropped; name CER used instead | Gemini outputs JSON only; label text has no single reading order; Chinese has no word spaces |
