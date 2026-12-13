@@ -1,5 +1,4 @@
 data/photos/
-data/mock_labels/
 prototypes/samples/
 results/raw/
 data/web_candidates/**/*.pdf

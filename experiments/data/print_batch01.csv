@@ -1,0 +1,14 @@
+label_id,why_chosen
+F1_03,explicit; 3 slots; before meal
+F3_05,explicit; evening + bedtime; after meal
+F4_01,5 drugs on one bag; no-meal first drug
+F5_02,as needed (prn); text times
+F5_05,explicit; 4 slots; symbol times only
+F7_06,no meal rule; symbols + text times
+F7_12,explicit; 2 pills; text times
+F2_01,half pill (blank pills_per_dose)
+F6_08,frequency only (no slots); 2 pills
+F6_10,three meals; 2 pills
+F2_02,no meal rule; morning + noon
+F2_04,as needed (prn)
+F6_05,bedtime only; explicit; no meal rule
