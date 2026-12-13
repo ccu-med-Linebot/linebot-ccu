@@ -6,7 +6,7 @@ Agreed 2026-12-13 after an 8-stage methods review. Decisions and their reasons a
 On mock medicine-bag labels that reproduce 7 real Taiwanese bag layouts, how do the app's vision-language model reader (Gemini) and traditional OCR (Tesseract, with the app's parser and with a layout-free baseline) differ in
 
 - **field-level accuracy**, especially confidently wrong times and doses;
-- **processing time**, cost and privacy;
+- **processing time**, plus practical cost (free plan) and privacy;
 
 and does the difference hold on phone photos of the same labels?
 
@@ -38,7 +38,7 @@ and does the difference hold on phone photos of the same labels?
   - name CER;
   - seconds per image;
   - Gemini agreement over 3 runs;
-  - tokens and cost per image.
+  - tokens per image (cost is $0 on the free plan).
 - **Moderators (breakdowns):** direction type, format, time style, drugs per label, digital vs photo.
 - **Mediators (explanations):**
   - OCR text quality (name found in raw text);
@@ -76,7 +76,7 @@ and does the difference hold on phone photos of the same labels?
 **Secondary (descriptive, with 95 % Wilson or bootstrap intervals, no significance tests):**
 - per-field outcomes; breakdowns; name CER; time (median, 90th percentile);
 - combined vs Gemini; digital vs photo on the same 13 labels;
-- Gemini agreement and per-run score; cost per image;
+- Gemini agreement and per-run score; tokens per image; privacy terms ([Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms), effective 2026-03-23);
 - text-level OCR metric.
 
 **Sensitivity checks of the primary conclusion:**

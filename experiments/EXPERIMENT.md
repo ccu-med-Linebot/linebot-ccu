@@ -62,8 +62,8 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 | Also measured | Definition |
 |---|---|
 | Gemini consistency | Gemini run 3× on 26 images (13 photos + their digital twins): % of drugs with identical answers, and each run's score |
-| Cost per image | Tokens logged per call × Google's published price (cited with date) |
-| Privacy | Gemini sends the photo to Google's cloud; Tesseract runs on the device |
+| Cost and limits | Free plan: $0 per image, but with daily request limits. Tokens per image are logged to show the load |
+| Privacy | Gemini sends the photo to Google's cloud; Tesseract runs on the device (see 3.4b) |
 
 ### 1.5 Statistics
 - **Primary test:** on the 122 digital drugs, Gemini vs Tesseract and Gemini vs Tesseract-base, using the exact McNemar test (for paired yes/no results), Holm-corrected for 2 comparisons.
@@ -193,8 +193,11 @@ Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
 | | Gemini | Tesseract |
 |---|---|---|
 | Same answer over 3 runs | ⟨TBD⟩ % | 100 % (deterministic) |
-| Cost per 1,000 images | ⟨TBD⟩ (price source and date: ⟨TBD⟩) | 0 (local) |
+| Cost | $0 on the free plan; tokens per image ⟨TBD⟩; daily request limits apply | $0 (local) |
 | Where the photo goes | Google's cloud API | Stays on the device |
+| Data use on the free plan | Google may use prompts, images and answers to improve its products, and human reviewers may read them; the terms say: "Do not submit sensitive, confidential, or personal information to the Unpaid Services." | Not applicable |
+
+Source: [Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms), effective 2026-03-23. Implication: this experiment uses synthetic labels only, but **real patients' bag photos must not go to the free plan**. A real deployment would at least need the paid plan, where Google says it does not use prompts or images to improve its products. The same terms also restrict use "in clinical practice, to provide medical advice"; the team should review this (not a legal conclusion).
 
 ### 3.5 Sample results
 Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): both correct, only Gemini correct, Gemini wrong, all failed, the real bag W7, and a pictogram-only label. ⟨TBD: pick 2–3 for slides⟩

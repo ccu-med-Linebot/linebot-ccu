@@ -2,6 +2,14 @@
 
 Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest first.
 
+## 2026-12-13: free plan, privacy and W7
+
+| # | Decision | Reason |
+|---|---|---|
+| 19 | Replaces #15 on cost: no price calculation. Report $0 on the free plan, daily limits, and tokens per image | The user runs Gemini on the free plan |
+| 20 | The privacy row quotes the free-plan terms: Google may use inputs to improve products, human reviewers may read them, and "Do not submit sensitive, confidential, or personal information to the Unpaid Services" ([Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms), effective 2026-03-23) | Strongest practical difference between the methods; checked on the official page |
+| 21 | Before the freeze, check W7 for visible personal information; mask it or exclude W7 from the Gemini run | W7 is a real bag photo, and the free plan must not receive personal information |
+
 ## 2026-12-13: methods review (8 stages)
 
 | # | Decision | Reason |
