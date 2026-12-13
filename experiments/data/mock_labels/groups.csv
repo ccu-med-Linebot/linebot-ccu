@@ -1,0 +1,13 @@
+group_id,label_ids,condition
+G01,F6_01;F2_01;F7_01,clear
+G02,F5_01;F1_01;F3_01;F6_02,clear
+G03,F2_02;F5_02;F7_02,clear
+G04,F6_03;F5_03;F7_03;F2_03,clear
+G05,F5_04;F3_02;F7_04,clear
+G06,F6_04;F2_04;F5_05;F3_03,clear
+G07,F6_05;F5_06;F3_04,clear
+G08,F6_06;F5_07;F3_05;F2_05,clear
+G09,F1_02;F3_06;F6_07,clear
+G10,F2_06;F7_05;F1_03;F3_07,clear
+G11,F3_08;F7_06;F1_04,clear
+G12,F7_07;F2_07;F3_09;F5_08,clear
