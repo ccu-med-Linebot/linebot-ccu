@@ -108,3 +108,22 @@ def test_scheduled_tick_waits_for_a_catch_up_in_progress_instead_of_skipping(sto
         return await scheduled
 
     assert asyncio.run(scenario()) == 1
+
+
+def test_approval_reaches_the_patient_in_the_same_request(store, app_env):
+    from line_intake import CaregiverIntake
+    family = make_family(store)
+    schedule = fixture_schedule(drugs=1)
+    schedule.approved = False
+    for drug in schedule.drugs:
+        store.put_photo(family, schedule.schedule_id, drug.drug_id, png())
+    store.update(family, {"draft": schedule.model_dump_json(),
+                          "row_confirmed": json.dumps([d.drug_id for d in schedule.drugs])})
+    with TestClient(line_bot.app) as client:
+        app_env["push"].clear()  # ignore anything sent at startup
+        post(client, {"type": "postback", "source": {"type": "user", "userId": CAREGIVER}, "replyToken": "r",
+                      "postback": {"data": f"approve={schedule.schedule_id}:{schedule.version}"}})
+        assert CaregiverIntake(line_bot.session(line_bot.app.state, family).bot).draft() is None
+    to_patient = [(key, message) for user, key, message in app_env["push"] if user == PATIENT]
+    assert to_patient and "/medicines/medicines/" in to_patient[0][0]
+    assert "照顧者已更新藥單" in str(to_patient[0][1])

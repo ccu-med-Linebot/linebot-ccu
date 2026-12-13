@@ -2,7 +2,6 @@
 from uuid import uuid4
 
 from contract.schema import Appearance, Drug, SLOTS
-from f1_prepare import tfda_photos
 from f1_prepare.api import get_lookup
 from f1_prepare.tfda import verify
 from line_menu import SLOT_LABELS, card, text_line
@@ -35,15 +34,11 @@ class GuidedEditor:
         return self.pick_drug(schedule, 0)
 
     def renamed(self, schedule, drug):
-        """Recheck a renamed drug against TFDA and replace a TFDA photo that no longer fits."""
+        """Recheck a renamed drug's name against the TFDA list. The caregiver's pill photo stays."""
         drug.verified, drug.tfda_permit, drug.name_en, drug.pill_class = False, None, None, None
         drug.appearance = Appearance()
         flags = verify(drug, get_lookup())
         schedule.flags = [f for f in schedule.flags if f.split(":", 1)[0] != drug.drug_id] + flags
-        photos = self.bot.store.photos(self.family, schedule.schedule_id)
-        if photos.get(drug.drug_id, {}).get("source") == "tfda":
-            self.bot.store.delete_photos(self.family, schedule.schedule_id, [drug.drug_id])
-        tfda_photos.attach(self.bot.store, self.family, schedule.schedule_id, [drug])
 
     def pick_drug(self, schedule, offset):
         prefix = f"fix:{schedule.schedule_id}:{schedule.version}:"

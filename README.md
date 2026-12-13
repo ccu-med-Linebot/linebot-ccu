@@ -2,7 +2,8 @@
 
 LINE-Yao is a LINE bot for caregivers and elders:
 - The caregiver photographs a prescription.
-- The bot reads it with Gemini (Tesseract as fallback) and attaches official TFDA pill photos.
+- The bot reads it with Gemini plus Tesseract OCR and checks each medicine name against the TFDA drug list.
+- The caregiver photographs each pill; the elder sees those photos in every reminder.
 - The caregiver checks it one row at a time.
 - The paired elder gets reminders with a **Taken** button.
 

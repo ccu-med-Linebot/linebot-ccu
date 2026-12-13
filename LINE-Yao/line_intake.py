@@ -4,12 +4,13 @@ import json
 import logging
 import re
 from datetime import datetime, time, timedelta, timezone
+from uuid import uuid4
 
 import httpx
 from pydantic import ValidationError
 
 from contract.schema import SLOTS, Schedule
-from f1_prepare import prepare, tfda_photos, vlm
+from f1_prepare import prepare, vlm
 from f1_prepare.api import MAX_PHOTO_BYTES, get_lookup
 from f1_prepare.images import thumbnail
 from f1_prepare.ocr_fallback import LayoutReview
@@ -146,12 +147,15 @@ class CaregiverIntake(GuidedEditor):
             return self.clock_settings(self.t(f"請設定提醒時間。{labels}",
                                               f"Set the missing reminder times. {labels}").strip())
         settings = {"times": {slot: value.strftime("%H:%M") for slot, value in times.items()}, "enabled": enabled}
+        before = dict(self.bot.times)
         with self.bot.schedule_lock:
             self.bot.revise_pending_times(times if enabled else {})
             self.bot.store.update(self.family, {"reminder_settings": json.dumps(settings)}, delete=("mode",))
             self.bot.start_reminders_now()
             self.bot.planned_times = times
             self.bot.times = times if enabled else {}
+            if enabled and self.bot.times != before and self.bot.schedule and not self.bot.sharing_paused:
+                self.bot.share_update(f"times/{uuid4()}")  # the patient's card lists the new times
         notice = self.t("已儲存提醒設定。", "Reminder settings saved.") if enabled else self.t(
             "時間已儲存。", "Times saved.")
         if enabled and edited_slot:
@@ -277,14 +281,12 @@ class CaregiverIntake(GuidedEditor):
             store.put_photo(self.family, schedule.schedule_id, "_label", label_preview, source="label")
             confirmed, new_ids = set(), {drug.drug_id for drug in schedule.drugs}
         new_drugs = [drug for drug in schedule.drugs if drug.drug_id in new_ids]
-        found = tfda_photos.attach(store, self.family, schedule.schedule_id, new_drugs)
         self.save_draft(schedule, confirmed=confirmed)
         store.add_receipt(self.family, message_id)
         self.clear_mode()
         count = len(new_drugs)
-        notice = self.t(f"讀到 {count} 項藥品，{len(found)} 項已附上衛福部參考照片。請逐項核對。",
-                        f"Found {count} medicine{'s' if count != 1 else ''}. {len(found)} have a TFDA reference photo. "
-                        "Check each row.")
+        notice = self.t(f"讀到 {count} 項藥品。請為每項藥品拍照，並逐項核對。",
+                        f"Found {count} medicine{'s' if count != 1 else ''}. Take a photo of each pill and check each row.")
         return self.row_card(schedule, schedule.drugs.index(new_drugs[0]), notice=notice)
 
     # Row-by-row review
@@ -327,13 +329,15 @@ class CaregiverIntake(GuidedEditor):
             body.append(text_line("\n".join(flags)[:600], color=WARN))
         meta = photos.get(drug.drug_id)
         if meta:
-            body.append(text_line(self.t("衛福部參考照片：請確認與手上的藥相同。", "TFDA reference photo: check it matches the pill you have.")
-                                  if meta["source"] == "tfda" else self.t("你拍攝的藥品照片", "Your pill photo"), bold=True))
+            body.append(text_line(self.t("藥品照片（長者提醒時會看到）", "Pill photo (the patient sees this in reminders)"), bold=True))
             body.append(preview(urls[drug.drug_id]) if drug.drug_id in urls else
                         text_line(self.t("照片暫時無法顯示", "Preview unavailable"), color=WARN))
         else:
-            body.append(text_line(self.t("沒有參考照片，請拍攝這項藥品。", "No reference photo. Please take a photo of this pill."),
+            body.append(text_line(self.t("請拍攝這項藥品，或從相簿選取照片。長者提醒時會看到這張照片。",
+                                         "Take or choose a photo of this pill. The patient sees it in each reminder."),
                                   bold=True, color=WARN))
+            # The next photo the caregiver sends belongs to this row: no extra tap needed.
+            self.save("mode", f"pill:{schedule.schedule_id}:{drug.drug_id}")
         if drug.drug_id in confirmed:
             body.append(text_line(self.t("✓ 已確認此項", "✓ Row confirmed"), bold=True, color="#177668"))
         prefix = f"fix:{schedule.schedule_id}:{schedule.version}:{drug.drug_id}:"
@@ -345,16 +349,17 @@ class CaregiverIntake(GuidedEditor):
                             "data": f"row=confirm:{schedule.schedule_id}:{schedule.version}:{drug.drug_id}"})
         actions.append(edit_button(self.t("更正", "Edit"), prefix + "choose"))
         if meta:
-            actions.append(message_action(self.t("改用我的照片", "Use my own photo") if meta["source"] == "tfda"
-                                          else self.t("重拍照片", "Retake photo"), f"/pill-draft {drug.drug_id}"))
+            actions.append(message_action(self.t("重拍照片", "Retake photo"), f"/pill-draft {drug.drug_id}"))
         if index > 0:
             actions.append(message_action(self.t("上一項", "Previous row"), f"/row {index}"))
         if index < len(drugs) - 1:
             actions.append(message_action(self.t("下一項", "Next row"), f"/row {index + 2}"))
         actions.append(message_action(self.t("總覽", "Summary"), "/summary"))
         result = card(self.t(f"2 · 第 {index + 1}/{len(drugs)} 項", f"2 · Row {index + 1} of {len(drugs)}"), body, actions)
+        camera = [] if meta else [{"type": "camera", "label": self.t("拍照", "Take photo")},
+                                  {"type": "cameraRoll", "label": self.t("從相簿選取", "Choose photo")}]
         extra = [message_action(self.t("新增藥品", "Add medicine"), "/add-label")] if len(drugs) < MAX_MEDICINES else []
-        result["quickReply"] = quick_replies(*extra,
+        result["quickReply"] = quick_replies(*camera, *extra,
             message_action(self.t("重新開始藥單", "Replace entire list"), "/replace-label"),
             message_action(self.t("返回選單", "Back to menu"), "/menu"))
         return result
@@ -453,7 +458,7 @@ class CaregiverIntake(GuidedEditor):
             self.bot.set_schedule(approved)
             self.bot.sharing_paused = False
             self.bot.start_reminders_now()
-            self.bot.share_update(f"{approved.schedule_id}/{approved.version}")
+            self.bot.share_update(f"medicines/{approved.schedule_id}/{approved.version}")
         if not self.bot.patient:
             return self.t("藥單已儲存。配對長者後才會寄送。", "Prescription saved. Pair a patient to send it.")
         if self.bot.times:

@@ -110,7 +110,14 @@ class Bot:
         return card("用藥提醒", [text_line("服藥後請點選「已服藥」。")],
                     [message_action("目前藥單", "/meds"), *actions, message_action("配對與角色", "/family"), message_action("English", "/en")])
 
-    def current_medicines(self, page=0, *, require_saved_photos=False):
+    UPDATE_NOTICES = {
+        "times": ("照顧者已更新提醒時間。", "Your caregiver updated the reminder times."),
+        "photo": ("照顧者已更新藥品照片。", "Your caregiver updated a pill photo."),
+        "paired": ("已與照顧者配對，以下是目前藥單。", "You are paired with your caregiver. Here are your medicines."),
+        "medicines": ("照顧者已更新藥單。", "Your caregiver updated your medicines."),
+    }
+
+    def current_medicines(self, page=0, *, require_saved_photos=False, notice=None):
         schedule = self.schedule
         english = self.english(self.patient)
         title = "Current medicines" if english else "目前藥單"
@@ -125,7 +132,7 @@ class Bot:
                 raise httpx.RequestError("Photo links are temporarily unavailable")
         meals = {"before": ("飯前", "Before food"), "after": ("飯後", "After food"),
                  "none": ("不限用餐", "No meal restriction")}
-        body = []
+        body = [text_line(self.UPDATE_NOTICES[notice][int(english)], bold=True, color="#177668")] if notice else []
         for drug in drugs:
             if body:
                 body.append({"type": "separator"})
@@ -156,7 +163,10 @@ class Bot:
         if not revision:
             return
         try:
-            self.push(self.patient, self.current_medicines(require_saved_photos=True), f"{self.patient}/medicines/{revision}")
+            kind = revision.split("/", 1)[0]
+            notice = kind if kind in self.UPDATE_NOTICES else "medicines"
+            self.push(self.patient, self.current_medicines(require_saved_photos=True, notice=notice),
+                      f"{self.patient}/medicines/{revision}")
         except httpx.HTTPError as error:
             self.update_retry_after = now.timestamp() + 60
             log.warning("Patient update pending (%s)", type(error).__name__)
@@ -165,7 +175,8 @@ class Bot:
             self.store.update(self.family, delete=("patient_update",))
 
     def share_update(self, revision=None):
-        self.store.update(self.family, {"patient_update": revision or str(uuid4())})
+        """Queue the medicine card for the patient. The revision's prefix (times/, photo/, paired/) says why."""
+        self.store.update(self.family, {"patient_update": revision or f"medicines/{uuid4()}"})
 
     # Reminders
 
@@ -224,7 +235,8 @@ class Bot:
                 continue
             for day in (now.date() - timedelta(days=1), now.date()):
                 due = datetime.combine(day, clock, TAIPEI)
-                if start < due <= now < due + CATCH_UP:
+                # LATE_AFTER of grace: a time saved during its own minute (18:44 at 18:44:16) still fires.
+                if start - LATE_AFTER < due <= now < due + CATCH_UP:
                     self.store.revive_dose(self.family, self.scheduled_id(due, slot), slot, due.isoformat())
         for dose in self.store.doses(self.family, confirmed=False, alerted=False, cancelled=False):
             dose_id, slot, due = dose["id"], dose["slot"], datetime.fromisoformat(dose["due"])
@@ -535,8 +547,8 @@ def reading_notice(intake, event):
     """An instant reply for a label photo, so the caregiver knows the bot woke up and is reading it."""
     if event.get("message", {}).get("type") != "image" or (intake.read("mode") or "") not in {"label", "add-label"}:
         return None
-    return {"type": "text", "text": intake.t("📷 收到藥袋照片，正在讀取，約 10–30 秒…",
-                                             "📷 Label received. Reading it now, about 10–30 seconds…")}
+    return {"type": "text", "text": intake.t("📷 收到藥袋照片，正在讀取，通常不到一分鐘，最多約兩分鐘…",
+                                             "📷 Label received. Reading it now: usually under a minute, up to about 2 minutes…")}
 
 
 async def caregiver_input(state, event):
@@ -548,14 +560,15 @@ async def caregiver_input(state, event):
             if member != (state.bot.family, "caregiver"):
                 return
             result = await asyncio.to_thread(state.intake.handle, event)
-        if not result:
-            return
-        if event.get("message", {}).get("type") == "image":
-            await asyncio.to_thread(
-                state.bot.push, state.bot.caregiver, result, f"intake/{event['message']['id']}"
-            )
-        else:
-            await reply(state, event, result)
+        if result:
+            if event.get("message", {}).get("type") == "image":
+                await asyncio.to_thread(
+                    state.bot.push, state.bot.caregiver, result, f"intake/{event['message']['id']}"
+                )
+            else:
+                await reply(state, event, result)
+        # An approval, new reminder times or a time set for "now" reach the patient right away.
+        await asyncio.to_thread(state.bot.tick, taipei_now())
     except httpx.HTTPError as error:
         log.warning("Caregiver request failed (%s)", type(error).__name__)
     except Exception:
@@ -610,7 +623,7 @@ def assign_patient(bot, user):
         bot.patient = user
         bot.start_reminders_now()
         if bot.schedule and not bot.sharing_paused:
-            bot.share_update()
+            bot.share_update(f"paired/{uuid4()}")
 
 
 def leave_pairing(current, user, nonce, role):

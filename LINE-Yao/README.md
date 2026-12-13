@@ -3,7 +3,7 @@
 A LINE bot that helps a family caregiver manage an elder's medicines.
 
 1. The caregiver photographs a prescription label. Gemini reads it, with Tesseract OCR as a fallback.
-2. The bot looks up each medicine in the TFDA drug list and attaches the official pill photo when it finds a match. It asks for a photo only for medicines it can't match.
+2. The bot checks each medicine name against the TFDA drug list (✓ TFDA match, or a warning to check the spelling), then asks the caregiver for a photo of each pill. The elder sees those photos in every reminder and in the medicine list.
 3. The caregiver checks the prescription one row at a time: confirm, edit, or remove each medicine. Then they tap **Confirm all**.
 4. At each reminder time, the paired elder gets a card with the pill photos and a **Taken** button. If the elder doesn't tap it within 30 minutes, the caregiver is alerted.
 
@@ -65,7 +65,7 @@ Create a cron job with these settings:
 ### 5. Try it on two phones
 1. Both people add the bot as a friend.
 2. The caregiver taps **Caregiver**, then **Pairing & role → Invite**, and sends the code to the elder privately. The elder taps **Patient** and pastes the code within 15 minutes.
-3. The caregiver uses **1 Upload photos** to send a label, then checks each row. A row with a TFDA photo says "check it matches the pill you have". A row without one asks for a photo.
+3. The caregiver uses **1 Upload photos** to send a label. Each row card then waits for that pill's photo (tap **Take photo** or **Choose photo**), after which the caregiver taps **✓ This row is correct**.
 4. In **Set reminder times**, the caregiver sets the clock for each slot, then taps **Enable auto alerts**.
 5. At the reminder time, the elder taps **Taken** and gets "Recorded ✓".
 

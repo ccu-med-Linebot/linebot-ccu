@@ -1,11 +1,11 @@
 from io import BytesIO
+from urllib.parse import parse_qs, urlsplit
 
-import httpx
 import pytest
 from PIL import Image
 
-from conftest import make_bot, make_family, png
-from f1_prepare import tfda_photos
+from conftest import PATIENT, make_bot, make_family, png
+from f1_prepare.images import thumbnail
 from f1_prepare.vlm import RawDrug
 from line_intake import CaregiverIntake
 
@@ -16,10 +16,19 @@ LABEL = [
     RawDrug(name="降壓寧錠 10mg", pills_per_dose=1, slots=["bedtime"], meal="none", color=None, shape=None),
     RawDrug(name="Glucomine F.C. 500mg", pills_per_dose=None, slots=["evening"], meal="after", color=None, shape=None),
 ]
+PILL_COLORS = ["#C0392B", "#2980B9", "#27AE60", "#8E44AD", "#F39C12"]
 
 
 def footer(card):
     return [button["action"] for button in card["contents"]["footer"]["contents"]]
+
+
+def quick(card):
+    return [item["action"] for item in card.get("quickReply", {}).get("items", [])]
+
+
+def send_photo(intake, message_id):
+    return intake.image({"id": str(message_id), "contentProvider": {"type": "line"}})
 
 
 @pytest.fixture
@@ -27,101 +36,96 @@ def intake(store, monkeypatch):
     bot = make_bot(store, make_family(store))
     intake = CaregiverIntake(bot)
     intake.command("/en")
-    fetched = []
-
-    def fetch(url):
-        fetched.append(url)
-        return png("white", (80, 60), "RGBA")
-
+    photos = {"1": png("#E9C98F")} | {str(10 + i): png(color, (40, 30)) for i, color in enumerate(PILL_COLORS)}
     monkeypatch.setattr("line_intake.vlm.mode", lambda: "gemini")
     monkeypatch.setattr("line_intake.vlm.extract_drugs", lambda _: LABEL)
-    monkeypatch.setattr(intake, "download", lambda _: png("#E9C98F"))
-    monkeypatch.setattr(tfda_photos, "fetch", fetch)
-    intake.fetched = fetched
+    monkeypatch.setattr(intake, "download", lambda message_id: photos[message_id])
+    intake.photos = photos
     return intake
 
 
-def test_five_medicine_label_is_checked_one_row_at_a_time(intake, store):
+def test_five_medicine_label_is_checked_one_row_at_a_time_with_caregiver_photos(intake, store):
     intake.command("/label")
-    row = intake.image({"id": "1", "contentProvider": {"type": "line"}})
+    row = send_photo(intake, 1)
     assert row["altText"] == "2 · Row 1 of 5"
-    assert "Found 5 medicines. 4 have a TFDA reference photo." in str(row)
-    assert "TFDA reference photo: check it matches" in str(row)
-    draft = intake.draft()
-    photos = store.photos(intake.family, draft.schedule_id)
-    assert {d.drug_id for d in draft.drugs if d.verified} == {"d1", "d2", "d3", "d5"}
-    assert {k for k, v in photos.items() if v["source"] == "tfda"} == {"d1", "d2", "d3", "d5"}
-    assert "d4" not in photos and len(intake.fetched) == 4
+    assert "Found 5 medicines. Take a photo of each pill" in str(row)
+    assert "TFDA reference photo" not in str(row)
+    assert store.photos(intake.family, intake.draft().schedule_id).keys() == {"_label"}  # no pill photos yet
+    # The row is waiting for its photo: the next picture is taken as this pill, straight from the camera.
+    assert intake.read("mode").endswith(":d1")
+    assert [a["type"] for a in quick(row)[:2]] == ["camera", "cameraRoll"]
+    assert "approve=" not in str(intake.command("/summary"))
 
-    # Confirm all is not offered until every row is checked.
-    summary = intake.command("/summary")
-    assert footer(summary)[0]["text"] == "/review"
-    assert "approve=" not in str(summary)
-
-    first = footer(row)[0]
-    assert first["data"].startswith("row=confirm:") and first["data"].endswith(":d1")
-    row = intake.handle({"type": "postback", "postback": {"data": first["data"]}})
-    assert row["altText"] == "2 · Row 2 of 5"
-    row = intake.handle({"type": "postback", "postback": {"data": footer(row)[0]["data"]}})
-    row = intake.handle({"type": "postback", "postback": {"data": footer(row)[0]["data"]}})
-    assert row["altText"] == "2 · Row 4 of 5"
-    assert "Not matched in the TFDA list" in str(row)
-    assert footer(row)[0]["text"] == "/pill-draft d4"  # no TFDA photo: ask for one
-    row = intake.command("/row 5")
+    for index in range(4):
+        row = intake.command(f"/row {index + 1}")  # opening a row card arms it for that pill's photo
+        assert intake.read("mode").endswith(f":d{index + 1}")
+        row = send_photo(intake, 10 + index)
+        assert "Photo saved" in str(row)
+        confirm = footer(row)[0]
+        assert confirm["data"].startswith("row=confirm:") and confirm["data"].endswith(f":d{index + 1}")
+        row = intake.handle({"type": "postback", "postback": {"data": confirm["data"]}})
+    assert row["altText"] == "2 · Row 5 of 5"
     assert "Dose: missing" in str(row)
-    assert footer(row)[0]["data"].endswith(":d5:choose")  # incomplete: no confirm button, edit first
-
+    send_photo(intake, 14)
+    row = intake.command("/row 5")
+    assert footer(row)[0]["data"].endswith(":d5:choose")  # incomplete: edit before it can be confirmed
     attempt = intake.approve(f"approve={intake.draft().schedule_id}:{intake.draft().version}")
-    assert "missing" in attempt.lower() or "Fill in" in attempt
+    assert "Fill in" in attempt
+
+    row = intake.command("/edit d5 | Glucomine F.C. 500mg | 1 | evening | after")
+    summary = intake.handle({"type": "postback", "postback": {"data": footer(row)[0]["data"]}})
+    approve = footer(summary)[0]["data"]
+    assert approve.startswith("approve=")
+    assert "Approved" in intake.approve(approve)
+
+    # The elder sees exactly the caregiver's photos: in the reminder and in the medicine list.
+    bot = intake.bot
+    schedule = bot.schedule
+    assert set(store.photos(intake.family, schedule.schedule_id)) == {f"d{i}" for i in range(1, 6)}
+    assert {meta["source"] for meta in store.photos(intake.family, schedule.schedule_id).values()} == {"caregiver"}
+    reminder = bot.reminder("evening", "dose-1")
+    for card in (reminder["contents"]["contents"] if reminder["contents"]["type"] == "carousel" else [reminder["contents"]]):
+        for item in card["body"]["contents"]:
+            if item["type"] == "image":
+                drug_id = urlsplit(item["url"]).path.rsplit("/", 1)[-1]
+                query = parse_qs(urlsplit(item["url"]).query)
+                served = bot.read_photo(schedule.schedule_id, drug_id, int(query["expires"][0]), query["signature"][0])
+                index = int(drug_id[1:]) - 1
+                assert served == thumbnail(thumbnail(intake.photos[str(10 + index)]))
+    medicines = bot.current_medicines()
+    assert sum(item["type"] == "image" for item in medicines["contents"]["body"]["contents"]) == 3  # first page
+    assert bot.patient == PATIENT
 
 
-def test_rename_rechecks_tfda_and_replaces_only_a_tfda_photo(intake, store):
+def test_rename_rechecks_the_tfda_name_and_keeps_the_photo(intake, store):
     intake.command("/label")
-    intake.image({"id": "1", "contentProvider": {"type": "line"}})
+    send_photo(intake, 1)
+    send_photo(intake, 10)  # photo for row 1
     sid = intake.draft().schedule_id
-    store.put_photo(intake.family, sid, "d2", png("blue"), source="caregiver")
+    before = store.get_photo(intake.family, sid, "d1")
     intake.command("/edit d1 | 降壓寧錠 10mg | 1 | morning | after")
-    draft = intake.draft()
-    assert not draft.drugs[0].verified
-    assert "d1" not in store.photos(intake.family, sid)  # the TFDA photo no longer fits
-    intake.command("/edit d2 | Amlodipine Sandoz 5mg | 1 | morning | after")
-    assert intake.draft().drugs[1].verified
-    assert store.photos(intake.family, sid)["d2"]["source"] == "caregiver"  # the caregiver's own photo stays
+    assert not intake.draft().drugs[0].verified
+    assert "Not matched in the TFDA list" in str(intake.command("/row 1"))
+    intake.command("/edit d1 | Amlodipine Sandoz 5mg | 1 | morning | after")
+    assert intake.draft().drugs[0].verified
+    assert "TFDA match" in str(intake.command("/row 1"))
+    assert store.get_photo(intake.family, sid, "d1") == before
 
 
-def test_tfda_photo_is_cached_by_permit(intake, store):
-    for message_id in ("1", "2"):
-        intake.command("/label")
-        intake.image({"id": message_id, "contentProvider": {"type": "line"}})
-    assert len(intake.fetched) == 4  # the second label reused the cached photos
-
-
-def test_tfda_photo_links_must_be_on_the_tfda_host():
-    assert tfda_photos.allowed("https://mcp.fda.gov.tw/insert/shapeImg/abc?c=o")
-    assert not tfda_photos.allowed("http://mcp.fda.gov.tw/insert/shapeImg/abc")
-    assert not tfda_photos.allowed("https://mcp.fda.gov.tw.evil.example/x")
-    assert not tfda_photos.allowed("https://user@mcp.fda.gov.tw/x")
-    with pytest.raises(ValueError):
-        tfda_photos.fetch("https://169.254.169.254/latest/meta-data")
-
-
-def test_tfda_download_failure_falls_back_to_asking_for_a_photo(store, monkeypatch):
-    bot = make_bot(store, make_family(store))
-    intake = CaregiverIntake(bot)
-    monkeypatch.setattr("line_intake.vlm.mode", lambda: "gemini")
-    monkeypatch.setattr("line_intake.vlm.extract_drugs", lambda _: LABEL[:1])
-    monkeypatch.setattr(intake, "download", lambda _: png())
-
-    def offline(url):
-        raise httpx.ConnectError("offline")
-
-    monkeypatch.setattr(tfda_photos, "fetch", offline)
+def test_retake_replaces_the_photo_and_unchecks_the_row(intake, store):
     intake.command("/label")
-    row = intake.image({"id": "1", "contentProvider": {"type": "line"}})
-    assert footer(row)[0]["text"] == "/pill-draft d1"
+    send_photo(intake, 1)
+    row = send_photo(intake, 10)
+    intake.handle({"type": "postback", "postback": {"data": footer(row)[0]["data"]}})
+    assert "d1" in intake.confirmed_rows()
+    row = intake.command("/row 1")
+    retake = next(a for a in footer(row) if a.get("text") == "/pill-draft d1")
+    intake.command(retake["text"])
+    send_photo(intake, 11)
+    assert "d1" not in intake.confirmed_rows()
+    assert store.get_photo(intake.family, intake.draft().schedule_id, "d1") == thumbnail(intake.photos["11"])
 
 
-def test_transparent_tfda_photos_get_a_white_background():
-    from f1_prepare.images import thumbnail
+def test_transparent_photos_get_a_white_background():
     result = Image.open(BytesIO(thumbnail(png((0, 0, 0, 0), (20, 20), "RGBA"))))
     assert result.getpixel((10, 10)) == (255, 255, 255)

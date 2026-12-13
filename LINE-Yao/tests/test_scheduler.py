@@ -54,9 +54,9 @@ def test_time_set_after_its_clock_does_not_fire_backwards(store):
     intake.command("/clock morning")
     intake.command("08:05")  # already past today
     bot.tick(due + timedelta(minutes=11))
-    assert sent(bot) == []
+    assert "reminder" not in [kind for _, kind in sent(bot)]
     bot.tick(due + timedelta(days=1, minutes=5))  # tomorrow it runs normally
-    assert sent(bot) == [(PATIENT, "reminder")]
+    assert [kind for _, kind in sent(bot)].count("reminder") == 1
 
 
 def test_taken_after_the_alert_tells_the_caregiver(store):
@@ -108,3 +108,41 @@ def test_many_medicines_become_a_carousel_with_one_taken_button(store):
     assert reminder["contents"]["type"] == "carousel" and len(bubbles) == 7
     buttons = [b for bubble in bubbles for b in bubble.get("footer", {}).get("contents", [])]
     assert [b["action"]["data"] for b in buttons] == ["confirm=dose-1"]
+
+
+def test_time_saved_during_its_own_minute_fires_and_tells_the_patient(store):
+    # From the live data: evening was set to 18:44 at 18:44:16 and no reminder was ever created.
+    bot, family, due = scheduled_bot(store)
+    bot.now.when = due.replace(hour=18, minute=44, second=16)
+    intake = CaregiverIntake(bot)
+    intake.command("/clock morning")
+    intake.command("18:44")
+    assert store.get(family, "patient_update").startswith("times/")
+    bot.tick(bot.now.when.replace(second=20))
+    assert [user for user, _ in sent(bot)] == [PATIENT, PATIENT] and sent(bot)[1][1] == "reminder"
+    update = bot.push.call_args_list[0].args[1]
+    assert "照顧者已更新提醒時間" in str(update) and "18:44" in str(update)
+    assert bot.push.call_args_list[0].args[2].startswith(f"{PATIENT}/medicines/times/")
+
+
+def test_time_set_more_than_two_minutes_in_the_past_waits_for_tomorrow(store):
+    bot, family, due = scheduled_bot(store)
+    bot.now.when = due.replace(hour=18, minute=44, second=16)
+    intake = CaregiverIntake(bot)
+    intake.command("/clock morning")
+    intake.command("18:41")
+    bot.push.reset_mock()
+    bot.store.update(family, delete=("patient_update",))
+    bot.tick(bot.now.when.replace(second=20))
+    assert sent(bot) == []
+
+
+def test_times_in_test_mode_do_not_message_the_patient(store):
+    bot, family, due = scheduled_bot(store)
+    intake = CaregiverIntake(bot)
+    intake.command("/clock-test")
+    intake.command("/clock morning")
+    intake.command("09:30")
+    assert store.get(family, "patient_update") is None
+    intake.command("/clock-enable")
+    assert store.get(family, "patient_update").startswith("times/")
