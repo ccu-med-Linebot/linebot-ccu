@@ -2,6 +2,14 @@
 
 Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest first.
 
+## 2026-12-13: pilot deviations (decided after the 7-label pilot, before the freeze)
+
+| # | Decision | Reason |
+|---|---|---|
+| 25 | Add sensitivity check `meal_none_as_blank`: Gemini's meal "none" treated as blank. The primary rule (value vs blank = wrong) is unchanged | All 4 of Gemini's pilot errors were meal "none" on labels that print no meal rule; the report should show how much of Gemini's error is this one habit |
+| 26 | Baseline: anchor lines with no other line between them are one drug, named by the last one (ANCHOR path only) | Bilingual labels (F1: 藥名 + Drug Name) split one drug into two, and the scorer paired the copy without fields. A bug in the spec's assumption of one anchor per drug. Does not fix F5's split name rows |
+| 27 | Network errors, timeouts and HTTP 403/404 from Gemini stop the run instead of being saved as failures | They are infrastructure problems, not reading failures; saved failures are never retried |
+
 ## 2026-12-13: photo source
 
 | # | Decision | Reason |
