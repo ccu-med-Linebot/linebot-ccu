@@ -68,6 +68,7 @@ These are Pydantic models (`Schedule`, `Drug`, `CheckResult`) shared with the F2
 - `line_menu.py` has the Flex-message helpers (`card`, `text_line`, `message_action`) and the caregiver rich menu (`caregiver-menu.png`).
 
 ### Conventions
+- The LINE account is named 來吃藥 because LINE does not allow "LINE" in account names. Text users see (messages, cards, the rich menu bar) says 來吃藥, never "LINE-Yao"; LINE-Yao is only the project and repository name.
 - User-facing text is bilingual Traditional Chinese / English. In intake, use `self.t(chinese, english)`. Elsewhere, inline both separated by `·` or a newline.
 - `LOCAL_DB` (default `LINE-Yao/.localdb/`) holds the SQLite store and the Gemini cooldown file. The F1 web API (`f1_prepare/store.py`) has its own JSON/Firestore schedule repo; the LINE bot does not use it.
 - Keep `.env`, `.localdb/`, photos, logs and API keys out of Git. Only `.env.example` is committed. The generated mock labels in `experiments/data/mock_labels/` are committed (even though the experiments README says they aren't), and they show real hospital names, so they stay within the team.
