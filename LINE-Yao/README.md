@@ -5,7 +5,7 @@ A LINE bot that helps a family caregiver manage an elder's medicines.
 1. The caregiver photographs a prescription label. Gemini reads it, with Tesseract OCR as a fallback.
 2. The bot checks each medicine name against the TFDA drug list (✓ TFDA match, or a warning to check the spelling), then asks the caregiver for a photo of each pill. The elder sees those photos in every reminder and in the medicine list.
 3. The caregiver checks the prescription one row at a time: confirm, edit, or remove each medicine. Then they tap **Confirm all**.
-4. At each reminder time, the paired elder gets a card with the pill photos and a **Taken** button. If the elder doesn't tap it within 30 minutes, the caregiver is alerted.
+4. At each reminder time, the paired elder gets a card with the pill photos and a **Taken** button. The caregiver gets a ✓ message as soon as the elder taps it, or an alert if they haven't within 30 minutes.
 
 Each family is one caregiver and one elder. They pair with a one-time code that the caregiver shares.
 
@@ -61,6 +61,10 @@ Create a cron job with these settings:
 - **Schedule:** every minute
 - **Request method:** POST. Under **Advanced → Headers**, add `X-Tick-Token` with the `TICK_TOKEN` value from Render.
 - **Notifications:** turn on failure notifications so you hear if the bot stops answering. The first call after a sleep can take up to a minute, so an occasional timeout there is expected.
+
+To check it's working, open `https://<your-app>.onrender.com/healthz`. `last_scheduled_tick_seconds_ago` should stay under about 60, and `commit` shows which version is live.
+
+**LINE message quota:** on LINE's free plan, push messages are limited per month (300 on this channel). Reminders, alerts, Taken notices and updates to the elder are pushes. Replies to someone who just sent a message are free. Once the quota is used up, pushes fail until next month. Check usage in LINE Official Account Manager, and upgrade the plan before real use.
 
 ### 5. Try it on two phones
 1. Both people add the bot as a friend.

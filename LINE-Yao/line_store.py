@@ -10,7 +10,8 @@ Data model, the same in both backends:
 - families: caregiver, patient and the current invite. Each family has one caregiver and at most one patient.
 - state: per-family key/value strings (draft, active, mode, reminder_settings, ...).
 - photos: JPEG bytes per (family, schedule, drug) with their sha256 and source (caregiver or label).
-- doses: one row per reminder: slot, due (ISO text), reminded, confirmed, alerted, cancelled.
+- doses: one row per reminder: slot, due (ISO text), reminded, confirmed, alerted, cancelled, and
+  notified (False while the caregiver has not yet been told about a Taken).
 - receipts: LINE message and webhook event ids already handled (purged after a week).
 """
 
@@ -27,7 +28,8 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parent
 INVITE_SECONDS = 900
 LEAVE_SECONDS = 300
-DOSE_FIELDS = ("id", "slot", "due", "reminded", "confirmed", "alerted", "cancelled", "confirmed_at")
+DOSE_FIELDS = ("id", "slot", "due", "reminded", "confirmed", "alerted", "cancelled", "confirmed_at", "notified")
+DOSE_FLAGS = ("reminded", "confirmed", "alerted", "cancelled", "notified")
 
 
 class MissingObject(KeyError):
@@ -98,10 +100,14 @@ class SqliteStore:
                     family TEXT NOT NULL, id TEXT NOT NULL, slot TEXT NOT NULL, due TEXT NOT NULL,
                     reminded INTEGER NOT NULL DEFAULT 0, confirmed INTEGER NOT NULL DEFAULT 0,
                     alerted INTEGER NOT NULL DEFAULT 0, cancelled INTEGER NOT NULL DEFAULT 0,
-                    confirmed_at TEXT, PRIMARY KEY(family, id));
+                    confirmed_at TEXT, notified INTEGER NOT NULL DEFAULT 1, PRIMARY KEY(family, id));
                 CREATE TABLE IF NOT EXISTS receipts(
                     family TEXT NOT NULL, id TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(family, id));
             """)
+
+        with closing(self.connect()) as db, db:
+            if "notified" not in {row[1] for row in db.execute("PRAGMA table_info(doses)")}:
+                db.execute("ALTER TABLE doses ADD COLUMN notified INTEGER NOT NULL DEFAULT 1")
 
     def connect(self):
         return sqlite3.connect(self.path, timeout=15)
@@ -255,7 +261,7 @@ class SqliteStore:
     @staticmethod
     def _dose(row):
         dose = dict(zip(DOSE_FIELDS, row))
-        for flag in ("reminded", "confirmed", "alerted", "cancelled"):
+        for flag in DOSE_FLAGS:
             dose[flag] = bool(dose[flag])
         return dose
 

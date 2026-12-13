@@ -117,7 +117,7 @@ class Bot:
         "medicines": ("照顧者已更新藥單。", "Your caregiver updated your medicines."),
     }
 
-    def current_medicines(self, page=0, *, require_saved_photos=False, notice=None):
+    def current_medicines(self, page=0, *, notice=None):
         schedule = self.schedule
         english = self.english(self.patient)
         title = "Current medicines" if english else "目前藥單"
@@ -126,10 +126,6 @@ class Bot:
         page = min(page, (len(schedule.drugs) - 1) // 3)
         drugs = schedule.drugs[page*3:page*3+3]
         photos = self.photo_urls(schedule.schedule_id, [d.drug_id for d in drugs])
-        if require_saved_photos:
-            saved = self.store.photos(self.family, schedule.schedule_id)
-            if any(d.drug_id in saved and d.drug_id not in photos for d in drugs):
-                raise httpx.RequestError("Photo links are temporarily unavailable")
         meals = {"before": ("飯前", "Before food"), "after": ("飯後", "After food"),
                  "none": ("不限用餐", "No meal restriction")}
         body = [text_line(self.UPDATE_NOTICES[notice][int(english)], bold=True, color="#177668")] if notice else []
@@ -165,7 +161,7 @@ class Bot:
         try:
             kind = revision.split("/", 1)[0]
             notice = kind if kind in self.UPDATE_NOTICES else "medicines"
-            self.push(self.patient, self.current_medicines(require_saved_photos=True, notice=notice),
+            self.push(self.patient, self.current_medicines(notice=notice),
                       f"{self.patient}/medicines/{revision}")
         except httpx.HTTPError as error:
             self.update_retry_after = now.timestamp() + 60
@@ -196,11 +192,15 @@ class Bot:
             headers={"Authorization": f"Bearer {self.token}", "X-Line-Retry-Key": str(uuid5(NAMESPACE_URL, key))},
             json={"to": user, "messages": message if isinstance(message, list) else [message]}, timeout=8,
         )
+        if response.status_code == 429:
+            log.warning("LINE refused a push: monthly message limit reached or rate limited")
         if response.status_code != 409 or not response.headers.get("x-line-accepted-request-id"):
             response.raise_for_status()
 
     def tick(self, now):
         with self.schedule_lock:
+            if self.caregiver:
+                self.deliver_taken_notices()
             if self.patient and self.schedule and not self.sharing_paused:
                 self.deliver_update(now)
                 self._tick(now)
@@ -386,19 +386,39 @@ class Bot:
         if dose["confirmed"]:
             return {"type": "text", "text": f"Already recorded · {when}" if english else f"已記錄過 · {when}"}
         now = self.now()
-        if not self.store.update_dose(self.family, dose_id, {"confirmed": True, "confirmed_at": now.isoformat()},
+        if not self.store.update_dose(self.family, dose_id,
+                                      {"confirmed": True, "confirmed_at": now.isoformat(), "notified": False},
                                       require={"confirmed": False, "cancelled": False}):
             return None
-        if dose["alerted"]:
-            try:
-                caregiver_english = self.english(self.caregiver)
-                self.push(self.caregiver, card("Taken late" if caregiver_english else "已補服藥", [
-                    text_line((f"{due:%m/%d %H:%M} dose confirmed at {now:%H:%M}." if caregiver_english
-                               else f"{due:%m/%d %H:%M} 的藥已於 {now:%H:%M} 確認服用。"), bold=True)]),
-                    f"{dose_id}/taken-late")
-            except httpx.HTTPError as error:
-                log.warning("Late confirmation notice failed (%s)", type(error).__name__)
+        self.notify_taken(self.store.dose(self.family, dose_id))
         return {"type": "text", "text": f"Recorded ✓ {when}" if english else f"已記錄 ✓ {when}"}
+
+    def taken_card(self, dose):
+        english = self.english(self.caregiver)
+        due = datetime.fromisoformat(dose["due"])
+        taken = datetime.fromisoformat(dose["confirmed_at"]) if dose["confirmed_at"] else self.now()
+        when = f"{self.slot_label(dose['slot'], english)} {due:%m/%d %H:%M}"
+        if dose["alerted"]:
+            return card("Taken late" if english else "已補服藥", [text_line(
+                f"{when} dose confirmed at {taken:%H:%M}." if english else f"{when} 的藥已於 {taken:%H:%M} 確認服用。",
+                bold=True)])
+        return card("✓ Taken" if english else "✓ 已服藥", [text_line(
+            f"{when} · confirmed at {taken:%H:%M}" if english else f"{when} · {taken:%H:%M} 回報已服藥", bold=True)])
+
+    def notify_taken(self, dose):
+        """Tell the caregiver the patient tapped Taken. A failed push is retried by the next tick."""
+        if not dose or not self.caregiver:
+            return
+        try:
+            self.push(self.caregiver, self.taken_card(dose), f"{dose['id']}/taken")
+        except httpx.HTTPError as error:
+            log.warning("Taken notice for the caregiver is pending (%s)", type(error).__name__)
+            return
+        self.store.update_dose(self.family, dose["id"], {"notified": True})
+
+    def deliver_taken_notices(self):
+        for dose in self.store.doses(self.family, confirmed=True, notified=False):
+            self.notify_taken(dose)
 
 
 def slot_times():
@@ -465,7 +485,7 @@ async def lifespan(app):
     state.pairing_lock = asyncio.Lock()
     state.rich = RichMenu(state.token)
     state.tick_lock = asyncio.Lock()
-    state.last_tick = state.last_purge = datetime(2000, 1, 1, tzinfo=TAIPEI)
+    state.last_tick = state.last_purge = state.last_scheduled_tick = datetime(2000, 1, 1, tzinfo=TAIPEI)
     stop = asyncio.Event()
 
     async def local_scheduler():
@@ -502,8 +522,16 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 
 
 @app.get("/healthz")
-def healthz():
-    return {"ok": True}
+def healthz(request: Request):
+    """Liveness, plus enough to tell from outside which version runs and whether cron-job.org gets through."""
+    state, now = request.app.state, taipei_now()
+
+    def age(when):
+        return None if when is None or when.year == 2000 else round((now - when).total_seconds())
+
+    return {"ok": True, "commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None,
+            "last_tick_seconds_ago": age(getattr(state, "last_tick", None)),
+            "last_scheduled_tick_seconds_ago": age(getattr(state, "last_scheduled_tick", None))}
 
 
 @app.api_route("/tasks/tick", methods=["GET", "POST"])
@@ -514,6 +542,7 @@ async def scheduled_tick(request: Request):
     if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
         raise HTTPException(403)
     count = await tick_all(request.app.state, taipei_now())
+    request.app.state.last_scheduled_tick = taipei_now()
     return {"families": count}
 
 
@@ -543,30 +572,33 @@ def welcome():
         message_action("照顧者 · Caregiver", "/caregiver"), message_action("長者 · Patient", "/patient")])
 
 
-def reading_notice(intake, event):
-    """An instant reply for a label photo, so the caregiver knows the bot woke up and is reading it."""
-    if event.get("message", {}).get("type") != "image" or (intake.read("mode") or "") not in {"label", "add-label"}:
-        return None
-    return {"type": "text", "text": intake.t("📷 收到藥袋照片，正在讀取，通常不到一分鐘，最多約兩分鐘…",
-                                             "📷 Label received. Reading it now: usually under a minute, up to about 2 minutes…")}
+def reading_label(intake, event):
+    return event.get("message", {}).get("type") == "image" and (intake.read("mode") or "") in {"label", "add-label"}
+
+
+async def start_loading(state, user):
+    """LINE's typing animation while a label is read. Free, and it keeps the reply token for the result."""
+    try:
+        async with httpx.AsyncClient(timeout=8) as client:
+            await client.post("https://api.line.me/v2/bot/chat/loading/start",
+                              headers={"Authorization": f"Bearer {state.token}"},
+                              json={"chatId": user, "loadingSeconds": 60})
+    except httpx.HTTPError as error:
+        log.warning("Loading animation unavailable (%s)", type(error).__name__)
 
 
 async def caregiver_input(state, event):
     try:
-        if notice := await asyncio.to_thread(reading_notice, state.intake, event):
-            await reply(state, event, notice)  # the result follows as a push message
+        if await asyncio.to_thread(reading_label, state.intake, event):
+            await start_loading(state, event["source"]["userId"])
         async with state.intake_lock:
             member = state.store.membership(event["source"]["userId"])
             if member != (state.bot.family, "caregiver"):
                 return
             result = await asyncio.to_thread(state.intake.handle, event)
-        if result:
-            if event.get("message", {}).get("type") == "image":
-                await asyncio.to_thread(
-                    state.bot.push, state.bot.caregiver, result, f"intake/{event['message']['id']}"
-                )
-            else:
-                await reply(state, event, result)
+        if result and not await reply(state, event, result) and event.get("message", {}).get("type") == "image":
+            # A slow read can outlive the reply token; only then spend a push message.
+            await asyncio.to_thread(state.bot.push, state.bot.caregiver, result, f"intake/{event['message']['id']}")
         # An approval, new reminder times or a time set for "now" reach the patient right away.
         await asyncio.to_thread(state.bot.tick, taipei_now())
     except httpx.HTTPError as error:
@@ -576,15 +608,22 @@ async def caregiver_input(state, event):
 
 
 async def reply(state, event, result):
-    if reply_token := event.get("replyToken"):
+    """Answer with the event's reply token (free, unlike a push). True if LINE accepted it."""
+    if not (reply_token := event.get("replyToken")):
+        return False
+    try:
         async with httpx.AsyncClient(timeout=8) as client:
             response = await client.post(
                 "https://api.line.me/v2/bot/message/reply",
                 headers={"Authorization": f"Bearer {state.token}"},
                 json={"replyToken": reply_token, "messages": [result]},
             )
-            if response.is_error:
-                log.warning("LINE reply failed (HTTP %s)", response.status_code)
+    except httpx.HTTPError as error:
+        log.warning("LINE reply failed (%s)", type(error).__name__)
+        return False
+    if response.is_error:
+        log.warning("LINE reply failed (HTTP %s)", response.status_code)
+    return response.is_success
 
 
 async def patient_menu(state, event, command):

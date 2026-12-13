@@ -22,11 +22,17 @@ def app_env(tmp_path, monkeypatch, store):
         monkeypatch.setenv(key, value)
     monkeypatch.setattr(line_bot, "make_store", lambda: store)
     monkeypatch.setattr(line_bot, "link_menu", lambda *_: None)
-    calls = {"push": [], "reply": []}
+    calls = {"push": [], "reply": [], "loading": [], "reply_ok": True}
     monkeypatch.setattr(line_bot.Bot, "push", lambda bot, user, message, key: calls["push"].append((user, key, message)))
 
     async def reply(state, event, result):
         calls["reply"].append(result)
+        return calls["reply_ok"]
+
+    async def loading(state, user):
+        calls["loading"].append(user)
+
+    monkeypatch.setattr(line_bot, "start_loading", loading)
 
     monkeypatch.setattr(line_bot, "reply", reply)
     return calls
@@ -67,8 +73,10 @@ def test_redelivered_events_are_handled_once(store, app_env):
     assert len(app_env["reply"]) == 1
 
 
-def test_label_photo_gets_an_instant_reply_then_the_reading(store, app_env, monkeypatch):
+@pytest.mark.parametrize("reply_ok", [True, False])
+def test_label_photo_shows_loading_then_replies_with_the_reading(store, app_env, monkeypatch, reply_ok):
     family = make_family(store)
+    app_env["reply_ok"] = reply_ok
     monkeypatch.setattr("line_intake.vlm.mode", lambda: "gemini")
     monkeypatch.setattr("line_intake.CaregiverIntake.download", lambda self, _: png())
     monkeypatch.setattr("line_intake.vlm.extract_drugs", lambda _: [
@@ -77,9 +85,11 @@ def test_label_photo_gets_an_instant_reply_then_the_reading(store, app_env, monk
     with TestClient(line_bot.app) as client:
         post(client, {"type": "message", "source": {"type": "user", "userId": CAREGIVER}, "replyToken": "r",
                       "message": {"type": "image", "id": "555", "contentProvider": {"type": "line"}}})
-    assert "正在讀取" in app_env["reply"][0]["text"]
-    user, key, result = app_env["push"][-1]
-    assert user == CAREGIVER and key == "intake/555" and "Mock" in str(result)
+    assert app_env["loading"] == [CAREGIVER]  # free typing animation instead of a text reply
+    assert len(app_env["reply"]) == 1 and "Mock" in str(app_env["reply"][0])
+    to_caregiver = [key for user, key, _ in app_env["push"] if user == CAREGIVER]
+    # The result is pushed (a paid message) only when the reply token no longer works.
+    assert to_caregiver == ([] if reply_ok else ["intake/555"])
 
 
 def test_tick_accepts_get_and_post_with_the_token(store, app_env):
@@ -127,3 +137,14 @@ def test_approval_reaches_the_patient_in_the_same_request(store, app_env):
     to_patient = [(key, message) for user, key, message in app_env["push"] if user == PATIENT]
     assert to_patient and "/medicines/medicines/" in to_patient[0][0]
     assert "照顧者已更新藥單" in str(to_patient[0][1])
+
+
+def test_healthz_reports_version_and_cron(store, app_env, monkeypatch):
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "0123456789abcdef")
+    with TestClient(line_bot.app) as client:
+        before = client.get("/healthz").json()
+        assert before["ok"] and before["commit"] == "0123456"
+        assert before["last_scheduled_tick_seconds_ago"] is None
+        client.post("/tasks/tick", headers={"x-tick-token": "tick"})
+        after = client.get("/healthz").json()
+    assert after["last_scheduled_tick_seconds_ago"] == 0 and after["last_tick_seconds_ago"] == 0
