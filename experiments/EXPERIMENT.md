@@ -157,6 +157,7 @@ run_baseline.py: Tesseract     ─► JSON per image ──┤
 |---|---|---|---|
 | Gemini | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 | Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+| Tesseract (tuned on test labels; secondary) | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 | Combined | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
 
 **Primary test:**
@@ -168,6 +169,37 @@ run_baseline.py: Tesseract     ─► JSON per image ──┤
 Key-slide wording (fill in): *On 84 mock labels reproducing 7 real Taiwanese medicine-bag layouts, the app's Gemini reader extracted X % of drugs fully correctly [CI], compared with Y % for traditional OCR (Tesseract with rule-based extraction). The gap was largest on ⟨direction type⟩. These results describe the app's implementations on mock labels, not LLMs versus OCR in general.*
 
 Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
+
+### 3.1b Does tuning the Tesseract rules generalise? (fresh-label check, final)
+
+**Setup:**
+- After the tuned rules were frozen (commit c31465d), 84 **new** labels were generated: seed 2027, same 7 formats and the same mix of direction types, **no drug shared with the test set** (overlap 0). They hold 118 drugs.
+- Both Tesseract rule sets were run on them once, with no changes afterwards. Tesseract only; no Gemini.
+- Source: `results/fresh_check.csv`.
+
+| Rule set | Test labels (122 drugs) | Fresh labels (118 drugs) |
+|---|---|---|
+| Tesseract (pre-registered) | 7.4 % (9) [3.9–13.4] | 7.6 % (9) [4.1–13.9] |
+| Tesseract (tuned on test labels) | 13.1 % (16) [8.2–20.2] | 9.3 % (11) [5.3–15.9] |
+
+Fully correct % (count) [95 % Wilson interval].
+
+**Per field, fresh labels (test labels in brackets):**
+
+| Field | Pre-registered | Tuned |
+|---|---|---|
+| Name | 83.8 % (81.0) | 78.2 % (78.6) |
+| Pills per dose | 18.8 % (23.8) | 32.7 % (39.8) |
+| Times | 31.2 % (32.1) | 56.4 % (59.2) |
+| Meal | 60.0 % (56.0) | 60.4 % (65.0) |
+
+**What it shows:**
+- The pre-registered rules score the same on new labels, so they were not fitted to the test set.
+- The tuned rules keep most of their **per-field** gains on new drugs and doses: pills +14 points and times +25 points (vs +16 and +27 on the test set).
+- Their **fully-correct** gain shrinks from +5.7 to +1.7 points, so part of that gain came from fitting the test labels.
+- In both cases, rule-based OCR stays around 10 % of drugs fully correct.
+
+All intervals overlap, so the differences between rule sets are not statistically clear. This only covers the same 7 formats; other hospitals' layouts are untested.
 
 ### 3.2 Where each method fails
 - By direction type: `results/figures/by_direction_type.png` ⟨TBD key finding⟩
