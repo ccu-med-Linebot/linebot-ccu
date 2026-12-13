@@ -89,14 +89,37 @@ def supabase_bucket():
     return bucket
 
 
+def check_url(url):
+    """Refuse settings that would break the store later in a confusing way."""
+    from psycopg.conninfo import conninfo_to_dict
+    try:
+        params = conninfo_to_dict(url)
+    except Exception as error:
+        raise ValueError("DATABASE_URL is not a valid Postgres connection string. If the password has "
+                         "special characters, percent-encode them.") from error
+    if "[YOUR-DATABASE-PASSWORD]" in url or not params.get("password"):
+        raise ValueError("DATABASE_URL has no database password yet.")
+    if str(params.get("port")) == "6543":
+        raise ValueError("Use Supabase's Session pooler (port 5432), not the Transaction pooler (6543): "
+                         "the bot keeps per-connection settings.")
+    return params
+
+
 class PostgresStore:
     def __init__(self, url=None, *, schema="line_yao", bucket=None):
         if not re.fullmatch(r"[a-z_][a-z0-9_]*", schema):
             raise ValueError("Invalid schema name.")
         url = url or os.environ["DATABASE_URL"]
-        # prepare_threshold=None keeps it working through Supabase's transaction pooler too.
-        self.pool = ConnectionPool(url, min_size=1, max_size=4, open=True, kwargs={
-            "prepare_threshold": None, "options": f"-c search_path={schema}"})
+        check_url(url)
+
+        def configure(conn):
+            # A session-level setting: kept for the life of the connection through Supabase's
+            # session pooler. (Startup `options` are not relied on because poolers may reject them.)
+            conn.execute(f"SET search_path TO {schema}")
+            conn.commit()
+
+        self.pool = ConnectionPool(url, min_size=1, max_size=4, open=True, configure=configure,
+                                   kwargs={"prepare_threshold": None})
         with self.pool.connection() as conn:
             conn.execute(f"CREATE SCHEMA IF NOT EXISTS {schema}")
             conn.execute(SCHEMA_SQL)

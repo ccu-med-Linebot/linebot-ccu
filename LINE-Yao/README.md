@@ -31,18 +31,21 @@ cron-job.org ─every minute─►  /tasks/tick (sends due reminders, keeps the 
 You need a LINE Messaging API channel, a Gemini API key, and free accounts on Supabase, Render and cron-job.org.
 
 ### 1. Supabase
-1. Create a project. Pick a region near Taiwan, for example Singapore or Tokyo.
-2. Copy these three values from **Project Settings**:
-   - **Connect → Session pooler** connection string → `DATABASE_URL`. Render needs this pooler address because Supabase's direct connection is IPv6 only.
-   - **Data API → Project URL** → `SUPABASE_URL`.
-   - **API Keys → service_role** → `SUPABASE_SERVICE_ROLE_KEY`. This key bypasses all security rules, so keep it secret.
+1. Create a project. Pick a region near Taiwan, for example Tokyo or Singapore.
+2. Copy these three values into `LINE-Yao/.env` on your computer. Don't paste them into chat or commit them.
+   - **`DATABASE_URL`:** Connect → **Session pooler** connection string, which uses port 5432. Render needs this pooler address because Supabase's direct connection is IPv6 only. Don't use the Transaction pooler on port 6543: the bot refuses it, because it keeps a setting on each connection. Replace `[YOUR-DATABASE-PASSWORD]` with the password, percent-encoding special characters (`@` → `%40`, `#` → `%23`, `/` → `%2F`).
+   - **`SUPABASE_URL`:** Project Settings → API → Project URL, for example `https://<project-ref>.supabase.co`.
+   - **`SUPABASE_SERVICE_ROLE_KEY`:** Project Settings → API → the `service_role` key. It bypasses every security rule, so keep it secret.
+3. Run `python tools/check_supabase.py`. It connects through the pooler, creates the `line_yao` schema, its tables and the private `line-yao-photos` bucket if they're missing, and tests a read, a write and a photo upload. It prints a fix for anything that fails and never prints a secret.
 
-You don't need to create anything else. On first start the bot creates the `line_yao` tables and the private `line-yao-photos` bucket.
+You can create the bucket by hand (Storage → New bucket, Public off), but you don't have to. The bot creates it on first start.
+
+Latency: Render has no Tokyo region, and Singapore is the closest. Each query between them takes about 70 ms, so a caregiver card that makes several queries takes a fraction of a second longer. If that becomes noticeable, a Singapore Supabase project would remove most of it.
 
 ### 2. Render
-1. **New → Blueprint**, then choose this GitHub repository. Render reads [`render.yaml`](../render.yaml).
+1. **New → Blueprint**, then choose this GitHub repository. Render reads [`render.yaml`](../render.yaml). While the bot is being tested, `render.yaml` deploys the `feature/cloud-v1` branch, so pick that branch when Render asks. If you create the service by hand instead, use runtime Docker, root directory `LINE-Yao`, health check path `/healthz`, and region Singapore.
 2. Paste the secrets it asks for: the LINE channel secret and access token, `GEMINI_API_KEY`, and the three Supabase values.
-3. Render builds the Docker image and deploys it. From then on, every push to `main` that passes the GitHub Actions tests deploys automatically.
+3. Render builds the Docker image and deploys it. From then on, every push to the deployed branch that passes the GitHub Actions tests deploys automatically. That branch is `feature/cloud-v1` while testing, and `main` after the merge.
 4. Note the service URL (`https://line-yao-xxxx.onrender.com`) and the generated `TICK_TOKEN` (**Environment** tab).
 
 ### 3. LINE webhook

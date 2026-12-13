@@ -6,7 +6,7 @@ services:
     runtime: docker
     plan: free
     region: singapore  # closest Render region to Taiwan
-    branch: main
+    branch: feature/cloud-v1  # testing the live bot first; switch back to main when the PR merges
     dockerfilePath: ./LINE-Yao/Dockerfile
     dockerContext: ./LINE-Yao
     buildFilter:
