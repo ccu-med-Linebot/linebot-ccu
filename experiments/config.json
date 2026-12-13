@@ -1,5 +1,6 @@
 {
   "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_sleep_s": 5,
   "tesseract_runs": 3,
   "pair_threshold": 50,
   "text_found_threshold": 90,
