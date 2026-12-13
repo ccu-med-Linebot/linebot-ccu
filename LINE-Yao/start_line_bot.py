@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / ".localdb"
-EDITION = "pairing-v2"
+EDITION = "pairing-v1"
 STOP_REQUEST = STATE / "line-stop.request"
 QUICK_TUNNEL_RETRY_AT = STATE / "quick-tunnel-retry-at"
 LOCAL_ORIGIN = "http://127.0.0.1:8001"

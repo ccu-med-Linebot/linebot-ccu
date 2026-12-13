@@ -52,6 +52,7 @@ class Bot:
         self.planned_times = times
         self.schedule_lock = Lock()
         self.update_retry_after = 0
+        self.confirmation_retry_after = 0
         self.sharing_paused = False
         self.family = None
         self.patient_key = schedule.patient_id if schedule else None
@@ -64,6 +65,8 @@ class Bot:
             )""")
             if "cancelled" not in {row[1] for row in db.execute("PRAGMA table_info(doses)")}:
                 db.execute("ALTER TABLE doses ADD COLUMN cancelled INTEGER NOT NULL DEFAULT 0")
+            db.execute("""CREATE TABLE IF NOT EXISTS caregiver_confirmations (
+                dose_id TEXT PRIMARY KEY, patient TEXT NOT NULL, confirmed_at TEXT NOT NULL)""")
             db.execute("CREATE TABLE IF NOT EXISTS line_languages (user_id TEXT PRIMARY KEY, language TEXT NOT NULL)")
             db.execute("""CREATE TABLE IF NOT EXISTS line_pill_photos (
                 schedule_id TEXT NOT NULL, drug_id TEXT NOT NULL, image BLOB NOT NULL,
@@ -173,6 +176,7 @@ class Bot:
     def tick(self, now):
         with self.schedule_lock:
             if self.patient and self.schedule and not self.sharing_paused:
+                self.deliver_confirmations(now)
                 self.deliver_update(now)
                 self._tick(now)
 
@@ -333,14 +337,48 @@ class Bot:
             text_line("請聯絡家人，確認這一餐的用藥情況。"),
         ])
 
+    def deliver_confirmations(self, now):
+        if now.timestamp() < self.confirmation_retry_after:
+            return
+        with closing(self.connect()) as db:
+            pending = db.execute("""SELECT d.id, d.slot, d.due, c.confirmed_at
+                FROM caregiver_confirmations c JOIN doses d ON d.id=c.dose_id
+                WHERE c.patient=? ORDER BY c.confirmed_at""", (self.patient,)).fetchall()
+            for dose_id, slot, due_text, confirmed_text in pending:
+                due = datetime.fromisoformat(due_text).astimezone(TAIPEI)
+                confirmed = datetime.fromisoformat(confirmed_text).astimezone(TAIPEI)
+                if self.english(self.caregiver):
+                    title = "Dose confirmed"
+                    details = [f"{slot.title()} dose · {due:%m/%d %H:%M}",
+                               f"Patient marked it as taken at {confirmed:%m/%d %H:%M}."]
+                else:
+                    title = "已確認服藥"
+                    details = [f"{SLOT_NAMES[slot]}用藥 · {due:%m/%d %H:%M}",
+                               f"長者於 {confirmed:%m/%d %H:%M} 回報已服藥。"]
+                try:
+                    self.push(self.caregiver, card(title, [text_line(detail) for detail in details]),
+                              f"{dose_id}/caregiver-confirmation")
+                except httpx.HTTPError as error:
+                    self.confirmation_retry_after = now.timestamp() + 60
+                    log.warning("Caregiver confirmation pending (%s)", type(error).__name__)
+                    return
+                with db:
+                    db.execute("DELETE FROM caregiver_confirmations WHERE dose_id=?", (dose_id,))
+
     def confirm(self, user, data):
-        if user != self.patient or not data.startswith("confirm="):
+        if not user or not data.startswith("confirm="):
             return False
-        with closing(self.connect()) as db, db:
-            return db.execute(
-                "UPDATE doses SET confirmed = 1 WHERE id = ? AND reminded = 1 AND cancelled = 0",
-                (data.removeprefix("confirm="),),
-            ).rowcount > 0
+        dose_id = data.removeprefix("confirm=")
+        with self.schedule_lock, closing(self.connect()) as db, db:
+            if user != self.patient or self.sharing_paused:
+                return False
+            updated = db.execute("""UPDATE doses SET confirmed=1
+                WHERE id=? AND reminded=1 AND cancelled=0 AND confirmed=0""", (dose_id,))
+            if not updated.rowcount:
+                return False
+            db.execute("INSERT INTO caregiver_confirmations VALUES (?, ?, ?)",
+                       (dose_id, user, datetime.now(TAIPEI).isoformat()))
+            return True
 
 
 def slot_times():
@@ -535,6 +573,7 @@ def pairing_card(paired, role):
 def assign_patient(bot, user):
     with bot.schedule_lock, closing(bot.connect()) as db, db:
         db.execute("UPDATE doses SET cancelled=1 WHERE confirmed=0 AND alerted=0")
+        db.execute("DELETE FROM caregiver_confirmations")
         if bot.schedule and not bot.sharing_paused:
             db.execute("INSERT OR REPLACE INTO patient_update VALUES (1, ?)", (str(uuid4()),))
         bot.patient = user
@@ -546,9 +585,11 @@ def leave_pairing(current, user, nonce, role):
         if not current.families.leave(user, nonce, bot.family, role):
             return False
         bot.patient = None
-        if bot.schedule:
-            with closing(bot.connect()) as db, db:
+        with closing(bot.connect()) as db, db:
+            db.execute("DELETE FROM caregiver_confirmations")
+            if bot.schedule:
                 current.intake.save(db, "sharing_paused", "1")
+        if bot.schedule:
             bot.sharing_paused = True
         return True
 
@@ -666,4 +707,4 @@ async def webhook(request: Request, background: BackgroundTasks):
         elif event["type"] == "postback":
             await asyncio.to_thread(current.bot.confirm, source.get("userId"), event["postback"]["data"])
     return Response(content='{"ok":true}', media_type="application/json",
-                    headers={"X-Line-Bot-Edition": "pairing-v2"})
+                    headers={"X-Line-Bot-Edition": "pairing-v1"})

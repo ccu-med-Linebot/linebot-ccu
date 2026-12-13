@@ -228,6 +228,41 @@ def test_saved_clock_sends_regular_reminder_at_new_time(tmp_path):
     intake.command("/clock morning")
     intake.command("10:00")
     reloaded.tick(due.replace(hour=10, minute=0))
-    assert reloaded.push.call_count == 2
+    assert reloaded.push.call_count == 3
+    recipient, notification, key = reloaded.push.call_args_list[1].args
+    assert recipient == reloaded.caregiver and key.endswith("/caregiver-confirmation")
+    assert notification["altText"] == "Dose confirmed"
     assert reloaded.push.call_args.args[2].endswith("/reminder")
     assert "09:15" in str(reloaded.push.call_args.args[1])
+
+
+def test_taken_notifies_the_caregiver_once_even_after_restart(tmp_path):
+    fixture = Path(__file__).resolve().parents[2] / "contract/fixtures/schedule_example.json"
+    schedule = Schedule.model_validate_json(fixture.read_bytes())
+    slot = schedule.drugs[0].slots[0]
+    patient, caregiver = "U" + "1" * 32, "U" + "2" * 32
+    args = (schedule, patient, caregiver, "secret", "token", tmp_path / "line.db", {slot: time(9, 15)}, 5)
+    bot = Bot(*args)
+    bot.set_language(caregiver, "en")
+    bot.push = Mock()
+    due = datetime.now(TAIPEI).replace(hour=9, minute=15, second=0, microsecond=0)
+    bot.tick(due)
+    reminder = bot.push.call_args.args[1]
+    data = reminder["contents"]["footer"]["contents"][0]["action"]["data"]
+    assert not bot.confirm(caregiver, data)
+    assert bot.confirm(patient, data)
+    assert not bot.confirm(patient, data)
+
+    bot.push.reset_mock(side_effect=True)
+    bot.push.side_effect = httpx.ConnectError("offline")
+    bot.tick(due + timedelta(seconds=5))
+    recipient, message, retry_key = bot.push.call_args.args
+    assert recipient == caregiver
+    assert message["altText"] == "Dose confirmed"
+    assert f"{slot.title()} dose" in str(message) and "09:15" in str(message)
+
+    restored = Bot(*args)
+    restored.push = Mock()
+    restored.tick(due + timedelta(minutes=6))
+    restored.tick(due + timedelta(minutes=7))
+    restored.push.assert_called_once_with(caregiver, message, retry_key)
