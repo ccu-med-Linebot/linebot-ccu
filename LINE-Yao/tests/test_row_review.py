@@ -129,3 +129,41 @@ def test_retake_replaces_the_photo_and_unchecks_the_row(intake, store):
 def test_transparent_photos_get_a_white_background():
     result = Image.open(BytesIO(thumbnail(png((0, 0, 0, 0), (20, 20), "RGBA"))))
     assert result.getpixel((10, 10)) == (255, 255, 255)
+
+
+def test_patient_update_is_sent_even_when_photo_links_are_unavailable(intake, store):
+    from unittest.mock import Mock
+    intake.command("/label")
+    send_photo(intake, 1)
+    for index in range(5):
+        intake.command(f"/row {index + 1}")
+        send_photo(intake, 10 + index)
+    intake.command("/edit d5 | Glucomine F.C. 500mg | 1 | evening | after")
+    for drug in intake.draft().drugs:
+        intake.save_draft(intake.draft(), confirm={drug.drug_id})
+    draft = intake.draft()
+    assert "Approved" in intake.approve(f"approve={draft.schedule_id}:{draft.version}")
+    bot = intake.bot
+    bot.base_url = lambda: None  # photo links cannot be built right now
+    bot.push = Mock()
+    from datetime import datetime
+    from line_bot import TAIPEI
+    bot.tick(datetime.now(TAIPEI))
+    user, message, key = bot.push.call_args.args
+    assert user == PATIENT and "/medicines/medicines/" in key and "照顧者已更新藥單" in str(message)
+    assert store.get(intake.family, "patient_update") is None
+
+
+def test_tesseract_runs_at_the_lowest_cpu_priority(monkeypatch):
+    import subprocess
+    from f1_prepare import ocr_fallback
+    seen = []
+
+    def run(args, **kwargs):
+        seen.append(kwargs)
+        return subprocess.CompletedProcess(args, 1, b"", b"")
+
+    monkeypatch.setattr(ocr_fallback.subprocess, "run", run)
+    with pytest.raises(Exception):
+        ocr_fallback.read_ocr(png())
+    assert seen and all("preexec_fn" in kwargs for kwargs in seen)

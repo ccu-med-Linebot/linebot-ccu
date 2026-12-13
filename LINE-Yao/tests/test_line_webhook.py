@@ -51,7 +51,7 @@ def test_pairing_corrections_and_leaving_through_the_webhook(tmp_path, monkeypat
 
     with TestClient(line_bot.app) as client:
         store = line_bot.app.state.store
-        assert client.get("/healthz").json() == {"ok": True}
+        assert client.get("/healthz").json()["ok"] is True
         assert client.post("/tasks/tick").status_code == 403
         assert client.post("/tasks/tick", headers={"x-tick-token": "wrong"}).status_code == 403
         assert action(send(CAREGIVER))["text"] == "/caregiver"

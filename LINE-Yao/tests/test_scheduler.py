@@ -68,17 +68,46 @@ def test_taken_after_the_alert_tells_the_caregiver(store):
     bot.now.when = due + timedelta(minutes=42)
     reply = bot.confirm(PATIENT, data)
     assert "已記錄" in reply["text"] and "08:00" in reply["text"]
-    assert sent(bot)[-1] == (CAREGIVER, "taken-late")
-    assert "08:42" in str(bot.push.call_args.args[1])
+    assert sent(bot)[-1] == (CAREGIVER, "taken")
+    assert "已補服藥" in str(bot.push.call_args.args[1]) and "08:42" in str(bot.push.call_args.args[1])
 
 
-def test_taken_on_time_needs_no_caregiver_message_and_stops_the_alert(store):
+def test_taken_on_time_tells_the_caregiver_and_stops_the_alert(store):
     bot, _, due = scheduled_bot(store)
     bot.tick(due)
     data = bot.push.call_args.args[1]["contents"]["footer"]["contents"][0]["action"]["data"]
+    bot.now.when = due + timedelta(minutes=3)
     assert bot.confirm(PATIENT, data)
+    assert sent(bot) == [(PATIENT, "reminder"), (CAREGIVER, "taken")]
+    notice = str(bot.push.call_args.args[1])
+    assert "✓ 已服藥" in notice and "08:00" in notice and "08:03" in notice
     bot.tick(due + timedelta(minutes=31))
-    assert sent(bot) == [(PATIENT, "reminder")]
+    assert sent(bot) == [(PATIENT, "reminder"), (CAREGIVER, "taken")]  # no alert, no repeat
+
+
+def test_failed_taken_notice_is_retried_once_by_the_next_tick(store):
+    bot, family, due = scheduled_bot(store)
+    bot.tick(due)
+    data = bot.push.call_args.args[1]["contents"]["footer"]["contents"][0]["action"]["data"]
+    bot.push.side_effect = httpx.ConnectError("offline")
+    assert "已記錄" in bot.confirm(PATIENT, data)["text"]  # the patient still gets an answer
+    assert not store.doses(family)[0]["notified"]
+    bot.push.side_effect = None
+    bot.tick(due + timedelta(minutes=1))
+    bot.tick(due + timedelta(minutes=2))
+    assert [kind for _, kind in sent(bot)].count("taken") == 2  # one failed attempt, one delivery
+    assert store.doses(family)[0]["notified"]
+    retry_keys = {call.args[2] for call in bot.push.call_args_list if call.args[2].endswith("/taken")}
+    assert len(retry_keys) == 1  # LINE drops a duplicate with the same retry key
+
+
+def test_doses_confirmed_before_this_change_are_not_notified_again(store):
+    bot, family, due = scheduled_bot(store)
+    store.add_dose(family, "old", "morning", (due - timedelta(days=1)).isoformat())
+    store.update_dose(family, "old", {"reminded": True, "confirmed": True})
+    assert store.dose(family, "old")["notified"]  # existing rows default to already notified
+    bot.tick(due - timedelta(minutes=30))
+    assert "taken" not in [kind for _, kind in sent(bot)]
 
 
 def test_replaced_reminder_says_so(store):
