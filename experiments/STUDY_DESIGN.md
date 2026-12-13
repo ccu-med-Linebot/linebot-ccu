@@ -27,7 +27,7 @@ and does the difference hold on phone photos of the same labels?
 | Set | Images | Drugs | Role |
 |---|---|---|---|
 | Digital mock labels | 84 | 122 | Primary analysis |
-| Photos of printed labels (original phone files, as shot) | 13 | 17 | Descriptive camera check, paired with their digital versions |
+| Photos of printed labels (extracted from the shared PDF, rotated upright) | 13 | 17 | Descriptive camera check, paired with their digital versions |
 | W7 real bag photo | 1 | 1 | Illustration only |
 
 ## 3. Variables
@@ -53,7 +53,7 @@ and does the difference hold on phone photos of the same labels?
   - then the answer sheet, scorer, baseline and tests are frozen in a Git commit before the full run;
   - later changes are logged as deviations.
 - Primary result uses **Gemini run 1 only**; runs 2–3 on 26 images (13 photos + their 13 digital twins) measure agreement.
-- Photos: original phone files, **fed as shot (no rotation)**; each file's EXIF orientation tag is recorded. Only the two-label pages are cropped.
+- Photos: extracted from the shared PDF (1653 × 1240, JPEG), **rotated upright** and saved as PNG; only the two-label pages are cropped. Orientation is not tested; photo results reflect camera + PDF compression.
 - Timing:
   - one machine and one network, with call times logged;
   - Tesseract runs 3× per image and the median is used;
@@ -102,7 +102,7 @@ The 95 % Wilson interval at 80 % observed is 72–86 % for n = 122, 59–94 % fo
 1. Mock labels are not real bags (external).
 2. "Traditional OCR" means these two implementations (construct).
 3. Small, clustered sample with many breakdowns (statistical).
-4. Photo orientation as shot (internal).
+4. Photos passed through PDF compression and were rotated upright, so the photo check mixes camera and compression and does not test orientation (internal / ecological).
 5. Lab vs app: no caregiver review, unknown LINE processing (ecological).
 6. Gemini randomness.
 7. Grading rules chosen by us.

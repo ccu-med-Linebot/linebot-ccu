@@ -2,6 +2,13 @@
 
 Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest first.
 
+## 2026-12-13: photo source
+
+| # | Decision | Reason |
+|---|---|---|
+| 23 | Use the photos extracted from the shared PDF; no originals. Replaces #11 | The user judged the extracted images good enough (text is sharp at full size) |
+| 24 | Feed photos **upright** (the existing crops). Replaces #12 | The PDF images have no orientation tag and are stored sideways, so "as shot" can't reproduce what the app would receive; sideways input would make Tesseract fail on rotation alone |
+
 ## 2026-12-13: free plan, privacy and W7
 
 | # | Decision | Reason |

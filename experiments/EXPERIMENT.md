@@ -114,7 +114,7 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 
 **Time style** (F5 and F7 only, 4 labels each): times printed as words, as ticked pictograms, or both.
 
-**Photos:** 13 labels (all 7 formats and all 6 direction types) printed on A4 at 100 % scale and photographed once each with a phone in normal room light (`clear`). The original camera files are used **as shot, without rotation** (the app doesn't straighten photos either); each file's orientation tag is recorded. Pages with two labels are cropped into one label per image.
+**Photos:** 13 labels (all 7 formats and all 6 direction types) printed on A4 at 100 % scale and photographed once each with a phone in normal room light (`clear`). The photos were shared as one PDF (1653 × 1240 pixels per photo, JPEG-compressed). Each photo was extracted, **rotated upright** (lossless 90° turn) and saved as PNG; pages with two labels were cropped into one label per image.
 
 ### 2.2 Software and settings
 
@@ -205,7 +205,7 @@ Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): b
 ### 3.6 Limitations (for the last slide)
 - Mock labels are cleaner than real bags: no stamps, handwriting, stickers or fading.
 - Only 17 photo drugs and 1 real bag: the photo result is a check, not a precise score (80 % on 17 drugs means 59–94 %).
-- All photos were taken in `clear` conditions; tilt, dim light and glare are not tested. Photos are used as shot, so orientation and camera effects are mixed (see the recorded orientation tags).
+- All photos were taken in `clear` conditions; tilt, dim light and glare are not tested. Photos were rotated upright, so sideways photos (which the app does not straighten) are not tested. They also passed through PDF compression, so the photo result reflects camera + compression.
 - "Traditional OCR" means these two implementations; a stronger OCR (e.g. PaddleOCR) could do better.
 - The app's caregiver review step is not modelled, so real harm from wrong fields is probably lower than measured.
 - Gemini has no fixed temperature, so answers can vary between runs (measured on 26 images).
