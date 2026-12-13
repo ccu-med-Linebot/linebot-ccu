@@ -925,6 +925,14 @@ def build_pdf(label_images, out_pdf):
     return len(pages)
 
 
+def resolve_exp_path(p_str: str, exp_dir: Path) -> Path:
+    """Resolve CLI path relative to experiments/ (or repo root if prefixed with experiments/)."""
+    p = Path(p_str)
+    if p.is_absolute():
+        return p
+    return (exp_dir.parent / p) if (p.parts and p.parts[0] == "experiments") else (exp_dir / p)
+
+
 def main():
     exp_dir = Path(__file__).resolve().parent
     root_dir = exp_dir.parent
@@ -933,6 +941,8 @@ def main():
     parser = argparse.ArgumentParser(description="Generate synthetic medicine-bag test labels.")
     parser.add_argument("--seed", type=int, default=cfg["seed"])
     parser.add_argument("--per-format", type=int, default=cfg["labels_per_format"])
+    parser.add_argument("--out-dir", type=str, default=None, help="Output folder (default: data/mock_labels)")
+    parser.add_argument("--exclude-gt", type=str, default=None, help="Ground-truth CSV whose name_en drugs are excluded")
     args = parser.parse_args()
 
     rng = random.Random(args.seed)
@@ -940,12 +950,19 @@ def main():
     n_groups = cfg["n_groups"]
 
     tfda_path = root_dir / "Sam_Function1_LINE_Bot" / "f1_prepare" / "data" / "tfda_lookup.json"
-    out_dir = exp_dir / "data" / "mock_labels"
+    out_dir = resolve_exp_path(args.out_dir, exp_dir) if args.out_dir else (exp_dir / "data" / "mock_labels")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     pool = load_pool(tfda_path)
     gpool = [e for e in pool if has_generic(e)]
     used_permits = set()
+    if args.exclude_gt:
+        excl_path = resolve_exp_path(args.exclude_gt, exp_dir)
+        with excl_path.open("r", encoding="utf-8", newline="") as f:
+            excluded_names = {r["name_en"] for r in csv.DictReader(f) if r.get("name_en")}
+        for e in pool:
+            if printed_en(e) in excluded_names or e["name_en"] in excluded_names:
+                used_permits.add(e["permit"])
 
     quota_keys = list(KIND_QUOTA_12.keys())
     quota_weights = list(KIND_QUOTA_12.values())

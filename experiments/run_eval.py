@@ -189,7 +189,7 @@ def main():
     os.environ["GEMINI_MODELS"] = config["gemini_model"]
 
     import httpx
-    from f1_prepare import ocr_fallback, vlm
+    from f1_prepare import vlm
 
     if "gemini" in methods and vlm.mode() != "gemini":
         raise SystemExit(f"Aborting: vlm.mode() is {vlm.mode()!r}, expected 'gemini'")
@@ -257,31 +257,6 @@ def main():
 
             else:
                 runs = config["tesseract_runs"]
-                seconds = []
-                ok = True
-                err_type = None
-                err_msg = None
-                drugs = []
-                for idx in range(runs):
-                    t0 = time.perf_counter()
-                    run_ok = True
-                    run_err_type = None
-                    run_err_msg = None
-                    run_drugs = []
-                    try:
-                        run_drugs = [d.model_dump() for d in ocr_fallback.read_ocr(img_bytes)]
-                    except ocr_fallback.LayoutReview as e:
-                        run_ok = False
-                        run_err_type = "LayoutReview"
-                        run_err_msg = str(e)
-                    except vlm.VLMError as e:
-                        run_ok = False
-                        run_err_type = "OCRFailed"
-                        run_err_msg = str(e)
-                    seconds.append(time.perf_counter() - t0)
-                    if idx == 0:
-                        ok, err_type, err_msg, drugs = run_ok, run_err_type, run_err_msg, run_drugs
-
                 text_seconds = []
                 raw_text = None
                 for idx in range(runs):
@@ -290,6 +265,10 @@ def main():
                     text_seconds.append(time.perf_counter() - t0)
                     if idx == 0:
                         raw_text = txt
+
+                ok = raw_text is not None
+                err_type = None if ok else "OCRFailed"
+                err_msg = None if ok else "Tesseract OCR failed or timed out."
 
                 save_json(
                     out_path,
@@ -301,10 +280,10 @@ def main():
                         "ok": ok,
                         "error_type": err_type,
                         "error_message": err_msg,
-                        "seconds": seconds,
+                        "seconds": text_seconds,
                         "ocr_text_seconds": text_seconds,
                         "ocr_text": raw_text,
-                        "drugs": drugs,
+                        "drugs": [],
                     },
                 )
                 print(f"wrote tesseract {image} ok={ok} err={err_type}")

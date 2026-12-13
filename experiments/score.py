@@ -23,9 +23,13 @@ from f1_prepare import check_fields, names, vlm
 RESULTS = ROOT / "experiments" / "results"
 # Deviation #28 (2026-12-14): the `tesseract` method (Sam's layout parser) is no longer scored or reported.
 # Its raw JSONs are still loaded, only for their OCR text (text-level metric).
-MAIN_METHODS = ("gemini", "tesseract_base", "combined")
-ALL_METHODS = ("gemini", "tesseract_base", "combined", "gemini_r2", "gemini_r3")
+MAIN_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined")
+ALL_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined", "gemini_r2", "gemini_r3")
 COMPARATORS = ("tesseract_base",)
+DISPLAY_NAMES = {
+    "tesseract_base": "Tesseract (pre-registered)",
+    "tesseract_tuned": "Tesseract (tuned on test labels)",
+}
 FIELDS = ("name", "pills_per_dose", "slots", "meal")
 SOURCES = ("mock_digital", "mock_photo", "group_photo", "web_photo")
 
@@ -689,6 +693,17 @@ def build_primary(drug_records: list[dict], seed: int) -> pd.DataFrame:
     return pd.DataFrame(_finalize_comparisons(items), columns=PRIMARY_COLS)
 
 
+def build_secondary(drug_records: list[dict], seed: int) -> pd.DataFrame:
+    """Exploratory comparison of gemini vs tesseract_tuned on mock_digital raw stage."""
+    res = _paired_comparison(drug_records, "gemini", "tesseract_tuned", "raw", "mock_digital", seed=seed)
+    if res is None:
+        return pd.DataFrame(columns=PRIMARY_COLS)
+    rows = _finalize_comparisons([res])
+    for row in rows:
+        row["decision"] = f"{row['decision']} (exploratory)"
+    return pd.DataFrame(rows, columns=PRIMARY_COLS)
+
+
 def meal_none_to_blank(raw_by_method: dict) -> dict:
     """Return a deep copy of raw_by_method with drug['meal'] == 'none' replaced by None."""
     copied = copy.deepcopy(raw_by_method)
@@ -897,6 +912,7 @@ def main():
     build_digital_vs_photo(drug_records).to_csv(RESULTS / "digital_vs_photo.csv", index=False, encoding="utf-8")
     build_time(gt_by_img, raw_by_method).to_csv(RESULTS / "time.csv", index=False, encoding="utf-8")
     build_primary(drug_records, seed).to_csv(RESULTS / "primary.csv", index=False, encoding="utf-8")
+    build_secondary(drug_records, seed).to_csv(RESULTS / "secondary.csv", index=False, encoding="utf-8")
     build_sensitivity(gt_by_img, raw_by_method, drug_records, seed, pair_threshold).to_csv(
         RESULTS / "sensitivity.csv", index=False, encoding="utf-8"
     )
@@ -904,7 +920,7 @@ def main():
     build_cost(gt_by_img, raw_by_method.get("gemini", {})).to_csv(RESULTS / "cost.csv", index=False, encoding="utf-8")
     build_consensus_audit(drug_records).to_csv(RESULTS / "consensus_audit.csv", index=False, encoding="utf-8")
 
-    print(f"Scored {len(gt_by_img)} image(s) across methods={list(raw_by_method.keys())}; wrote 11 CSVs to {RESULTS}")
+    print(f"Scored {len(gt_by_img)} image(s) across methods={list(raw_by_method.keys())}; wrote 12 CSVs to {RESULTS}")
 
 
 if __name__ == "__main__":
