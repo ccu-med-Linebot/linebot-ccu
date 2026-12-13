@@ -26,9 +26,10 @@ def check_expected_condition(idx, row):
     if src == "mock_photo":
         if not lid[-2:].isdigit():
             return f"Line {idx}: invalid mock_photo label_id '{lid}'"
+        # Printed-label photos may be plain 'clear' shots (print batch) or the label's assigned condition.
         expected = CONDS[(int(lid[-2:]) - 1) % 6]
-        if cond != expected:
-            return f"Line {idx}: {lid} has condition '{cond}', expected '{expected}'"
+        if cond not in ("clear", expected):
+            return f"Line {idx}: {lid} has condition '{cond}', expected 'clear' or '{expected}'"
     elif src == "group_photo":
         if cond != "clear":
             return f"Line {idx}: group_photo {lid} has condition '{cond}', expected 'clear'"
