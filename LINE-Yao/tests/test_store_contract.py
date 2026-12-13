@@ -99,13 +99,13 @@ def test_state_language_and_receipts(store):
 def test_photos(store):
     family = store.register("caregiver")
     store.put_photo(family, "s1", "d1", b"one")
-    store.put_photo(family, "s1", "d2", b"two", source="tfda")
+    store.put_photo(family, "s1", "d2", b"two", source="label")
     store.put_photo(family, "s2", "d1", b"old")
     assert store.get_photo(family, "s1", "d1") == b"one"
-    assert store.photos(family, "s1")["d2"]["source"] == "tfda"
+    assert store.photos(family, "s1")["d2"]["source"] == "label"
     assert len(store.photos(family, "s1")["d1"]["sha256"]) == 64
     store.copy_photos(family, "s1", "s3")
-    assert store.get_photo(family, "s3", "d2") == b"two" and store.photos(family, "s3")["d2"]["source"] == "tfda"
+    assert store.get_photo(family, "s3", "d2") == b"two" and store.photos(family, "s3")["d2"]["source"] == "label"
     store.delete_photos(family, "s3", ["d1"])
     assert set(store.photos(family, "s3")) == {"d2"}
     store.keep_photos(family, {"s1"})
@@ -113,8 +113,6 @@ def test_photos(store):
     assert set(store.photos(family, "s1")) == {"d1", "d2"}
     store.delete_photos(family, "s1")
     assert store.photos(family, "s1") == {} and store.get_photo(family, "s1", "d1") is None
-    store.cache_put("tfda/permit", b"jpeg")
-    assert store.cache_get("tfda/permit") == b"jpeg" and store.cache_get("missing") is None
 
 
 def test_doses(store):

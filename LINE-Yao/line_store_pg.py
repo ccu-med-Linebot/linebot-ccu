@@ -2,7 +2,7 @@
 
 Tables live in Postgres schema `line_yao` (DATABASE_URL). Supabase's REST API only exposes the
 `public` schema, so these tables are not reachable with the project's anon key.
-Photo bytes and the shared TFDA photo cache live in a private Supabase Storage bucket
+Photo bytes live in a private Supabase Storage bucket
 (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_BUCKET).
 
 On Render, use Supabase's connection pooler URL (IPv4); the direct connection is IPv6 only.
@@ -336,7 +336,7 @@ class PostgresStore:
         with self.tx() as cur:
             cur.execute("UPDATE doses SET cancelled=TRUE WHERE family=%s AND NOT confirmed AND NOT alerted", (family,))
 
-    # Receipts and cache
+    # Receipts
 
     def receipt_seen(self, family, message_id):
         return self.one("SELECT 1 FROM receipts WHERE family=%s AND id=%s", (family, message_id)) is not None
@@ -349,16 +349,3 @@ class PostgresStore:
     def purge_receipts(self, days=7):
         with self.tx() as cur:
             cur.execute("DELETE FROM receipts WHERE created < now() - make_interval(days => %s)", (days,))
-
-    @staticmethod
-    def _cache_path(key):
-        return "cache/" + hashlib.sha256(key.encode()).hexdigest()  # Storage keys must be ASCII
-
-    def cache_get(self, key):
-        try:
-            return self.bucket.blob(self._cache_path(key)).download_as_bytes()
-        except MissingObject:
-            return None
-
-    def cache_put(self, key, value):
-        self.bucket.blob(self._cache_path(key)).upload_from_string(value)

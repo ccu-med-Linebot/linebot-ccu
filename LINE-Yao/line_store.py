@@ -9,10 +9,9 @@ Data model, the same in both backends:
   and a pending leave request.
 - families: caregiver, patient and the current invite. Each family has one caregiver and at most one patient.
 - state: per-family key/value strings (draft, active, mode, reminder_settings, ...).
-- photos: JPEG bytes per (family, schedule, drug) with their sha256 and source (caregiver or tfda).
+- photos: JPEG bytes per (family, schedule, drug) with their sha256 and source (caregiver or label).
 - doses: one row per reminder: slot, due (ISO text), reminded, confirmed, alerted, cancelled.
 - receipts: LINE message and webhook event ids already handled (purged after a week).
-- cache: shared bytes by key, e.g. resized TFDA reference photos.
 """
 
 import hashlib
@@ -73,12 +72,10 @@ class Store(Protocol):
     def doses(self, family: str, **equal) -> list[dict]: ...  # sorted by due
     def update_dose(self, family: str, dose_id: str, fields: dict, require: dict | None = None) -> bool: ...
     def cancel_open_doses(self, family: str) -> None: ...  # unconfirmed and not yet alerted
-    # Image receipts and shared cache
+    # Message and event receipts
     def receipt_seen(self, family: str, message_id: str) -> bool: ...
     def add_receipt(self, family: str, message_id: str) -> bool: ...  # False if it was already there
     def purge_receipts(self, days: int = 7) -> None: ...
-    def cache_get(self, key: str) -> bytes | None: ...
-    def cache_put(self, key: str, value: bytes) -> None: ...
 
 
 class SqliteStore:
@@ -104,7 +101,6 @@ class SqliteStore:
                     confirmed_at TEXT, PRIMARY KEY(family, id));
                 CREATE TABLE IF NOT EXISTS receipts(
                     family TEXT NOT NULL, id TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(family, id));
-                CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, value BLOB NOT NULL);
             """)
 
     def connect(self):
@@ -305,7 +301,7 @@ class SqliteStore:
         with closing(self.connect()) as db, db:
             db.execute("UPDATE doses SET cancelled=1 WHERE family=? AND confirmed=0 AND alerted=0", (family,))
 
-    # Receipts and cache
+    # Receipts
 
     def receipt_seen(self, family, message_id):
         with closing(self.connect()) as db:
@@ -319,15 +315,6 @@ class SqliteStore:
     def purge_receipts(self, days=7):
         with closing(self.connect()) as db, db:
             db.execute("DELETE FROM receipts WHERE created < ?", (int(time.time()) - days * 86400,))
-
-    def cache_get(self, key):
-        with closing(self.connect()) as db:
-            row = db.execute("SELECT value FROM cache WHERE key=?", (key,)).fetchone()
-        return row[0] if row else None
-
-    def cache_put(self, key, value):
-        with closing(self.connect()) as db, db:
-            db.execute("INSERT OR REPLACE INTO cache VALUES(?,?)", (key, value))
 
 
 def make_store() -> Store:

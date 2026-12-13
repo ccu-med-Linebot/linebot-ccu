@@ -22,7 +22,6 @@ def setup_reader(monkeypatch, intake, drugs):
     monkeypatch.setattr("line_intake.vlm.mode", lambda: "gemini")
     monkeypatch.setattr(intake, "download", lambda _: png("#E9C98F"))
     monkeypatch.setattr("line_intake.vlm.extract_drugs", lambda _: drugs)
-    monkeypatch.setattr("f1_prepare.tfda_photos.fetch", lambda url: png("#FFFFFF", (64, 48), "RGBA"))
 
 
 def label(message_id):
@@ -191,13 +190,19 @@ def test_saved_clock_sends_regular_reminder_at_new_time(store):
     bot = make_bot(store, family, delay=5, now=clock)
     intake = CaregiverIntake(bot)
     bot.push = Mock()
+
+    def sent(kind):
+        return [call.args for call in bot.push.call_args_list if f"/{kind}" in call.args[2]]
+
     due = clock.when.replace(hour=8, minute=30)
     bot.tick(due - timedelta(seconds=5))
-    bot.push.assert_not_called()
+    # Enabling the times told the patient; no reminder yet.
+    assert len(sent("medicines/times/")) == 1 and "08:30" in str(sent("medicines/times/")[0][1])
+    assert sent("reminder") == []
     bot.tick(due)
     bot.tick(due + timedelta(seconds=5))
-    bot.push.assert_called_once()
-    first = footer(bot.push.call_args.args[1])["data"]
+    assert len(sent("reminder")) == 1
+    first = footer(sent("reminder")[0][1])["data"]
     clock.when = due + timedelta(minutes=1)
     assert "已記錄 ✓" in bot.confirm(PATIENT, first)["text"]
 
@@ -206,11 +211,12 @@ def test_saved_clock_sends_regular_reminder_at_new_time(store):
     assert "will remind at 09:15" in str(intake.command("09:15"))
     next_due = due.replace(hour=9, minute=15)
     bot.tick(next_due - timedelta(seconds=1))
-    assert bot.push.call_count == 1
+    assert len(sent("reminder")) == 1 and len(sent("medicines/times/")) == 2  # the new time was shared
+    assert "09:15" in str(sent("medicines/times/")[-1][1])
     bot.tick(next_due)
     bot.tick(next_due + timedelta(seconds=1))
-    assert bot.push.call_count == 2
-    patient, reminder, retry_key = bot.push.call_args.args
+    assert len(sent("reminder")) == 2
+    patient, reminder, retry_key = sent("reminder")[-1]
     assert patient == PATIENT and retry_key.endswith("/reminder")
     assert "測試" not in reminder["altText"] and "08:30" in str(reminder)
     action = footer(reminder)
@@ -222,6 +228,5 @@ def test_saved_clock_sends_regular_reminder_at_new_time(store):
     intake.command("/clock morning")
     intake.command("10:00")
     bot.tick(due.replace(hour=10, minute=0))
-    assert bot.push.call_count == 3
-    assert bot.push.call_args.args[2].endswith("/reminder")
-    assert "09:15" in str(bot.push.call_args.args[1])
+    assert len(sent("reminder")) == 3
+    assert "09:15" in str(sent("reminder")[-1][1])
