@@ -1,0 +1,168 @@
+# Experiment: Gemini vs Tesseract for reading medicine-bag photos
+
+Written for the report and slides. Each section is short on purpose: one section ≈ one or two slides.
+Status: **Method and Setup final; Results pending the benchmark run** (slots marked `⟨TBD⟩`).
+
+---
+
+## 1. Method
+
+### 1.1 Question
+How accurately and how fast can each reader turn a photo of a Taiwanese medicine bag into a medication schedule for the LINE Bot reminders?
+
+### 1.2 Methods compared
+
+| Method | What it is | Output |
+|---|---|---|
+| **Gemini** | Vision-language model (VLM): reads the image and answers directly in structured fields | JSON: one object per drug |
+| **Tesseract** | Classic OCR (optical character recognition) + Sam's rule-based parser that looks for fixed field labels | JSON: same fields |
+| **Combined** | What the app actually does: Gemini first; Tesseract fills missing fields, or takes over completely if Gemini fails | JSON: same fields |
+
+All three return the same JSON fields per drug:
+
+| Field | Meaning | Example |
+|---|---|---|
+| `name` | Drug name as printed | `NORVASC TABLETS 5MG` |
+| `pills_per_dose` | Whole pills per dose | `1` |
+| `slots` | Times of day | `morning, evening` |
+| `meal` | Before / after meals | `after` |
+
+### 1.3 Ground truth (the correct answers)
+- **Only what is printed counts.** If the bag doesn't print a time, the correct answer is "blank", and the reader should return `null`.
+- Answers come **automatically from the label generator**, not from manual typing, so there are no typing errors.
+- Meal-anchored phrases (每日三餐飯後, "three meals a day after meals") count as morning + noon + evening.
+- Half doses (半粒) leave `pills_per_dose` blank, because the app only accepts whole pills.
+
+### 1.4 Metrics
+
+**Main metric — field accuracy.** Each field of each drug gets one of three outcomes:
+
+| Outcome | Meaning | Why it matters |
+|---|---|---|
+| ✅ correct | Matches the ground truth (including blank = blank) | — |
+| ⬜ abstain | Reader returned blank, but a value was printed | Safe: the app asks the user |
+| ❌ wrong | Reader returned a value that differs, or invented one | **Dangerous**: the reminder fires at the wrong time or dose |
+
+**Supporting metrics:**
+
+| Metric | Definition |
+|---|---|
+| Prescription-level accuracy | % of drugs with **all four fields** correct |
+| Name CER | Character error rate on the drug name: share of characters wrong (0 = perfect). Example: KOJAR read as K0JAR → 1 of 5 → 0.2 |
+| Recall / precision | Drugs found out of drugs on the bag / found drugs that really exist |
+| Tesseract text level | Does the drug name appear anywhere in Tesseract's raw OCR text? Separates OCR errors from parser errors |
+| Processing time | Seconds per image: median and 90th percentile (the slowest 10 %) |
+
+Every percentage has a **95 % confidence interval** (Wilson method), because the test set is small.
+
+**Not used:** full-text CER and WER. Gemini in the app outputs only JSON fields (no raw text); bag text has no single reading order (tables, two columns, two languages); and Chinese has no spaces, so "words" are undefined.
+
+### 1.5 Fairness rules
+- All methods read **identical images**.
+- Gemini is called **once per image** with its cache cleared, so timings are real.
+- Tesseract runs **3 times per image**; accuracy uses run 1, time uses the median.
+- The combined method is rebuilt from the saved Gemini answers, so Gemini is not called twice.
+- Sam's app code is **not modified**: the results describe the real system.
+
+---
+
+## 2. Setup
+
+### 2.1 Test data
+
+| Set | Images | Drugs | Purpose |
+|---|---|---|---|
+| Digital mock labels | 84 | 122 | **Main comparison** (perfect image quality) |
+| Photos of printed mock labels | 13 | 17 | Camera check: same labels, digital vs photo |
+| Real bag photo (W7) | 1 | 1 | Real-world example |
+| **Total** | **98** | **140** | |
+
+**Mock labels:** 7 formats (F1–F7), each copying the layout of a real public sample bag from a Taiwanese hospital or clinic, 12 labels per format.
+- Patients, addresses and phone numbers are masked; every label has a red "MOCK LABEL – FOR TESTING ONLY" footer.
+- Drug names are real, taken from the TFDA (Taiwan Food and Drug Administration) drug list that Sam's app already uses (`tfda_lookup.json`).
+- F4 bags hold 3–5 drugs; all others hold 1.
+
+**Direction types** (per single-drug format: 4 / 2 / 2 / 1 / 1 / 2 labels):
+
+| Type | Example printed text | What the reader must do |
+|---|---|---|
+| explicit | 每日兩次 早上、晚上飯後 | Read times and meal |
+| three_meals | 每日三餐飯後 | Infer morning + noon + evening |
+| freq_only | 一天兩次飯後 | Leave times blank (not printed) |
+| half | 每次半粒 | Leave pills blank |
+| prn | 需要時服用 (as needed) | Leave times and meal blank |
+| no_meal | 每日一次 中午 | Leave meal blank |
+
+**Time style** (F5 and F7 only, 4 labels each): times printed as words, as ticked pictograms, or both.
+
+**Photos:** 13 labels (all 7 formats and all 6 direction types) printed on A4 at 100 % scale and photographed once each with a phone in normal room light (`clear`), then rotated upright and cropped to one label per image.
+
+### 2.2 Software and settings
+
+| Item | Value |
+|---|---|
+| Gemini model | `gemini-3.5-flash-lite` (the app's default) |
+| Tesseract | 5.4.0.20240606, languages `chi_tra` + `eng`, page mode `--psm 6` (Sam's settings) |
+| App code | `Sam_Function1_LINE_Bot` at commit `042ad20`, unmodified |
+| Label generator | `experiments/generate_labels.py`, seed 2026 (identical output on every run) |
+| Name matching | Sam's `names.normalize`; predicted and true drugs are paired when fuzzy similarity ≥ 50 |
+| Tesseract text level | Name found when partial fuzzy match ≥ 90 |
+| Gemini pacing | 5 s pause between calls (free-tier limits) |
+| Computer | ⟨TBD from `results/environment.json`: OS, CPU, cores⟩ |
+| Run date | ⟨TBD⟩ |
+
+### 2.3 Pipeline (for a diagram slide)
+
+```
+generate_labels.py ──► 84 digital labels + answers
+        │ print + phone photo
+        ▼
+photos (13) + W7 ──► build_ground_truth.py ──► ground_truth.csv (98 images, 140 drugs)
+                                                    │
+run_eval.py: Gemini, Tesseract ──► JSON per image ──┤
+run_combined.py: Combined      ──► JSON per image ──┤
+                                                    ▼
+                          score.py ──► tables (CSV) ──► figures.py / make_report.py
+```
+
+---
+
+## 3. Results
+
+⟨TBD after the run. Filled from `results/RESULTS.md` and `results/figures/`.⟩
+
+### 3.1 Accuracy (digital labels, 122 drugs)
+
+| Method | Fully correct % [95 % CI] | Wrong fields % | Name CER (mean) |
+|---|---|---|---|
+| Gemini | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+| Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+| Combined | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+
+Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
+
+### 3.2 Where each method fails
+- By direction type: `results/figures/by_direction_type.png` ⟨TBD key finding⟩
+- By format: `results/figures/by_format.png` ⟨TBD⟩
+- Tesseract: OCR vs parser (`text_level.png`) ⟨TBD⟩
+
+### 3.3 Digital vs photo (same 13 labels)
+⟨TBD: change in fully correct % per method⟩
+
+### 3.4 Time
+
+| Method | Median s/image | 90th percentile |
+|---|---|---|
+| Gemini | ⟨TBD⟩ | ⟨TBD⟩ |
+| Tesseract | ⟨TBD⟩ | ⟨TBD⟩ |
+| Combined | ⟨TBD⟩ | ⟨TBD⟩ |
+
+### 3.5 Sample results
+Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): both correct, only Gemini correct, Gemini wrong, all failed, the real bag W7, and a pictogram-only label. ⟨TBD: pick 2–3 for slides⟩
+
+### 3.6 Limitations (for the last slide)
+- Mock labels are cleaner than real bags: no stamps, handwriting, stickers or fading.
+- Only 17 photo drugs and 1 real bag: the photo result is a check, not a precise score (80 % on 17 drugs means 59–94 %).
+- All photos were taken in `clear` conditions; tilt, dim light and glare are not tested.
+- Gemini timing includes the network and depends on the time of day.
+- Sam's Tesseract parser expects specific field labels, so its structured accuracy mostly measures parser coverage; the text-level metric shows the OCR part separately.
