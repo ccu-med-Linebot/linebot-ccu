@@ -10,6 +10,16 @@ Dated record of design decisions for the Gemini vs Tesseract evaluation. Newest 
 | 29 | The runner stops calling Sam's parser (`read_ocr`); it keeps only Tesseract's raw OCR text, timed 3×. `combined` is kept and still uses the parser through `run_combined.py`, as in the app | The parser is no longer scored (#28); it was about 2/3 of the run time |
 | 30 | Add `tesseract_tuned`: the baseline rules extended in 5 general categories (normalisation, dose phrases, time words, meal words, drug finding), **tuned on the OCR text of the 84 digital test labels**, at most 3 rounds, each logged. Reported as a **secondary, optimistic** result ("Tesseract tuned on test labels"); the primary comparison stays Gemini vs the pre-registered `tesseract_base`. Photos and W7 are not used for tuning | User decision. Tuning on test labels inflates the score (a reviewer will note this), so the untuned result stays primary and the tuned one is labelled as a best case for rule-based OCR |
 | 31 | **Fresh-label check:** after the tuned rules are frozen, generate 84 new labels (seed 2027, same 7 formats and same direction-type quota, **no drug shared with the test set**) and run both Tesseract rule sets on them once (Tesseract only, no Gemini). Report the fresh score next to the test score | Shows whether the tuning generalises to new drugs and doses within the same formats, or memorised the test labels. 12 per format instead of 4, because 4 per format would skip the half-pill and as-needed types |
+| 32 | **Consensus audit (2026-12-14, user decisions).** 7 cases reviewed: 5 audit rows and 2 extra strict name gradings.
+- **Correct answer kept (no change), 4 cases:**
+  - F4_07 d4 and F4_09 d4: label 一天一次飯前 prints no time, Gemini invented "morning";
+  - F4_03 d3 and F7_06 d1: meal "none", already covered by #25.
+- **Gemini counted correct in the after-audit figure:**
+  - F2_05 d1: 顚 (U+985A) is a variant form of the printed 顛 (U+985B);
+  - photos/F5_02 d1: 立妥適膜衣錠 600mg, where the strength is printed only on the English line and the rule needs it on the same ground-truth name.
+- **Kept wrong:** F1_10 d1: Gemini wrote 祛 for the printed 袪, a different character (it "corrected" the label).
+- **After audit:** Gemini 102/122 = 83.6 % [76.0–89.1] digital; 16/17 = 94.1 % [73.0–99.0] photo; 119/140 = 85.0 % [78.2–90.0] all.
+- **The primary result stays pre-registered:** 82.8 % [75.1–88.5]. The scorer is not changed | The audit checks whether the answer key or the strict rule unfairly failed a correct reading. The changes are reported next to the pre-registered numbers, never instead of them |
 
 ## 2026-12-13: pilot deviations (decided after the 7-label pilot, before the freeze)
 

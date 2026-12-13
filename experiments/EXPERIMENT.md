@@ -1,7 +1,7 @@
 # Experiment: Gemini vs Tesseract for reading medicine-bag photos
 
 Written for the report and slides. Each section is short on purpose: one section ≈ one or two slides.
-Status: **Method and Setup final (design review 2026-12-13, see `STUDY_DESIGN.md` and `DECISIONS.md`); Results pending the benchmark run** (slots marked `⟨TBD⟩`).
+Status: **Method and Setup final (design review 2026-12-13, see `STUDY_DESIGN.md` and `DECISIONS.md`). Results final (full run 2026-12-14, consensus audit 2026-12-14).** Post-freeze changes: deviations #28–32 in `DECISIONS.md`.
 
 ---
 
@@ -127,8 +127,8 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 | Name matching | Sam's `names.normalize`; predicted and true drugs are paired when fuzzy similarity ≥ 50 |
 | Tesseract text level | Name found when partial fuzzy match ≥ 90 |
 | Gemini pacing | 5 s pause between calls (free-tier limits) |
-| Computer | ⟨TBD from `results/environment.json`: OS, CPU, cores⟩ |
-| Run date | ⟨TBD⟩ |
+| Computer | Windows 11 Pro (build 26300), Intel 64-bit CPU (Family 6 Model 142), 8 logical cores; Python 3.14.3 |
+| Run date | 2026-12-14. Tesseract OCR before the tuned-rule freeze (`environment.json` records commit c6497a9); Gemini run on commit 83d23a5 (code identical to the freeze c31465d) |
 
 ### 2.3 Pipeline (for a diagram slide)
 
@@ -149,24 +149,51 @@ run_baseline.py: Tesseract     ─► JSON per image ──┤
 
 ## 3. Results
 
-⟨TBD after the run. Filled from `results/RESULTS.md` and `results/figures/`.⟩
+Source of every number: `results/RESULTS.md` and `results/*.csv` (commit ab79992); figures in `results/figures/`. 98 images, 140 drugs, no failed or skipped image. Four temporary Google "server busy" (503) errors were waited out; no daily limit was reached.
 
 ### 3.1 Accuracy (digital labels, 122 drugs)
 
 | Method | Fully correct % [95 % CI] | Wrong fields % | Name CER (mean) |
 |---|---|---|---|
-| Gemini | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
-| Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
-| Tesseract (tuned on test labels; secondary) | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
-| Combined | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+| Gemini | **82.8 %** (101) [75.1–88.5] | 4.1 % | 0.053 |
+| Tesseract | **7.4 %** (9) [3.9–13.4] | 7.7 % (38 drugs not found at all) | 0.446 |
+| Tesseract (tuned on test labels; secondary) | 13.1 % (16) [8.2–20.2] | 8.0 % (19 drugs not found) | 0.440 |
+| Combined | 82.8 % (101) [75.1–88.5] | 4.1 % | 0.053 |
+
+**How to read the columns:**
+- **Wrong fields %:** the share of graded fields (name, pills, times, meal) that were answered wrongly, among the drugs each method found.
+- **Name CER:** character error rate of the name, from 0 (perfect) to 1.
+- **Combined equals Gemini on every image:** Gemini never failed, so Tesseract was never needed as a fallback.
+
+**Per field (digital):**
+
+| Field | Gemini | Tesseract |
+|---|---|---|
+| Name | 98 % | 81 % |
+| Pills per dose | 99 % | 24 % |
+| Times | 94 % | 32 % |
+| Meal | 91 % | 56 % |
+
+Per-field percentages are of the drugs each method found.
+
+**After the consensus audit (decision #32):** 83.6 % (102) [76.0–89.1]. One name was a variant form of the same character. The pre-registered 82.8 % stays the main result.
 
 **Primary test:**
 
 | Comparison | Difference [95 % CI] | Adjusted p | Decision |
 |---|---|---|---|
-| Gemini vs Tesseract | ⟨TBD⟩ | ⟨TBD⟩ | ⟨TBD⟩ |
+| Gemini vs Tesseract | **+75.4 points** [65.8–83.8] | p < 0.001 (exact McNemar: 95 drugs only Gemini right, 3 only Tesseract right) | **Gemini better** |
+| *Secondary:* Gemini vs Tesseract tuned | +69.7 points [58.8–79.1] | p < 0.001 | Gemini better (exploratory) |
 
-Key-slide wording (fill in): *On 84 mock labels reproducing 7 real Taiwanese medicine-bag layouts, the app's Gemini reader extracted X % of drugs fully correctly [CI], compared with Y % for traditional OCR (Tesseract with rule-based extraction). The gap was largest on ⟨direction type⟩. These results describe the app's implementations on mock labels, not LLMs versus OCR in general.*
+**Sensitivity checks:** all 8 checks give the same decision (Gemini better):
+- no three-meal drugs: 79.6 vs 8.7 %;
+- single-drug labels only: 83.3 vs 12.5 %;
+- after the app's checks: 78.7 vs 7.4 %;
+- name pairing threshold 40 or 60: unchanged;
+- meal "none" counted as blank: **91.8** vs 7.4 %;
+- Gemini repeat runs 2 and 3, on a subset: 72.2 and 88.2 %.
+
+Key-slide wording: *On 84 mock labels reproducing 7 real Taiwanese medicine-bag layouts, the app's Gemini reader extracted 82.8 % of drugs fully correctly [75.1–88.5], compared with 7.4 % [3.9–13.4] for traditional OCR (Tesseract with rule-based extraction), and 13.1 % even with rules tuned on the test labels. The gap was largest on three-meal directions (100 % vs 0 %). These results describe the app's implementations on mock labels, not LLMs versus OCR in general.*
 
 Figure: `results/figures/fields_raw.png` (correct / abstain / wrong per field).
 
@@ -202,34 +229,69 @@ Fully correct % (count) [95 % Wilson interval].
 All intervals overlap, so the differences between rule sets are not statistically clear. This only covers the same 7 formats; other hospitals' layouts are untested.
 
 ### 3.2 Where each method fails
-- By direction type: `results/figures/by_direction_type.png` ⟨TBD key finding⟩
-- By format: `results/figures/by_format.png` ⟨TBD⟩
-- Tesseract: OCR reading vs rule extraction (`text_level.png`) ⟨TBD⟩
+- **By direction type** (`by_direction_type.png`, digital + photo, raw stage):
+  - Gemini is strong when the times are printed: explicit 95.9 %, three meals 100 %, half pill 92.3 %.
+  - It is weakest on two types:
+    - **no meal printed, 60.0 %:** in 36 % of these drugs Gemini answers meal = "none" instead of leaving it blank;
+    - **frequency only, 66.7 %:** in 33 % of these drugs it **invents a time of day**, e.g. "一天一次飯前" becomes "morning". That is a confidently wrong answer that would trigger a reminder at a time the label never gave.
+  - Tesseract is 0–9 % on every type.
+- **By format** (`by_format.png`):
+  - Gemini scores 71–100 % on every layout; the lowest are F7 (71.4 %) and F2 (73.3 %).
+  - **Tesseract succeeds almost only on F1** (69.2 %), the simplest layout, with a 藥名 line and the phrase 每次N粒. It scores **0 % on the other 6 layouts**. The tuned rules add some F2 hits (26.7 %).
+- **Tesseract, OCR reading vs rule extraction** (`text_level.png`):
+  - Tesseract's raw text contains the drug name for **77.9 %** of digital drugs (Gemini name correct: 98.4 %). F1–F3 reach 92–100 %, but F4 and F7 only 64 % and 57 %.
+  - Only 7.4 % of drugs are fully correct.
+  - So Tesseract mostly *sees* the text; the loss comes from turning it into dose and times. Dose was read for only 24 % of found drugs, often because 次 is misread (欣, 灰, 災 …).
 
 ### 3.3 Digital vs photo (same 13 labels)
-⟨TBD: change in fully correct % per method⟩
+The same 13 labels (17 drugs), raw stage:
+
+| Method | Digital | Photo |
+|---|---|---|
+| Gemini | 70.6 % | 88.2 % |
+| Tesseract | 5.9 % | 0.0 % |
+| Tesseract tuned | 11.8 % | 0.0 % |
+
+- **Tesseract drops to zero on photos.** Its names fall to 40 % correct.
+- **Gemini does not get worse on photos.** Its higher photo score (+17.6 points) is most likely run-to-run variation, not "photos are easier": Gemini gave identical answers across 3 runs for only 73.5 % of drugs (3.4b), and 17 drugs is a small sample.
+- **All photo drugs** (17): Gemini 88.2 % [65.7–96.7]; after the audit, 94.1 % [73.0–99.0].
+- **The real bag W7** (1 drug): Gemini correct, Tesseract not.
 
 ### 3.4 Time
 
 | Method | Median s/image | 90th percentile |
 |---|---|---|
-| Gemini | ⟨TBD⟩ | ⟨TBD⟩ |
-| Tesseract | ⟨TBD⟩ | ⟨TBD⟩ |
-| Combined | ⟨TBD⟩ | ⟨TBD⟩ |
+| Gemini | 2.13 | 3.01 |
+| Tesseract | 3.81 | 5.55 |
+| Combined | 6.42 | 8.88 |
+
+Digital labels, seconds per image (`time.png`).
+- **Gemini** time includes the network round trip to Google; the 5 s pause between calls is not counted.
+- **Tesseract** is OCR plus rules on this laptop, median of 3 runs.
+- **Combined** is slower than Gemini alone because the app also runs Tesseract to fill gaps, even though nothing needed filling here.
 
 ### 3.4b Consistency, cost and privacy
 
 | | Gemini | Tesseract |
 |---|---|---|
-| Same answer over 3 runs | ⟨TBD⟩ % | 100 % (deterministic) |
-| Cost | $0 on the free plan; tokens per image ⟨TBD⟩; daily request limits apply | $0 (local) |
+| Same answer over 3 runs | **73.5 %** of 34 drugs [56.9–85.4]; run 1/2/3 fully correct: 79.4 / 76.5 / 85.3 % | 100 % (deterministic) |
+| Cost | $0 on the free plan; about 1,750 tokens per image (mean; 1,545 in, 207 out); daily request limits apply | $0 (local) |
 | Where the photo goes | Google's cloud API | Stays on the device |
 | Data use on the free plan | Google may use prompts, images and answers to improve its products, and human reviewers may read them; the terms say: "Do not submit sensitive, confidential, or personal information to the Unpaid Services." | Not applicable |
 
 Source: [Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms), effective 2026-03-23. Implication: this experiment uses synthetic labels only, but **real patients' bag photos must not go to the free plan**. A real deployment would at least need the paid plan, where Google says it does not use prompts or images to improve its products. The same terms also restrict use "in clinical practice, to provide medical advice"; the team should review this (not a legal conclusion).
 
 ### 3.5 Sample results
-Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): both correct, only Gemini correct, Gemini wrong, all failed, the real bag W7, and a pictogram-only label. ⟨TBD: pick 2–3 for slides⟩
+Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): both correct, only Gemini correct, Gemini wrong, all failed, the real bag W7, and a pictogram-only label. Cards made, as `<category>_<image>.png`: B_F1_03, B_F2_01, C_F5_02, C_F7_06, E_W7, G_F5_05. No card for "both correct" or "all failed": neither happened on photos.
+
+**Suggested for slides:**
+1. **E_W7:** the real bag. Gemini is right; Tesseract (pre-registered rules) finds no drug.
+2. **B_F1_03:** Gemini fully right and Tesseract wrong, on the same photo.
+3. **C_F7_06:** a Gemini error (meal "none" on a label that prints no meal).
+
+(C_F5_02 shows the strength grading case that the audit counted as correct.)
+
+The cards contain the phone photos and stay local; they are not in Git.
 
 ### 3.6 Limitations (for the last slide)
 - Mock labels are cleaner than real bags: no stamps, handwriting, stickers or fading.
@@ -237,6 +299,12 @@ Images in `results/figures/samples/`, chosen by fixed rules (not hand-picked): b
 - All photos were taken in `clear` conditions; tilt, dim light and glare are not tested. Photos were rotated upright, so sideways photos (which the app does not straighten) are not tested. They also passed through PDF compression, so the photo result reflects camera + compression.
 - "Traditional OCR" means this one implementation (Tesseract + simple word rules); a stronger OCR (e.g. PaddleOCR) could do better.
 - The app's caregiver review step is not modelled, so real harm from wrong fields is probably lower than measured.
-- Gemini has no fixed temperature, so answers can vary between runs (measured on 26 images).
+- Gemini has no fixed temperature, so answers vary between runs: only 73.5 % of drugs got identical answers in 3 runs (26 images). A single run's score can move by several points.
+- Gemini's errors are the confidently wrong kind:
+  - it invents a time of day when only a frequency is printed;
+  - it answers meal "none" when nothing is printed;
+  - it once "corrected" a printed character into a more common one (袪 → 祛), which would break a drug-dictionary lookup.
+- The Tesseract rules were tuned on the test labels (secondary result only). On fresh labels, the tuned rules lose most of their fully-correct gain (3.1b).
+- Gemini's grading was checked by a consensus audit with the user (#32). The audit counts 2 strict name failures as correct, reported separately; the pre-registered numbers are unchanged.
 - Gemini timing includes the network and depends on the time of day.
 - The app's own Tesseract parser (which requires a fixed layout) is not scored: it rejected every pilot label before reading any drug, so it measures layout coverage, not OCR. It still runs inside the Combined method, as in the app.
