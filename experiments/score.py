@@ -21,11 +21,12 @@ if str(SAM) not in sys.path:
 from f1_prepare import check_fields, names, vlm
 
 RESULTS = ROOT / "experiments" / "results"
-# Deviation #28 (2026-12-14): the `tesseract` method (Sam's layout parser) is no longer scored or reported.
-# Its raw JSONs are still loaded, only for their OCR text (text-level metric).
+# Deviation #28 (2026-12-14): `tesseract` (Sam's layout parser) is no longer scored or reported.
+# Deviation #33 (2026-12-14): main report focuses on 3 configurations (gemini, tesseract_tuned, combined);
+# COMPARATORS uses `tesseract_tuned`, while `tesseract_base` stays in MAIN_METHODS/ALL_METHODS for `secondary.csv` (footnote) and `fresh_check`.
 MAIN_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined")
 ALL_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined", "gemini_r2", "gemini_r3")
-COMPARATORS = ("tesseract_base",)
+COMPARATORS = ("tesseract_tuned",)
 DISPLAY_NAMES = {
     "tesseract_base": "Tesseract (pre-registered)",
     "tesseract_tuned": "Tesseract (tuned on test labels)",
@@ -694,13 +695,13 @@ def build_primary(drug_records: list[dict], seed: int) -> pd.DataFrame:
 
 
 def build_secondary(drug_records: list[dict], seed: int) -> pd.DataFrame:
-    """Exploratory comparison of gemini vs tesseract_tuned on mock_digital raw stage."""
-    res = _paired_comparison(drug_records, "gemini", "tesseract_tuned", "raw", "mock_digital", seed=seed)
+    """Pre-registered comparator (footnote): gemini vs tesseract_base on mock_digital raw stage."""
+    res = _paired_comparison(drug_records, "gemini", "tesseract_base", "raw", "mock_digital", seed=seed)
     if res is None:
         return pd.DataFrame(columns=PRIMARY_COLS)
     rows = _finalize_comparisons([res])
     for row in rows:
-        row["decision"] = f"{row['decision']} (exploratory)"
+        row["decision"] = f"{row['decision']} (pre-registered comparator; footnote)"
     return pd.DataFrame(rows, columns=PRIMARY_COLS)
 
 

@@ -11,13 +11,13 @@ RESULTS = ROOT / "experiments" / "results"
 FIG_DIR = RESULTS / "figures"
 SAMPLES_DIR = FIG_DIR / "samples"
 
-MAIN_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined")
+MAIN_METHODS = ("gemini", "tesseract_tuned", "combined")
 DISPLAY_NAMES = {
     "gemini": "Gemini",
-    "tesseract_base": "Tesseract (pre-registered)",
-    "tesseract_tuned": "Tesseract (tuned on test labels) [secondary/exploratory]",
+    "tesseract_tuned": "Tesseract (tuned)*",
     "combined": "Combined",
 }
+TUNED_FOOTNOTE = "* Rules tuned on the digital test labels; on 84 fresh labels the same rules scored 9.3 %."
 
 
 def fmt_num(val, decimals: int = 1) -> str:
@@ -38,8 +38,8 @@ def fmt_ci(pct, lo, hi, decimals: int = 1) -> str:
 def fmt_comp(text: str) -> str:
     return (
         str(text)
+        .replace("tesseract_tuned", "Tesseract (tuned)*")
         .replace("tesseract_base", "Tesseract (pre-registered)")
-        .replace("tesseract_tuned", "Tesseract (tuned on test labels)")
         .replace("gemini_r2", "Gemini r2")
         .replace("gemini_r3", "Gemini r3")
         .replace("gemini", "Gemini")
@@ -140,6 +140,8 @@ def section_3_accuracy(summary: pd.DataFrame) -> list[str]:
             )
         )
         lines.append("")
+        lines.append(TUNED_FOOTNOTE)
+        lines.append("")
     return lines
 
 
@@ -171,6 +173,8 @@ def section_4_per_field(summary: pd.DataFrame) -> list[str]:
                 rows,
             )
         )
+        lines.append("")
+        lines.append(TUNED_FOOTNOTE)
         lines.append("")
     return lines
 
@@ -216,6 +220,8 @@ def section_6_digital_vs_photo(dvp: pd.DataFrame) -> list[str]:
             ])
     lines.append(md_table(["Stage", "Method", "Drugs", "Digital", "Photo", "Drop (dig - photo)"], rows))
     lines.append("")
+    lines.append(TUNED_FOOTNOTE)
+    lines.append("")
     return lines
 
 
@@ -259,6 +265,8 @@ def section_7_breakdowns(breakdown: pd.DataFrame) -> list[str]:
             )
         )
         lines.append("")
+        lines.append(TUNED_FOOTNOTE)
+        lines.append("")
     return lines
 
 
@@ -282,6 +290,8 @@ def section_8_time(time_df: pd.DataFrame) -> list[str]:
                 fmt_num(r["max"], 2),
             ])
     lines.append(md_table(["Source", "Method", "n", "Median (s)", "P90 (s)", "Mean (s)", "Min (s)", "Max (s)"], rows))
+    lines.append("")
+    lines.append(TUNED_FOOTNOTE)
     lines.append("")
     return lines
 
@@ -339,25 +349,26 @@ def section_10_hypothesis_and_checks(
     fresh: pd.DataFrame,
     sensitivity: pd.DataFrame,
 ) -> list[str]:
-    lines = ["## 10. Primary test, secondary tuned comparison, fresh-label check, and sensitivity checks", ""]
+    lines = ["## 10. Main test, fresh-label check, and sensitivity checks", ""]
     cols = ["Comparison", "n", "Gemini", "Other", "b (Gem only)", "c (Other only)", "p (McNemar)", "p (Holm)", "Diff % [95% CI]", "Decision"]
 
-    lines.append("### Primary test (`mock_digital`, `raw` stage)")
+    lines.append("### Main test (`mock_digital`, `raw` stage)")
     lines.append("")
     lines.append(md_table(cols, _format_paired_rows(primary)))
     lines.append("")
-
-    lines.append("### Secondary / exploratory comparison (`mock_digital`, `raw` stage — tuned on digital test labels)")
-    lines.append("")
-    lines.append(md_table(cols, _format_paired_rows(secondary)))
+    lines.append(TUNED_FOOTNOTE)
     lines.append("")
 
     lines.append("### Fresh-label check (seed 2027, `name_en_overlap = 0`, 84 fresh vs 84 test digital labels)")
     lines.append("")
+    fresh_names = {
+        "tesseract_base": "Tesseract (pre-registered)",
+        "tesseract_tuned": "Tesseract (tuned)*",
+    }
     f_rows = []
     for _, r in fresh.iterrows():
         f_rows.append([
-            DISPLAY_NAMES.get(r["method"], r["method"]),
+            fresh_names.get(r["method"], r["method"]),
             f"{int(r['fresh_n_images'])} / {int(r['fresh_n_drugs'])}",
             fmt_ci(r["fresh_fully_correct_pct"], r["fresh_fully_correct_low"], r["fresh_fully_correct_high"]),
             f"{fmt_num(r['fresh_name_correct_pct'])} / {fmt_num(r['fresh_pills_correct_pct'])} / {fmt_num(r['fresh_slots_correct_pct'])} / {fmt_num(r['fresh_meal_correct_pct'])}%",
@@ -382,11 +393,25 @@ def section_10_hypothesis_and_checks(
         )
     )
     lines.append("")
+    lines.append(TUNED_FOOTNOTE)
+    lines.append("")
 
     lines.append("### Sensitivity checks (`mock_digital`)")
     lines.append("")
     lines.append(md_table(["Check"] + cols, _format_paired_rows(sensitivity, extra_col="check")))
     lines.append("")
+    lines.append(TUNED_FOOTNOTE)
+    lines.append("")
+
+    if not secondary.empty:
+        s = secondary.iloc[0]
+        lines.append(
+            f"Pre-registered comparison (footnote): Gemini vs Tesseract with untuned rules: "
+            f"{float(s['gemini_pct']):.1f} % vs {float(s['other_pct']):.1f} %, "
+            f"difference {float(s['diff_pct']):+.1f} [{float(s['ci_low']):.1f}–{float(s['ci_high']):.1f}], "
+            f"{s['decision']}."
+        )
+        lines.append("")
     return lines
 
 

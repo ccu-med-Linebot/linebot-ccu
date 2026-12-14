@@ -19,22 +19,19 @@ RESULTS = ROOT / "experiments" / "results"
 FIG_DIR = RESULTS / "figures"
 SAMPLES_DIR = FIG_DIR / "samples"
 
-MAIN_METHODS = ("gemini", "tesseract_base", "tesseract_tuned", "combined")
+MAIN_METHODS = ("gemini", "tesseract_tuned", "combined")
 DISPLAY_NAMES = {
     "gemini": "Gemini",
-    "tesseract_base": "Tesseract (pre-registered)",
-    "tesseract_tuned": "Tesseract (tuned on test labels)*",
+    "tesseract_tuned": "Tesseract (tuned)*",
     "combined": "Combined",
 }
 DISPLAY_SHORT = {
     "gemini": "Gemini",
-    "tesseract_base": "Tesseract\n(pre-reg.)",
     "tesseract_tuned": "Tesseract\n(tuned)*",
     "combined": "Combined",
 }
 METHOD_COLORS = {
     "gemini": "#1f77b4",
-    "tesseract_base": "#ff7f0e",
     "tesseract_tuned": "#9467bd",
     "combined": "#2ca02c",
 }
@@ -45,7 +42,7 @@ FIELD_LABELS = {
     "slots": "Time slots",
     "meal": "Meal timing",
 }
-EXPLORATORY_NOTE = "* Secondary / exploratory (tuned on the digital test labels' OCR text)."
+EXPLORATORY_NOTE = "* Rules tuned on the digital test labels; on 84 fresh labels the same rules scored 9.3 %."
 
 
 def configure_matplotlib() -> None:
@@ -180,11 +177,11 @@ def plot_grouped_breakdown(
     sub = breakdown[(breakdown["stage"] == "raw") & (breakdown["group_by"] == group_by)]
     present_groups = [g for g in group_order if (sub["group"] == g).any()]
     x = np.arange(len(present_groups), dtype=float)
-    width = 0.19
+    width = 0.24
 
     fig, ax = plt.subplots(figsize=(max(8.5, 1.45 * len(present_groups)), 5.4))
     for m_idx, method in enumerate(MAIN_METHODS):
-        offset = (m_idx - 1.5) * width
+        offset = (m_idx - 1.0) * width
         pcts, err_lo, err_hi, n_vals = [], [], [], []
         for grp in present_groups:
             row = sub[(sub["method"] == method) & (sub["group"] == grp)].iloc[0]
@@ -228,7 +225,7 @@ def plot_grouped_breakdown(
     ax.set_ylim(0, 110)
     ax.set_ylabel("Drugs fully correct (%)")
     ax.set_title(title, fontsize=11.5, fontweight="bold", pad=30)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=4, frameon=False, fontsize=8.5)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=False, fontsize=8.5)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     ax.set_axisbelow(True)
 
@@ -342,7 +339,7 @@ def render_sample_card(
     if scale < 1.0:
         pil_img = pil_img.resize((int(round(w * scale)), int(round(h * scale))), Image.Resampling.LANCZOS)
 
-    col_labels = ["Field", "GT", "Gemini", "Tesseract\n(pre-reg.)", "Tesseract\n(tuned)*", "Combined"]
+    col_labels = ["Field", "GT", "Gemini", "Tesseract\n(tuned)*", "Combined"]
     cell_text = []
     cell_colors = []
 
@@ -397,7 +394,7 @@ def render_sample_card(
         cellText=cell_text,
         colLabels=col_labels,
         cellColours=cell_colors,
-        colWidths=[0.11, 0.21, 0.17, 0.17, 0.17, 0.17],
+        colWidths=[0.12, 0.26, 0.21, 0.21, 0.20],
         loc="center",
         cellLoc="left",
     )
@@ -469,8 +466,8 @@ def generate_samples(gt_by_img: dict, raw_by_method: dict, pair_threshold: float
         fmt = gts[0]["format"]
         ts = gts[0]["time_style"]
         g_ok = img_rec_by_m["gemini"][image]["fully_correct"]
-        t_ok = img_rec_by_m["tesseract_base"][image]["fully_correct"]
-        t_fail = img_rec_by_m["tesseract_base"][image]["failure"]
+        t_ok = img_rec_by_m["tesseract_tuned"][image]["fully_correct"]
+        t_fail = img_rec_by_m["tesseract_tuned"][image]["failure"]
 
         if g_ok and t_ok:
             category_matches["A"].append(image)
