@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F3_03.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:06+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9983498999936273
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Micapine F.C. Tablets 10mg (名佳平膜衣錠10毫克 範例藥廠)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": "口服 需要時服用 每次1粒",
+      "printed_name_en": "Micapine F.C. Tablets 10mg",
+      "reader_flags": []
+    }
+  ]
+}

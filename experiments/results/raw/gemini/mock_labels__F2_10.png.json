@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F2_10.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:12:38+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.8411759000009624
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 151,
+    "thoughts_token_count": null,
+    "total_token_count": 1704
+  },
+  "drugs": [
+    {
+      "name": "憂解膜衣錠５０毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "oval",
+      "instructions": "口服 每日三次 早上、中午、晚上飯後 每次1粒",
+      "printed_name_en": "YOU-JET F.C. TABLETS 50MG",
+      "reader_flags": []
+    }
+  ]
+}

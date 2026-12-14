@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F6_04.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.86359779999475
+  ],
+  "drugs": [
+    {
+      "name": "藕名 : VOLV TABLETS 500MG (METFORMIN) 324285 0 0毫克 〔 二甲二脈 )",
+      "pills_per_dose": 2,
+      "slots": [
+        "noon"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

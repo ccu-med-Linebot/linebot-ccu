@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F6_06.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:22:52+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9987564999973984
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 170,
+    "thoughts_token_count": null,
+    "total_token_count": 1733
+  },
+  "drugs": [
+    {
+      "name": "ANOはもちろん TABLETS 30MG (NEFOPAM) \"GENTLE\" 安克疼錠３０公絲(尼夫平)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "Administration: 1 TAB each dose, twice daily before meal",
+      "printed_name_en": "ANOPAIN TABLETS 30MG (NEFOPAM) \"GENTLE\"",
+      "reader_flags": []
+    }
+  ]
+}

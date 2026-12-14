@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F2_03.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:45+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.433349199993245
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "喜博欣膜衣錠250毫克",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "after",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服 一天一次飯後 每次1粒",
+      "printed_name_en": "Ciprogen F.C. Tablets 250mg",
+      "reader_flags": []
+    }
+  ]
+}

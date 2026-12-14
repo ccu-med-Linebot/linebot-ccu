@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F5_10.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.347379400001955
+  ],
+  "drugs": [
+    {
+      "name": "PRATIN TABLETS 10NG (PRAVASTATIN",
+      "pills_per_dose": null,
+      "slots": [
+        "morning"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

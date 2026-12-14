@@ -1,0 +1,21 @@
+{
+  "image": "photos/F2_02__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:33:49+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.4497055000028922,
+    3.137791200002539,
+    3.908721699997841
+  ],
+  "ocr_text_seconds": [
+    3.4497055000028922,
+    3.137791200002539,
+    3.908721699997841
+  ],
+  "ocr_text": "【 OOXX 附 設 醫 院 e\r\ne oo 區 O 吳 oo 斐 e\r\n偉 | 白 期 ‥ 1154128118 ese ﹥20 蔣\r\nO 痕 歷 號 ‥ X9X9 姓 名 ﹕ XXX 怡 別 ﹕ O 年 齡 ﹒ X 纈 | |@\r\nO 用 泉 / 用 罠 ﹕ 給 葉 天 嫡 e\r\n【 口 肺 奉 日 爾 灰 早 上 、 中 午 每 炎 1 粑 TR | 去\r\n@| | 榜 2: Faia “4 8\r\n【 RINVOQ Extended-Release Tablets 15 mg RESETS | je E o X\r\nHRM NESE | BRR\r\n去 桂 物 外 錫 措 毯 去 as\r\nenh se\r\n©) | mmr xe ais ® ok a8\r\ne 算 辟 注 慕 事 項 ﹒ BIER 效 朝 與 貼 存 條 件 ﹕ 【 o\r\nAl | 請 依 照 醍 師 、 蔣 師 指 示 肩 用 領 類 後 六 個 月 / 常 溫 鼾 孰 @ ae\r\n| ad eal\r\n@ | 諳 ˙ be\r\n| 【 囿 方 醫 師 ﹒ 王 00 嘉 師 ﹍ 調 副 蔡 師 ﹕ HOC 萊 師 ﹍ 覆 核 槳 師 ﹕ MOORE 【\r\ne SZHRLHZ SHLHRRVRRM BBS - 23456789 e\r\naoe 2 2 M ﹍\r\naf os 5 亡\r\nae W\r\nBete\r\nbina ﹣",
+  "drugs": []
+}

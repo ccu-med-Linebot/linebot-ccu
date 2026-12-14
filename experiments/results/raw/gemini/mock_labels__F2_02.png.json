@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F2_02.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:11:42+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.053875400000834
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 154,
+    "thoughts_token_count": null,
+    "total_token_count": 1707
+  },
+  "drugs": [
+    {
+      "name": "RINVOQ Extended-Release Tablets 15 mg 銳虎持續性藥效錠15毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": null,
+      "color": "purple",
+      "shape": "oval",
+      "instructions": "口服 每日兩次 早上、中午 每次1粒",
+      "printed_name_en": "RINVOQ Extended-Release Tablets 15 mg",
+      "reader_flags": []
+    }
+  ]
+}

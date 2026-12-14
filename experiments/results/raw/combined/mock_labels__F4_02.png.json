@@ -1,0 +1,83 @@
+{
+  "image": "mock_labels/F4_02.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:25+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.812030900000536
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Glimaryl Tablets 4mg (Glimepiride)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：早、午飯後",
+      "printed_name_en": "Glimaryl Tablets 4mg (Glimepiride)",
+      "reader_flags": []
+    },
+    {
+      "name": "HOPAN TABLETS 10MG \"KOJAR\" (HALOPERIDOL)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：每日三餐飯前",
+      "printed_name_en": "HOPAN TABLETS 10MG \"KOJAR\" (HALOPERIDOL)",
+      "reader_flags": []
+    },
+    {
+      "name": "SPITERIN F.C. TABLETS 2MG (RISPERIDONE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "orange",
+      "shape": null,
+      "instructions": "橘：每日三餐飯前",
+      "printed_name_en": "SPITERIN F.C. TABLETS 2MG (RISPERIDONE)",
+      "reader_flags": []
+    },
+    {
+      "name": "SWEGA TABLETS 400MG (CIMETIDINE) \"H.S.\"",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "teal",
+      "shape": null,
+      "instructions": "teal : 需要時服用",
+      "printed_name_en": "SWEGA TABLETS 400MG (CIMETIDINE) \"H.S.\"",
+      "reader_flags": []
+    },
+    {
+      "name": "DIAMIN TABLETS 80MG (GLICLAZIDE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "white",
+      "shape": null,
+      "instructions": "白：睡前",
+      "printed_name_en": "DIAMIN TABLETS 80MG (GLICLAZIDE)",
+      "reader_flags": []
+    }
+  ]
+}

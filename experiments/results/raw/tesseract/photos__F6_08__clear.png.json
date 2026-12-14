@@ -1,0 +1,21 @@
+{
+  "image": "photos/F6_08__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:18+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.073030600004131,
+    3.311919499996293,
+    3.3147575999973924
+  ],
+  "ocr_text_seconds": [
+    4.073030600004131,
+    3.311919499996293,
+    3.3147575999973924
+  ],
+  "ocr_text": "K 4 = g 《\r\nLISA 天 主 教 耕 莘 醫 院\r\n阿\r\nCardinal Tien Hospital\r\nht ¢ O OTF O OKO OFF 0 O8F\r\n俯 膳 | 領 華 賓 ﹕ (M﹣0365(0﹚\r\nZa 紹 0 00m nism\r\n蔑 2% * RANIDINE F.C.TAB. (RANITIDINE) “S.T,\" 150mg ” 信 束 ， 利 需 銖 腫 如 絞 1 5 0 小 Z |\r\n學 名 ﹕BANITIDINE\r\n| 一 ﹁ 銳 銳 緝 鍾 緝 經 經 緝 細 :\r\n遙 徑 ﹔ 口 服 By Mouth ;\r\nBik? 一 天 兩 欣 齷 前 S\r\n| 每 次 2 源 共 2 顆 天 數 ﹒ 怡\r\n贄\r\nAdministration: 2 TAB each dose, twice daily before meal =\r\n= TS — | ag\r\n細 應 症 ﹕ 佑 醫 師 指 薇 ﹒\r\n| ﹒ ′‵﹐`二‵‥戛‵﹚皂〕﹔‵︴‵ 7 aes\r\n| ERGO = 19M: 6 > IB » RANIDINE Pek\r\nFrail hi.\r\nRs\r\nmers a\r\ni\r\nNe SS N\r\nM ﹒ `",
+  "drugs": []
+}

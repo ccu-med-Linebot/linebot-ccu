@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F7_11.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.189666099999158
+  ],
+  "drugs": [
+    {
+      "name": ". ” 正和 ” 驄糟樂持續錳500毫克",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

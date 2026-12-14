@@ -1,0 +1,76 @@
+{
+  "image": "mock_labels/F4_05.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:20:00+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.310319600001094
+  ],
+  "usage": {
+    "prompt_token_count": 1549,
+    "candidates_token_count": 552,
+    "thoughts_token_count": null,
+    "total_token_count": 2101
+  },
+  "drugs": [
+    {
+      "name": "LIHO TROCHE 2MG (CETYLPYRIDINIUM) \"H.S.\"",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "green",
+      "shape": null,
+      "instructions": "綠：早、睡前 飯前",
+      "printed_name_en": "LIHO TROCHE 2MG (CETYLPYRIDINIUM)",
+      "reader_flags": []
+    },
+    {
+      "name": "BININ-U TABLETS 5MG (HALOPERIDOL)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "green",
+      "shape": null,
+      "instructions": "綠：早、午、晚、睡前",
+      "printed_name_en": "BININ-U TABLETS 5MG (HALOPERIDOL)",
+      "reader_flags": []
+    },
+    {
+      "name": "BENZON TABLETS 50MG (BENZBROMARONE)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：一天兩次飯後",
+      "printed_name_en": "BENZON TABLETS 50MG (BENZBROMARONE)",
+      "reader_flags": []
+    },
+    {
+      "name": "EACO TABLETS 30MG (DEXTROMETHORPHAN)",
+      "pills_per_dose": null,
+      "slots": [
+        "morning"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：早 飯後",
+      "printed_name_en": "EACO TABLETS 30MG (DEXTROMETHORPHAN)",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

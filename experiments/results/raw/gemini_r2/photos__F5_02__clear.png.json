@@ -1,0 +1,31 @@
+{
+  "image": "photos/F5_02__clear.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:39:30+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9157612999988487
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 136,
+    "thoughts_token_count": null,
+    "total_token_count": 1661
+  },
+  "drugs": [
+    {
+      "name": "立妥適膜衣錠 600mg",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "白色",
+      "shape": "橢圓形",
+      "instructions": "(內服調)口服 需要時服用,每次 1顆",
+      "printed_name_en": "Linextero (Linezolid Tablets 600mg)/TAB",
+      "reader_flags": []
+    }
+  ]
+}

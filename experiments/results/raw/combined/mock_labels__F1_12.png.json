@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F1_12.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:40+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9068766999989748
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "立克癌 膠囊 150 毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "blue/white",
+      "shape": "capsule",
+      "instructions": "口服 每日三次 早上、中午、晚上飯後 每次1粒\nOral\nThree times a day after meals (morning, noon, evening)\n1 capsule each time",
+      "printed_name_en": "Zykadia capsules 150 mg",
+      "reader_flags": []
+    }
+  ]
+}

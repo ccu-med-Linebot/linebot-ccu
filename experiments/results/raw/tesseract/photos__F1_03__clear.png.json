@@ -1,0 +1,21 @@
+{
+  "image": "photos/F1_03__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:33:30+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.37363020000339,
+    3.848187900002813,
+    3.590164099994581
+  ],
+  "ocr_text_seconds": [
+    4.37363020000339,
+    3.848187900002813,
+    3.590164099994581
+  ],
+  "ocr_text": "2 蹉 i ER pe\r\n() 查 北 緒 民 總 醫 院\r\nTaipei Veterans General Hospital\r\nha 日 山 山\r\n領 藥 號 ﹔ V-0325 健 保 藥 袋 數 ﹕ ﹍01 ﹣ 01\r\nPrescription No. Bag No.\r\nPatient Name Sex Age History No.\r\n用 法 用 量 ﹕ 口 服\r\n每 日 三 欣 早 上 、 中 午 、 晚 上 飯 前 每 次 1 粑\r\nAdministration Ora ]\r\nThree times a day before meals (morning, noon, eveni ng)\r\nDosage 1 tablet each time\r\n藥 ﹍ 名 ﹕ 繁 窄 芬 腸 溶 膨 衣 錶 2 5 毞 克\r\nb DICLOFENAC E.F.C. TABLETS 25MG \"KOJAR\"\r\n外 觀 標 記 ﹕ 黃 色 、 圖 形\r\nAppearance yellow, round\r\n廠 ﹍ 牌 ﹕ 範 例 藥 廠 發 藥 量 ﹍ 84 粒 tablet(s)\r\nManufacturer Quantity\r\n臨 床 用 姜 ﹕ 依 醫 師 指 示\r\nClinical Uses As directed by the physician\r\n用 藥 需 知 ﹕ 1， 本 榨 品 請 俯 醫 師 指 示 服 用 ， 勿 自 行 增 減 劑 春 或 停 槌\r\nM 2. 肢 藥 期 間 如 出 現 皮 疹 、 呼 吸 困 難 等 過 敏 症 狀 ， 應 立 即 停 藥 並 就 醫 ‧\r\n3， 司 能 副 作 用 及 發 生 率 請 參 閱 藥 品 仿 單 ( 副 作 用 是 否 發 生 因 人 而 品\r\n米 本 單 未 載 全 部 資 訊 ， 若 仍 有 用 藥 疑 問 ， 請 誘 詢 醫 藥 人 員 X\r\n處 方 醫 師 ﹕ 00 0 醫 師 處 方 天 數 ﹕ 28 day(s)\r\nPhysician Duration,\r\n就 診 科 別 ﹕ O 0 科 調 創 藦 師 ﹍0 0 0\r\nDivision Pharmacist-1\r\n日 期 時 間 ﹕ 115/12/11 核 對 藥 師 OOO\r\nDate & Time Pharmacist-2 Res\r\n請 當 面 點 漱 及 核 對 藥 品 才 離 開 藥 局 ﹔ 並 注 意 效 期 ‧ 未 標 示 者 為 一 個 月 K 、\r\nPlease verify your medications and amounts before leaving the pharmacy. 3\r\nThe expiration date is one month unless labeled on the package. 53\r\nMOCK LABEL﹣FOR TESTING ONLY / 涂 試 用 箭 例 ， 非 眠 賢 虧\r\n顏 鋸 g\r\n(p跩 〝窒蹙′ 0 a\r\n葉 ‘Va",
+  "drugs": []
+}

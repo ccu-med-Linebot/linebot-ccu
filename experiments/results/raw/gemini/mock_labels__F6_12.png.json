@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F6_12.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:23:35+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.6887834000008297
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 173,
+    "thoughts_token_count": null,
+    "total_token_count": 1736
+  },
+  "drugs": [
+    {
+      "name": "VILGLAD (Vildagliptin Tablets 50 mg) 唯隔糖錠50毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "每日三餐飯前 每次 1顆 共21顆 天數:7 Administration: 1 TAB each dose, three times daily before meal",
+      "printed_name_en": "VILGLAD (Vildagliptin Tablets 50 mg)",
+      "reader_flags": []
+    }
+  ]
+}

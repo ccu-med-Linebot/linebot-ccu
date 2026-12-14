@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F5_01.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-13T23:36:30+08:00",
+  "ok": false,
+  "error_type": "LayoutReview",
+  "error_message": "Unrecognized label layout; review the original photo.",
+  "seconds": [
+    8.82464649999747,
+    7.241732399998,
+    9.261966199999733
+  ],
+  "ocr_text_seconds": [
+    8.303816400002688,
+    6.347305600000254,
+    6.2700747000053525
+  ],
+  "ocr_text": "F5﹍01\r\n枯 元 醫 療 社 團 法 人 aa ‘STE [poz |\r\n一 / 心 社 藥 號 磅\r\n東 元 綜 合 醫 院 ~\r\nTON-YEN GENERAL HOSPITAL 2S BY 1 / 1\r\n妮 ﹣ 名 ﹕ 王 00 年 齡 ‥ O O 歲 O 個 月 Ser\r\ng ˍ〕 【 一 ′ I: oi ﹒ 一\r\n病 歷 號 0 0OOOOOO 怡 別 ‥ O Ces\r\n用 ﹣ 法 ( 內 服 藥 ﹚ 口 服\r\n一 天 一 炆 ， 每 次 1 顆 天 數 ﹒ 共 14 日 份\r\n學 名 ﹕Cll Haloperidol 2mg/TAB\r\n中 文 名 ‥ 易 寧 僵 錢 2 毯 克 ( 哈 羅 嗶 利 杜 ﹚\r\n商 品 % : BININ-U TABLETS 2MG (HALOPERIDOL﹚/TAB\r\n總 ﹣ 量 ‥ 14 顆\r\n外 ﹣ 觀 ﹒ 粉 紅 色 、 圓 形 、SWISS 2\r\n簀 應 症 ‥ 依 醫 師 指 示\r\n副 作 用 ﹒ 副 作 用 是 否 發 生 因 人 而 異 ， 若 發 生 困 擾 的 副 作 用 ， 請 盡 竣 誘 詢 醫 師 或 回 診 。\r\n警 ﹣ 語 ﹒ 服 藥 期 間 請 瑩 免 飲 酒 ﹔ 如 有 嗜 睡 情 形 ， 請 小 心 開 車 或 操 作 機 械 。\r\n注 ﹣ 意 ( 請 預 防 跌 倒 ﹚【 數 量 請 當 場 確 認 清 楚 】\r\n預 約 回 診 ﹕ 115/12/25(0) OOF! OOO O 號\r\n藥 品 異 動 ﹕ 115/12/01 起 更 換 廠 商\r\n科 別 ‥O0 0 科 處 方 醫 師 ﹒ OOO 處 方 時 間 ﹕ 115/12/11 14:30:05\r\n調 劑 藥 師 ﹒ OOO 核 對 藥 師 ﹒ OOO 發 藦 藥 師 ﹕\r\nsagg | 口 口 ， 日 口 ， 工 4 口\r\nHn 、 人 z Z\r\n00 -O- 大 ﹨ 口 Z 口\r\n灰 ﹍ 亦 | t(，| 吳 ﹁ 志 ﹁ 二\r\n口 ‥ 4 倉 | | | ag; Oe\r\nMorning | 中 午 Noon| 晚 上 Evening | 睽 前 Bedtime | 飯 前 Before meals | 飯 後 ﹍ Aher meals\r\n請 核 對 姓 名 、 當 面 清 點 藥 品 種 類 及 數 量 ， 並 保 留 藥 袋 至 藥 品 使 用 宛 畢 。\r\n【 本 藥 品 使 用 宛 畢 ， 請 送 至 各 藥 局 回 收 站 處 理 。】\r\nMOCK LABEL ﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

@@ -1,0 +1,91 @@
+{
+  "image": "photos/F4_01__clear.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.296022400005313
+  ],
+  "drugs": [
+    {
+      "name": "LTOPIMO TABLETS 2MG \"S.C.\" 7",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2.EUMI TABLETS 100MG \"H.S.” 口 ﹣B13 ﹣",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "3.Mirzapine F.C. Tablets #1: Amz 7 外 Deen",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "30mg(Mirtazapine) 用 口 n ﹛﹚‥",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "4MEUCAM TABLETS 15MG 3 E g s",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "5.LITON TABLETS",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "300mg",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

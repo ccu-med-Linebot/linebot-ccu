@@ -1,0 +1,60 @@
+{
+  "image": "mock_labels/F4_08.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:01+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.948488799993356
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "EMETROL TABLET 10MG (DOMPERIDONE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：晚、睡前 飯後",
+      "printed_name_en": "EMETROL TABLET 10MG",
+      "reader_flags": []
+    },
+    {
+      "name": "Taigexyn Capsule 250mg (Nemonoxacin)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "blue",
+      "shape": null,
+      "instructions": "藍：每日三餐飯後",
+      "printed_name_en": "Taigexyn Capsule 250mg",
+      "reader_flags": []
+    },
+    {
+      "name": "Monte-H 10 (Montelukast Tablets 10mg)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "orange",
+      "shape": null,
+      "instructions": "橘：早、午、晚、睡前 飯後",
+      "printed_name_en": "Monte-H 10",
+      "reader_flags": []
+    }
+  ]
+}

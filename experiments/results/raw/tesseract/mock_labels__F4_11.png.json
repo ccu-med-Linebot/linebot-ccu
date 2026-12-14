@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F4_11.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:26:04+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.9814698999980465,
+    3.495104199995694,
+    3.804883199998585
+  ],
+  "ocr_text_seconds": [
+    3.9814698999980465,
+    3.495104199995694,
+    3.804883199998585
+  ],
+  "ocr_text": "F4﹍11\r\n姓 名 ﹕ FOO th: O 調 劑 日 期 ﹕ 115/12/11 BIAS: KOO\r\n用 蔣 明 | 用 # ˍ 一 2 日 | 縮 曉 | 日 螺 s\r\n﹣ 耳 鼻 喉 科 診 所\r\n1﹒Febuton F.C. Tablets 80mg 黃 ﹒ 早 、 午 、 晚 、 睡 前\r\n(Febuxostat 飯 後 菫菫\r\n嫡 應 痕 RS 白 包 口 一 日 4 灰 ‧ 需 間 隔 4﹣6 小 時\r\n內 as. ested\r\n副 作 用 : 請 依 醫 師 指 示 服 口 每 天 3 灰 ‧ 每 6 ~ 8 小 時\r\n警 語 ﹒ 無 特 別 指 示 藥 口 一 日 2 灰 ， 早 晚 間 隔 12 小 時\r\n2﹒Diabetmin Tablet 500mg 白 ﹒ 一 天 一 灰 飯 前 口 一 印 灰\r\n(F/Coated﹚ 口 藥 水 ﹍ 每 日 ® SR cc\r\n適 應 症 ﹒ 依 醫 師 指 示 口 迴 煽 藥 水 ﹍ 每 次 ﹍c﹒c\r\n2#﹒﹒ ˍ —\r\n一 一 一 震 要 時 使 用 ﹔ 體 溫 38﹒5*C 以 上\r\n副 作 用 ﹕ 請 依 醫 師 指 示 ( 不 溫 389C 以 上 ﹚\r\n警 語 ﹒ 無 特 別 指 示\r\n一 ﹣ 口 迴 煽 栓 創\r\n3.FOCUS CAPSULES 10MG 黃 / 透 明 ﹒ 一 天 一 次 飯 後 外 口 山 單 移 閣\r\n(PIROXICAM) a\r\n用 口 止 吐 桂 創\r\n適 應 症 ﹒ 依 醫 師 指 示 F aE 每 2\r\n藥 口 外 用 藥 熔 每 日 2 ~ 3 灰\r\n2#﹒poxcsw ˍ 口 g 鎢\r\n副 作 用 : 請 依 醫 師 指 示 Osu sa x\r\n警 語 ﹒ 無 特 別 指 示\r\n年 ﹍ 月 ﹍ 日 日 份\r\n共 計 3 頃 地 址 ﹕ OO 區 OO 街 OO 號\r\n1﹒ 注 意 打 v 藥 物 會 噹 睡 ， 病 中 請 依 指 示 多 休 息 電 話 ﹕ (00) oooo﹣oooo\r\n2 地 址 ﹕ OO 區 OO 街 OO 號 ﹍ 電 話 ﹕00﹣oOooooo\r\n3﹒ 其 他 藥 物 資 訊 請 參 考 衛 生 福 利 部 食 品 藥 物 管 理 署 藥 物 品 項 查 詢 網 距\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

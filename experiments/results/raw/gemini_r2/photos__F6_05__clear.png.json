@@ -1,0 +1,33 @@
+{
+  "image": "photos/F6_05__clear.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:39:44+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.591664799998398
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 140,
+    "thoughts_token_count": null,
+    "total_token_count": 1681
+  },
+  "drugs": [
+    {
+      "name": "Dolton E.S.C. Tablets 5mg(Bisacodyl)",
+      "pills_per_dose": 1,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "orange",
+      "shape": "round",
+      "instructions": "每次 1顆",
+      "printed_name_en": "Dolton E.S.C. Tablets 5mg(Bisacodyl)",
+      "reader_flags": []
+    }
+  ]
+}

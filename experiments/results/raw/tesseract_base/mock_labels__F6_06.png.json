@@ -1,0 +1,38 @@
+{
+  "image": "mock_labels/F6_06.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.26459060000343
+  ],
+  "drugs": [
+    {
+      "name": "藕 名 ﹕ ANOPAIN TABLETS 30MG (NEFOPAM) \"GENTLE\" 安 克 疲 錠 3 0 公 絲 ﹝ 尼 夫 平 ﹚",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 1 TAB each dose, twice daily before meal",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

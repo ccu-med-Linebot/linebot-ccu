@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F6_03.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:29:07+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.615363099997921,
+    5.479077099997085,
+    5.820592399999441
+  ],
+  "ocr_text_seconds": [
+    4.615363099997921,
+    5.479077099997085,
+    5.820592399999441
+  ],
+  "ocr_text": "瞿芞訐〉 天 主 教 耕 字 。 醍 院 F6_03\r\n115/ 7\r\n10:18:45 茄 苗 ﹍ 元\r\nCardinal Tien Hospital\r\n陳 玠 ‥ 00 市 00 區 號 語 音 掛 號 專 線 ﹕(00﹚0000O0000\r\n院 址 ‥ O 0 市 O00 區 O 0 路 O 0 號 Sys 190,00000000\r\nwre [|i = QM-0365(0) 雛 袋 數 ﹕ 1\r\n娃 名 伯 別 ﹕0 ﹍ 0 熟 調 割 日 期 ﹕ 113/12/11\r\n# 名 ﹕ ACYLETE TABLETS 400MG (ACYCLOVIR) 敵 痱 治 錢 4 0 0 公 絲 ﹝ 艾 可 賽 威 ﹚\r\n學 4% ﹕ ACYCLOVIR\r\n娟 徑 ‥ 口 服 By Mouth\r\n用 法 ‥ 每 天 四 欣 ﹒ 早 、 午 、 晚 、 睡 前 飯 莊\r\n每 次 年 顆 共 14 顯 天 數 ‥ 7\r\nAdministration: 1/2 TAB each dose, four times daily before meal\r\n簍 應 症 ﹒ 依 醫 師 指 示\r\n副 作 用 請 依 醫 師 指 示\r\n注 意 事 項 ﹒ 1﹒ 外 觀 ﹒ 橘 色 ， 六 角 形 ，CCP\r\n醫 師 ﹒ OOO 調 劑 藥 師 ﹕ 核 對 藥 師 ﹒ 0 0 O\r\n其 他 注 意 事 項 ‥1 ﹒ 請 核 對 藦 袋 姓 名 ， 當 面 點 淫 藥 品 數 量 及 種 類 。\r\nMOCK LABEL ﹣ FOR TESTING ONLY / 測 試 用 範 例 ‧ 非 真 寅 處 方",
+  "drugs": []
+}

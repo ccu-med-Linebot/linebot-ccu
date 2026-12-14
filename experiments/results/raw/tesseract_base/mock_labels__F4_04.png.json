@@ -1,0 +1,49 @@
+{
+  "image": "mock_labels/F4_04.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.8364102999985334
+  ],
+  "drugs": [
+    {
+      "name": "1LAMTA TABLETS 50MG 黃 ﹒ 早 、 午 、 晚 、 睡 前",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2﹒Levin﹣500 (Levofloxacin Tablets | 黃 ﹕ 需 要 時 服 用 口 一 印 失",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "500mg) 口 藥 水 ﹍ 每 日 ® 8x cc",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

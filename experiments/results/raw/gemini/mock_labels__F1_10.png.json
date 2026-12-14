@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F1_10.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:11:21+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.071836199997051
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 176,
+    "thoughts_token_count": null,
+    "total_token_count": 1701
+  },
+  "drugs": [
+    {
+      "name": "\"正和\" 祛脂優錠 160 毫克",
+      "pills_per_dose": null,
+      "slots": [
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服\n每日一次 晚上飯後\nOral\nOnce a day after meals (evening)\n1/2 tablet each time",
+      "printed_name_en": "FENOLIP-U TABLETS 160MG \"C.H.\"",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

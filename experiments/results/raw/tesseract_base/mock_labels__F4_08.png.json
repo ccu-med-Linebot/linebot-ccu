@@ -1,0 +1,49 @@
+{
+  "image": "mock_labels/F4_08.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.7243960999985575
+  ],
+  "drugs": [
+    {
+      "name": "LEMETROL TABLET 10MG 白 ﹕ 晚 、 睡 前 飯 後",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2﹒Taigexyn Capsule 250mg 藍 ﹕ 每 日 三 筱 飯 後 口 一 印 灰",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Tablets 10mg) 飯 後 用 口 0",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F3_01.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:38:34+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.906467000000703
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Silima Capsules 150mg “Pine Lawer” (“柏理” 信美寧膠囊150毫克 範例藥廠)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日兩次 早、睡前服用 每次1粒",
+      "printed_name_en": "Silima Capsules 150mg",
+      "reader_flags": []
+    }
+  ]
+}

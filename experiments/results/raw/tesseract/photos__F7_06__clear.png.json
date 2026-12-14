@@ -1,0 +1,21 @@
+{
+  "image": "photos/F7_06__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:36+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.8427004999975907,
+    3.169281200003752,
+    3.188644599998952
+  ],
+  "ocr_text_seconds": [
+    3.8427004999975907,
+    3.169281200003752,
+    3.188644599998952
+  ],
+  "ocr_text": "‵′ © 安 馨 民 雄 診 所\r\n\r\n@\r\n\r\ne 看 診 日 期 ﹕ 115 / 12 / 11\r\n\r\n蠻 | 姓 名 ﹕ 王 OO 性 別 ﹕ 0 年 齡 ﹕ OO\r\n\r\n時 | 處 方 醫 師 ﹕ OOO 調 劑 藥 師 ﹕ “000\r\n\r\no| AR: 7 發 創 量 ‥ 14 粒 | RRR: INS\r\n\r\n@ | 榨 哉 名 稱 ﹕ MINO TABLETS SMG ”EVEREST”\r\n\r\n@ | TRH 外 用 藥 口 注 射 藥 口\r\n\r\n@ | 扭 員 稅 ﹕ ” 永 腿 ” 敏 福 鉸 5 公 絲\r\n\r\n@ | 適 應 症 ﹕ ﹍ 依 醫 師 指 示\r\n\r\n@ | 槌 床 。 ˍ 笛 峇 槳 廠 股 份 有 限 公 司\r\n\r\ns | 服 用 方 法 侃 巨 阡 下\r\n\r\n5\r\n\r\ne ee\r\n\r\n. 每 天 旱 、 睾 前 各 一 次 每 欣 1 粒\r\n外 觀 形 狀 ‥ 白 色 / 圓 形 /MQ 5\r\n\r\n| 用 蓋 須 知 ‥ 若 發 生 皮 疹 、 呼 吸 困 難 等 過 敬 症 狀 ， 應 立 即 停\r\n\r\n藥 並 就 醫 。 《\r\n副 作 用 ﹒ ﹍ 副 作 用 因 人 而 異 ， 如 有 不 簍 請 洽 醫 師 或 藥 師 es\r\n注 意 事 項 ﹔ 〕曇ˍ‥;﹣‧ˍ‧\r\n荒 。 娜 暐 、\r\na ie aay?\r\n蒼 品 健 存 ﹒ ﹍ 室 溫 乾 燬 陰 暗 處 ae\r\n有 姜 期 限 ﹒ ﹍ 未 標 示 者 為 二 個 月 @ ae.\r\n= saa\r\ne\r\nMOCK LABEL - FOR TESTING ONLY / # 蓊 # Ang e il",
+  "drugs": []
+}

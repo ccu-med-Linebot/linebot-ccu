@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F5_03.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:21:11+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.6849889000004623
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 149,
+    "thoughts_token_count": null,
+    "total_token_count": 1690
+  },
+  "drugs": [
+    {
+      "name": "滴必克錠５００公絲（梯尼達諾）",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "rectangle",
+      "instructions": "一天三次飯前，每次 2 顆",
+      "printed_name_en": "C11 Tinidazole 500mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

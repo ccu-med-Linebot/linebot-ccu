@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F6_10.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.2336697000064305
+  ],
+  "drugs": [
+    {
+      "name": "藕 名 ﹕NOBAR TABLETS 5MG (AMLODIPINE BESYLATE﹚ 諾 怜 錳 5 毫 克 ﹝ 安 脈 狄 平 ﹚",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 2 TAB each dose, three times daily before meal",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

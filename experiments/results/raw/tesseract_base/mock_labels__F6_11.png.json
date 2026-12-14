@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F6_11.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.3186057999992045
+  ],
+  "drugs": [
+    {
+      "name": "藕 名 ﹕ CAROZA 10 (Rosuvastatin Tablets 10 mg) 可 諾 拉 膜 衣 錠 10 毫 克",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 1 TAB each dose, once daily after meal",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

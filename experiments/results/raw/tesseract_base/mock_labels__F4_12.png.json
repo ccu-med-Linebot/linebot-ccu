@@ -1,0 +1,71 @@
+{
+  "image": "mock_labels/F4_12.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.483707499995944
+  ],
+  "drugs": [
+    {
+      "name": "1sUNLNG TABLETS 2MG",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2.U-CHU APRAZO TABLETS WAL: 早 、 午 飯 後 口 一 印 失",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "0﹒5MG (ALPRAZOLAM) 口 藥 水 ﹍ 每 日 ® BR cc",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "3﹒Nucoxia 60 (Etoricoxib Tablets | #% : 晚 、 睡 前 飯 前 鷗驪‧ Sh 口 止 咸 栓 則",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "60mg) Ale”",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

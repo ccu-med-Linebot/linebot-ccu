@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F5_11.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:02+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    11.015592100004142
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "速鎮錠10毫克(貝可芬)",
+      "pills_per_dose": 2,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "pink",
+      "shape": "oval",
+      "instructions": "每日兩次(晚、睡前各一次),每次 2 顆",
+      "printed_name_en": "C11 Baclofen 10mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

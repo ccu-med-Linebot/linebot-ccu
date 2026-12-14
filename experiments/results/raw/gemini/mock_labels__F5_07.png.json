@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F5_07.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:21:40+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.8664977000007639
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 143,
+    "thoughts_token_count": null,
+    "total_token_count": 1684
+  },
+  "drugs": [
+    {
+      "name": "“信東” 欣胃定錠200毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": null,
+      "color": "green",
+      "shape": "round",
+      "instructions": "每次 1 顆",
+      "printed_name_en": "CIMEDIN TABLETS 200MG (CIMEDIN) \"TBC\"/TAB",
+      "reader_flags": []
+    }
+  ]
+}

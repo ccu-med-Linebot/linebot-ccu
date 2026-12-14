@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F6_11.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.3190956999969785
+  ],
+  "drugs": [
+    {
+      "name": "藕名 : CAROZA 10 (Rosuvastatin Tablets 10 mg) 可諾拉膜衣錠10毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

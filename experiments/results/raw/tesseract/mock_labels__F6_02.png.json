@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F6_02.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:28:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.5881501999974716,
+    3.136229900002945,
+    2.942954300000565
+  ],
+  "ocr_text_seconds": [
+    3.5881501999974716,
+    3.136229900002945,
+    2.942954300000565
+  ],
+  "ocr_text": "﹤ 閻 診 診 間 ﹥ 孖 Boe F6_02\r\nCardinal Tien Hospital\r\n院 j ﹕ 市 眾 a 語 音 掛 號 專 線 ﹕ (00O﹚0 0 0 O 000O\r\nET OOMO OOO OON eee (00)O0000000\r\nwre [|i = QM-0365(0) 雛 袋 數 ﹕ 1\r\n姓 名 | ˍ 性 別 ﹕ O ﹣ O O 歲 調 創 日 期 ﹕ 115/12/11\r\n藕 %:Etumine Tablets 40mg (Clotiapine) 意 妝 明 鋐\r\n學 ﹍ 名 ﹕ CLOTIAPINE\r\n姬 徑 ‥ 口 服 By Mouth\r\n用 法 ‥ 需 要 時 服 用\r\n每 欠 1 顆 共 10 顆 天 數 ﹒ 7\r\nAdministration: 1 TAB each dose, as needed\r\n瘺 應 疼 ‥ 依 醫 師 指 示\r\n副 作 用 請 依 醫 師 指 示\r\n注 意 事 項 ﹒ 1 ﹒ 外 觀 ﹒ 白 色 ， 圓 形\r\n醫 師 ‥O 0 O 調 劑 藥 師 ﹕ 核 對 藥 師 ‥O 0 0\r\n其 他 注 意 事 項 ‥ 1 ﹒ 請 核 對 藦 袋 姓 名 ， 當 面 點 淫 藥 品 數 量 及 種 類 。\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F6_05.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:29:33+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.86825189999945,
+    3.3626423999958206,
+    3.5421994000062114
+  ],
+  "ocr_text_seconds": [
+    3.86825189999945,
+    3.3626423999958206,
+    3.5421994000062114
+  ],
+  "ocr_text": "= 門 診 診 間 ﹥ 天 主 教 耕 茹 靨 陜 F6﹒05\r\n凶 吳 + 醮 院\r\nCardinal Tien Hospital\r\n院 址 ﹒ O O 市 O O 區 O O 路 O O88 語 音 掛 號 專 線 ﹕ (00)0 0000000\r\n藥 物 諮 詢 專 線 ﹕ (00)OOOOO000\r\n肛 歷 | | ﹍ ae: QM-0365(0) 雛 袋 數 ﹕ ， 1/1\r\n7 | 伯 別 0 OOR 調 割 日 期 ﹕115/12/11\r\nBe Ba > Dolton E.S.C. Tablets 5mg(Bisacodyl ) ate a AE AC HE Oe OL\r\n學 ﹣ 名 ﹕BISACODYL\r\n姬 徑 ﹒ 口 服 By Mouth\r\n用 法 每 天 一 災 ﹔ 睡 前\r\nBK 1 顆 共 7 顆 天 數 7\r\nAdministration: 1 TAB each dose, once daily\r\nTREK ﹒ 依 醫 師 指 示\r\n副 作 用 ‥ 請 依 醫 師 指 示\r\n注 意 事 項 ﹒ 1﹒ 外 觀 ‥ 橘 色 ， 圓 形\r\n醫 師 ‥ OOO 調 劑 藦 師 ﹕ 核 對 藥 師 ‥O 0 0\r\n其 他 注 意 事 項 ﹒ 1 ﹒ 請 核 對 藥 袋 姓 名 ， 當 面 點 淫 藥 品 數 量 及 種 類 。\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

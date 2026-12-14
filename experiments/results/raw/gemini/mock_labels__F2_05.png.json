@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F2_05.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:12:03+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.1643321000010474
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 140,
+    "thoughts_token_count": null,
+    "total_token_count": 1693
+  },
+  "drugs": [
+    {
+      "name": "顚痛停膠囊劑75毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": "before",
+      "color": "orange / white",
+      "shape": "capsule",
+      "instructions": "口服 每日一次 晚上飯前 每次1粒",
+      "printed_name_en": "Pregabalina Kern Pharma 75mg Capsule",
+      "reader_flags": []
+    }
+  ]
+}

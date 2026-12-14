@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F3_06.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.581404800002929
+  ],
+  "drugs": [
+    {
+      "name": "口 ARRING TABLETS 0.25MG (TRIAZOLAM)(〔 安林錢 U0‧2 5公0.25mg 84粒28天口",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

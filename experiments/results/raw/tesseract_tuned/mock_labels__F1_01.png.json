@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F1_01.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.401930000007269
+  ],
+  "drugs": [
+    {
+      "name": "SUWEIDA TABLETS 10MG (DOMPERIDONE)\"S.C.\"",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

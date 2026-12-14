@@ -1,0 +1,2 @@
+comparison,n_drugs,gemini_pct,other_pct,b_gemini_only,c_other_only,p_mcnemar,p_holm,diff_pct,ci_low,ci_high,decision
+gemini vs tesseract_base,122,82.78688524590164,7.377049180327869,95,3,9.904811308210189e-25,9.904811308210189e-25,75.40983606557377,65.8119658119658,83.7842596117244,better (pre-registered comparator; footnote)

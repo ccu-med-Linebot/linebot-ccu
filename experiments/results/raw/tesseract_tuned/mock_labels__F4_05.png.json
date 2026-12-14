@@ -1,0 +1,65 @@
+{
+  "image": "mock_labels/F4_05.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.013757400003669
+  ],
+  "drugs": [
+    {
+      "name": "LIHO TROCHE2MG 綠 : 早 、 睡前飯前",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "BININ-U TABLETS 5MG 綠 : 早 、 午 、 晚 、 睡前口一印失",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "BENZON TABLETS 50MG 白 : 一天兩次飯後外口山區棍則",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "EACO TABLETS 30MG las 7",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

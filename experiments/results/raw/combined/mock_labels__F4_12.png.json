@@ -1,0 +1,57 @@
+{
+  "image": "mock_labels/F4_12.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:23+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.154858499998227
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "SUNLING TABLETS 2MG (SALBUTAMOL)\"KOJAR\"",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：早、午 飯後",
+      "printed_name_en": "SUNLING TABLETS 2MG (SALBUTAMOL)\"KOJAR\"",
+      "reader_flags": []
+    },
+    {
+      "name": "U-CHU APRAZO TABLETS 0.5MG (ALPRAZOLAM)",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "pink",
+      "shape": null,
+      "instructions": "粉紅：早、午 飯後",
+      "printed_name_en": "U-CHU APRAZO TABLETS 0.5MG (ALPRAZOLAM)",
+      "reader_flags": []
+    },
+    {
+      "name": "Nucoxia 60 (Etoricoxib Tablets 60mg)",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "green",
+      "shape": null,
+      "instructions": "綠：晚、睡前 飯前",
+      "printed_name_en": "Nucoxia 60 (Etoricoxib Tablets 60mg)",
+      "reader_flags": []
+    }
+  ]
+}

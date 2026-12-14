@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F6_11.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:23:28+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.115600099998119
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 176,
+    "thoughts_token_count": null,
+    "total_token_count": 1739
+  },
+  "drugs": [
+    {
+      "name": "CAROZA 10 (Rosuvastatin Tablets 10 mg) 可諾拉膜衣錠10毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "after",
+      "color": "pink",
+      "shape": "round",
+      "instructions": "用法:每天一次;午飯後\n每次 1顆 共7顆\n天數:7\nAdministration: 1 TAB each dose, once daily after meal",
+      "printed_name_en": "CAROZA 10 (Rosuvastatin Tablets 10 mg)",
+      "reader_flags": []
+    }
+  ]
+}

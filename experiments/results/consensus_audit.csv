@@ -1,0 +1,6 @@
+image,source,label_id,drug_no,field,gt_value,agreed_pred,methods
+mock_labels/F2_05.png,mock_digital,F2_05,1,name,顛痛停膠囊劑75毫克 | Pregabalina Kern Pharma 75mg Capsule,顚痛停 劑,combined;gemini
+mock_labels/F4_03.png,mock_digital,F4_03,3,meal,,none,combined;gemini
+mock_labels/F4_07.png,mock_digital,F4_07,4,slots,,morning,combined;gemini
+mock_labels/F4_09.png,mock_digital,F4_09,4,slots,,morning,combined;gemini
+mock_labels/F7_06.png,mock_digital,F7_06,1,meal,,none,combined;gemini

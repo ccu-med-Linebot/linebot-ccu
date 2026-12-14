@@ -1,0 +1,25 @@
+{
+  "image": "photos/F3_05__clear.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.800327799996012
+  ],
+  "drugs": [
+    {
+      "name": "口 GENDERGIN-SR TABLET 1.0NG ( 倖 得 靛 持 續 性 藤 放 錠 1﹒0 毯 元 Ime 56 粑 28 天 |",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

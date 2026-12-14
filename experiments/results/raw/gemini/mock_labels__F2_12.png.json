@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F2_12.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:18:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.0537431000047945
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 145,
+    "thoughts_token_count": null,
+    "total_token_count": 1698
+  },
+  "drugs": [
+    {
+      "name": "瑰樂平膜衣錠25毫克",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "orange",
+      "shape": "round",
+      "instructions": "口服 每日三餐飯前 每次2粒",
+      "printed_name_en": "Quepine F.C. Tablet 25mg",
+      "reader_flags": []
+    }
+  ]
+}

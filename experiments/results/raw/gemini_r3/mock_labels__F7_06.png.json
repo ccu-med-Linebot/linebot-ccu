@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F7_06.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:46:52+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.4833206000039354
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 141,
+    "thoughts_token_count": null,
+    "total_token_count": 1694
+  },
+  "drugs": [
+    {
+      "name": "MINO TABLETS 5MG \"EVEREST\"",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "none",
+      "color": "white",
+      "shape": "round",
+      "instructions": "每天早、睡前各一次 每次 1 粒",
+      "printed_name_en": "MINO TABLETS 5MG \"EVEREST\"",
+      "reader_flags": []
+    }
+  ]
+}

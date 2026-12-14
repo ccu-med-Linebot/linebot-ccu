@@ -121,3 +121,21 @@ mock_labels/F7_09.png,mock_digital,F7_09,1,敏帝膜衣錠180毫克,Alledine F.C
 mock_labels/F7_10.png,mock_digital,F7_10,1,柏那膜衣錠10毫克,VENA F.C. TABLETS 10mg,1,,,F7,prn,text,digital
 mock_labels/F7_11.png,mock_digital,F7_11,1,"""正和"" 驅糖樂持續錠500毫克","C.T.L. XR Tablets 500mg ""C.H.""",1,,after,F7,freq_only,text,digital
 mock_labels/F7_12.png,mock_digital,F7_12,1,津普速 口溶錠5毫克,ZYPREXA ZYDIS 5MG ORODISPERSIBLE TABLETS,2,evening,before,F7,explicit,text,digital
+photos/F1_03__clear.png,mock_photo,F1_03,1,達克芬腸溶膜衣錠２５毫克,"DICLOFENAC E.F.C. TABLETS 25MG ""KOJAR""",1,morning;noon;evening,before,F1,explicit,,clear
+photos/F2_01__clear.png,mock_photo,F2_01,1,“福元”賽孚樂錠４毫克,"CYPRO TABLETS 4MG ""F.Y.""",,morning;evening,before,F2,half,,clear
+photos/F2_02__clear.png,mock_photo,F2_02,1,銳虎持續性藥效錠15毫克,RINVOQ Extended-Release Tablets 15 mg,1,morning;noon,,F2,no_meal,,clear
+photos/F2_04__clear.png,mock_photo,F2_04,1,中化利平順膜衣錠5毫克,Solinacin F.C. Tablets 5mg,1,,,F2,prn,,clear
+photos/F3_05__clear.png,mock_photo,F3_05,1,健得靜持續性藥效錠1.0毫克,GENDERGIN-SR TABLET 1.0MG,1,evening;bedtime,after,F3,explicit,,clear
+photos/F4_01__clear.png,mock_photo,F4_01,1,,"TOPIMO TABLETS 2MG ""S.C."" (PIMOZIDE) ",1,morning;bedtime,,F4,no_meal,,clear
+photos/F4_01__clear.png,mock_photo,F4_01,2,,"EUMI TABLETS 100MG ""H.S."" (TRIMETHOPRIM)",2,morning;noon;evening,after,F4,explicit,,clear
+photos/F4_01__clear.png,mock_photo,F4_01,3,,Mirzapine F.C. Tablets 30mg(Mirtazapine),1,,before,F4,freq_only,,clear
+photos/F4_01__clear.png,mock_photo,F4_01,4,,MELICAM TABLETS 15MG (MELOXICAM),1,bedtime,,F4,explicit,,clear
+photos/F4_01__clear.png,mock_photo,F4_01,5,,"LITON TABLETS (ACETAMINOPHEN) ""TAI YU"" 300mg",1,morning;evening,,F4,no_meal,,clear
+photos/F5_02__clear.png,mock_photo,F5_02,1,立妥適膜衣錠,Linetero (Linezolid Tablets 600mg),1,,,F5,prn,text,clear
+photos/F5_05__clear.png,mock_photo,F5_05,1,痛定膜衣錠30毫克(尼夫平),CAPAIN F.C. TABLETS 30MG (NEFOPAM),1,morning;noon;evening;bedtime,after,F5,explicit,symbols,clear
+photos/F6_05__clear.png,mock_photo,F6_05,1,樂通腸溶糖衣錠5毫克,Dolton E.S.C. Tablets 5mg(Bisacodyl),1,bedtime,,F6,explicit,,clear
+photos/F6_08__clear.png,mock_photo,F6_08,1,"""信東"" 利爾錠膜衣錠１５０公絲","RANIDINE F.C.TAB. (RANITIDINE) ""S.T."" 150mg",2,,before,F6,freq_only,,clear
+photos/F6_10__clear.png,mock_photo,F6_10,1,諾怡錠５毫克（安脈狄平）,NOBAR TABLETS 5MG  (AMLODIPINE BESYLATE),2,morning;noon;evening,before,F6,three_meals,,clear
+photos/F7_06__clear.png,mock_photo,F7_06,1,"""永勝"" 敏福錠５公絲","MINO TABLETS 5MG ""EVEREST""",1,morning;bedtime,,F7,no_meal,both,clear
+photos/F7_12__clear.png,mock_photo,F7_12,1,津普速 口溶錠5毫克,ZYPREXA ZYDIS 5MG ORODISPERSIBLE TABLETS,2,evening,before,F7,explicit,text,clear
+photos/W7__original.png,web_photo,W7,1,非炎 Diclofenac sodium 50mg,Voren EMC 50mg Cap,1,morning;evening,after,web,web,,original

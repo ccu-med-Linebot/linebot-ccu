@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F2_02.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.8904523000019253
+  ],
+  "drugs": [
+    {
+      "name": "愁 RINVOQ Extended-Release Tablets 15 mg 依醫師指示愁",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

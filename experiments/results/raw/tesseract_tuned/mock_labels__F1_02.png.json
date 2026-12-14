@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F1_02.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.587404899997637
+  ],
+  "drugs": [
+    {
+      "name": "Talzenna Capsules 0.25 mg",
+      "pills_per_dose": 2,
+      "slots": null,
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

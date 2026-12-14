@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F2_07.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:54+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.8272913000037079
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "YI TON GEL 100MG/GM \"T.F.\"",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning"
+      ],
+      "meal": "none",
+      "color": "transparent",
+      "shape": null,
+      "instructions": "口服 每日一次 早上 每次2粒",
+      "printed_name_en": "YI TON GEL 100MG/GM \"T.F.\"",
+      "reader_flags": [
+        "shape"
+      ]
+    }
+  ]
+}

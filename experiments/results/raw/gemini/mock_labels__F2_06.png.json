@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F2_06.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:12:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9120914000013727
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 160,
+    "thoughts_token_count": null,
+    "total_token_count": 1713
+  },
+  "drugs": [
+    {
+      "name": "BORY MYCIN PELLET-FILLED CAPSULES 50mg 伯力黴素微粒膠囊50公絲",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": "yellow/green",
+      "shape": "capsule",
+      "instructions": "口服 一天一次飯前 每次1粒",
+      "printed_name_en": "BORY MYCIN PELLET-FILLED CAPSULES 50MG",
+      "reader_flags": []
+    }
+  ]
+}

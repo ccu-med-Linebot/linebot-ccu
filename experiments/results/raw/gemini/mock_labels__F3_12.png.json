@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F3_12.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:19:28+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.7258621000000858
+  ],
+  "usage": {
+    "prompt_token_count": 1550,
+    "candidates_token_count": 157,
+    "thoughts_token_count": null,
+    "total_token_count": 1707
+  },
+  "drugs": [
+    {
+      "name": "Supernide Tablets 2mg ”YuSheng”（“優生”速克糖錠 2毫克 範例藥廠）",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日兩次 早、睡前服用 每次1粒",
+      "printed_name_en": "Supernide Tablets 2mg",
+      "reader_flags": []
+    }
+  ]
+}

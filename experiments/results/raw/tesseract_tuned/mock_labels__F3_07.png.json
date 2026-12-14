@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F3_07.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.336071300007461
+  ],
+  "drugs": [
+    {
+      "name": "O CYMBALTA 30MG( 十憂解305252 _ 範例藥廣 ) 30mg 56粒28K 口",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

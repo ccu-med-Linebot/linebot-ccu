@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F1_09.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:11:13+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.535700899999938
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 146,
+    "thoughts_token_count": null,
+    "total_token_count": 1671
+  },
+  "drugs": [
+    {
+      "name": "\"大豐\"咳必定錠20毫克",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "口服\n需要時服用\n每次1粒\nOral\nTake as needed\n1 tablet each time",
+      "printed_name_en": "COUGH-PIDINE TABLETS 20MG \"T.F.\"",
+      "reader_flags": []
+    }
+  ]
+}

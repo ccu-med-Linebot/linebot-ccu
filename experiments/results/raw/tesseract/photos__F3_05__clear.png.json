@@ -1,0 +1,21 @@
+{
+  "image": "photos/F3_05__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:34:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.768629899997904,
+    3.799615999996604,
+    3.6080612000005203
+  ],
+  "ocr_text_seconds": [
+    4.768629899997904,
+    3.799615999996604,
+    3.6080612000005203
+  ],
+  "ocr_text": "2 平 FF 院\r\nK 哉 ﹕(﹚\r\nO MMit : COOOHOOK SHARES : ( ﹚\r\n詩 ˍ ˍ —$__—C—C—CrA 3)\r\nQO mAam: 115/12/11 ARE RAB\r\nDispense Date ee Se ee 下\r\nO BERS BBB Aa:\r\n雛 名 ﹕ £00 b371] O ee O0\r\nO same Sex) hoe\r\n口 ARSB/SB 單 低 Re RB ]\r\nBrand Name/Contains ll 一 =\r\n口 GENDERGIN-SR TABLET 1.0NG ( 倖 得 靛 持 續 性 藤 放 錠 1﹒0 毯 元 Ime 56 粑 28 天 |\r\n範 例 藥 廠 ﹚\r\nie) ae 2 浩 緝\r\n0 用 法 煌 用 和 心 服 每 日 兩 次 啡 、 睽 前 飯 後 服 用 每 次 粑\r\nAdministration |\r\n|\r\nO | 主 要 嘉 匯 甥 依 醫 師 指 示 |\r\nIndications,\r\nO | ssmiers 請 依 醫 師 指 示 |\r\nMajor Side fects\r\nO 悠 他 用 蓊 排 整 粒 服 用 。 保 存 於 涼 處 |\r\nthe instructions\r\n′ 沙\r\nG B 排 i i\r\n王 g 田 M 泰 W 瑋\r\n日 i 才\r\n﹩ 4 SAREE 棍 劑\r\n5 論 M 言 R 奇 不 g 責 哉\r\n禮 核 蔣 師 詩 朔 蓊 館 0 0 0 藥 師 8\r\nRecheck Pharmacist Sve\r\nHARA SS A eT ROOTES Me NS Lesa\r\n紮 ioooooooo B 2\r\nMOCK LABEL ~ FOR TESTING ONLY / AICHE) « 茹 M C ae\r\n|\r\nM 3\r\nRRE ‧ 速\r\nM ﹒ K\r\nSoe 3\r\nRxeo﹕ 蝕\r\nM 、 j",
+  "drugs": []
+}

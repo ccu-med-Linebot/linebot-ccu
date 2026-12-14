@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F5_08.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:27:50+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.542971900002158,
+    4.173114999997779,
+    5.089195600005041
+  ],
+  "ocr_text_seconds": [
+    4.542971900002158,
+    4.173114999997779,
+    5.089195600005041
+  ],
+  "ocr_text": "F5﹍08\r\n枯 元 醬 癈 社 圖 法 人 閻 ;\r\nserie a eps sass [POTD\r\nTON-YEN GENERAL HOSPITAL 2S BY 1 / 1\r\n妳 %: £00 年 齡 ‥O O 歲 O 個 月\r\n病 歷 BE: 0 0 O O 000O0O ﹣ 作 別 ﹕ O [\r\n用 ﹍ 法 ﹕( 內 服 藦 ﹚ 口 服 飯 後\r\n每 日 三 次 ( 早 、 午 、 哪 各 一 次 ﹚， 每 次 1 顆 天 數 ﹒ 共 14 日 份\r\n學 名 ﹕Cll Ketotifen 1mg/TAB\r\n中 文 名 ‥ 克 喘 芬 鋐 ] 公 絲 ( 可 多 替 芬 ﹚\r\n商 品 名 KETIFEN TABLETS 1MG (KETOTIFEN)\r\n\"H.S.\"/TAB\r\n總 。 春 ﹕ 42 類\r\n外 。 觀 ﹒ 白 色 、 圓 形 、 日\r\n適 應 症 ‥ 依 醫 師 指 示\r\n副 作 用 ﹒ 副 作 用 是 否 發 生 因 人 而 異 ， 若 發 生 困 擾 的 副 作 用 ， 請 盡 速 誘 詢 醫 師 或 回 診 。\r\n警 。 語 服 藥 期 間 請 遙 免 飲 酒 ﹔ 如 有 噌 睹 情 形 ， 請 小 心 開 車 或 操 作 機 械 、\r\n泊 。 意 ‥ ( 請 預 防 跌 倒 ﹚【 數 量 請 當 場 確 認 淄 楚 】\r\n預 約 回 診 ﹕﹒115/12/25(O0O﹚ OOF} OO0 診 O OFF\r\n藥 品 異 動 ﹕ 115/12/01 起 更 換 廠 商\r\n科 Kl: OOF} 處 方 醫 師 ﹒ OOO 處 方 時 間 ﹕ 115/12/11 14:30:05\r\n調 劑 藥 師 ﹒ OOO 核 對 藥 師 ﹒ OOO 發 藥 藥 師 ﹕\r\n藥 品 資 訊 |W 闔 闔 山 山 闔\r\n1 I ˋ 工 ˊ 忘\r\nˉ LS. 二 ﹨\r\n嬸 下 % ( 戶 ﹒ 2 ﹒ 下 豐\r\n瞿…瞿 早 上 Morning $e Noon PGE Evening AEB Bedtime aR An Before meals BE After meals ts\r\n請 核 對 姓 名 、 當 面 清 點 藥 品 種 類 及 數 量 ， 並 保 留 藥 袋 至 藥 品 使 用 宛 畢 。\r\n【 本 藥 品 使 用 宛 畢 ， 請 送 至 各 藥 局 回 收 站 處 理 。】\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F7_06.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.978904899995541
+  ],
+  "drugs": [
+    {
+      "name": "” 永勝 ” 敬福錳5公絲",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "image": "mock_labels/F4_02.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.925844799996412
+  ],
+  "drugs": [
+    {
+      "name": "1.Glimaryl Tablets 4mg 黃 ﹒ 早 、 午 飯 從",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2.HOPAN TABLETS 10MG 黃 ﹒ 每 日 三 筱 飯 前 口 一 印 失",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "3﹒SPITERIN F.C. TABLETS 2MG ﹍ | 楷 ﹕ 毐 日 三 筱 飯 前 外 口 山 區 棍 則",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "4.SWEGA TABLETS 400MG teal: 需 要 時 服 用 is 。",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "5.DIAMIN TABLETS 80MG",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F6_09.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:30:15+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.116300699999556,
+    2.6845768999992288,
+    2.9644227999961004
+  ],
+  "ocr_text_seconds": [
+    3.116300699999556,
+    2.6845768999992288,
+    2.9644227999961004
+  ],
+  "ocr_text": "﹤ 閉 謫 診 間 ﹥ 如 ﹣ 醍 2 F6_09\r\n10:18:45\" 天 主 教 耕 莘 醫 院\r\nCardinal Tien Hospital\r\n院 址 ﹔ O 0 市 O00 區 00 路 O0 號 諳 音 掛 號 專 線 ﹒ (00 ﹚0 0 0 0 0 0 0 0\r\n藥 物 諮 詢 專 線 ﹕(00O﹚O0 0 0 O 0O00\r\n疼 歷 ˍ ﹣ 領 華 號 ﹕ (M﹣0365(0﹚ HSB: 1/1\r\n姓 名 | ˍ 佑 別 ﹕ 0 O O 歲 調 創 日 期 ﹕ 115/12/11\r\n# 名 ﹕ CAROZA 20 (Rosuvastatin Tablets 20 mg) 可 諾 拉 膛 衣 錢 20 毯 克\r\n學 名 ﹕ROSUVASTATIN\r\n娟 徑 ‥ 口 服 By Mouth\r\n用 法 ﹕ 一 天 一 次\r\n每 次 2 顆 共 14 顆 天 數 ‥ 7\r\nAdministration: 2 TAB each dose, once daily\r\n簍 應 症 ﹒ 依 醫 師 指 示\r\n副 作 用 ﹕ 請 依 醫 師 指 示\r\n注 意 事 項 ‥ 1﹒ 外 觀 ﹒ 粉 紅 色 ， 圓 形 ，H R5\r\n醫 師 ‥O O O 調 劑 藥 師 ﹕ 核 對 藥 師 ‥O 0 0\r\n其 他 注 意 事 項 ‥1﹒ 請 核 對 蒙 袋 妳 名 ， 當 面 點 淫 藥 品 數 星 及 種 顛 。\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

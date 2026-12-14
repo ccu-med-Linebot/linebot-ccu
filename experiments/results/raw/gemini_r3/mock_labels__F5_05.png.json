@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F5_05.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:46:24+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.6741286000033142
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 155,
+    "thoughts_token_count": null,
+    "total_token_count": 1696
+  },
+  "drugs": [
+    {
+      "name": "痛定膜衣錠30毫克(尼夫平)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "orange",
+      "shape": "round",
+      "instructions": "每次 1 顆",
+      "printed_name_en": "CAPAIN F.C. TABLETS 30MG (NEFOPAM)/TAB",
+      "reader_flags": []
+    }
+  ]
+}

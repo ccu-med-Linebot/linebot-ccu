@@ -1,0 +1,53 @@
+{
+  "image": "mock_labels/F4_12.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.483472299994901
+  ],
+  "drugs": [
+    {
+      "name": "sUNLNG TABLETS 2MG",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "U-CHU APRAZO TABLETS WAL: 早 、 午飯後口一印失",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Nucoxia 60 (Etoricoxib Tablets | #% : 晚 、 睡前飯前鷗驪‧ Sh 口止咸栓則",
+      "pills_per_dose": null,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

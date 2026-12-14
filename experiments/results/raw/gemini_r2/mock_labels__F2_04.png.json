@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F2_04.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:27:07+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.364968099995167
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 126,
+    "thoughts_token_count": null,
+    "total_token_count": 1679
+  },
+  "drugs": [
+    {
+      "name": "中化利平順膜衣錠5毫克",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "none",
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "口服 需要時服用 每次1粒",
+      "printed_name_en": "Solinacin F.C. Tablets 5mg",
+      "reader_flags": []
+    }
+  ]
+}

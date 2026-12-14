@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F7_02.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:33+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.233142900004168
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "蓋抹滅清毒膠囊200毫克",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "black",
+      "shape": "capsule",
+      "instructions": "一天兩次飯後 每次 2 粒",
+      "printed_name_en": "Norit Capsules 200mg",
+      "reader_flags": []
+    }
+  ]
+}

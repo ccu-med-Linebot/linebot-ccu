@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F3_02.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:02+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.42801569999574
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Golfer Capsules 20mg \"Sinphar\" (\"杏輝\"剋伏膠囊20毫克 範例藥廠)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 一天兩次飯前服用 每次1粒",
+      "printed_name_en": "Golfer Capsules 20mg \"Sinphar\"",
+      "reader_flags": []
+    }
+  ]
+}

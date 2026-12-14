@@ -1,0 +1,34 @@
+{
+  "image": "photos/W7__original.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:25:01+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.3144988999993075
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 137,
+    "thoughts_token_count": null,
+    "total_token_count": 1662
+  },
+  "drugs": [
+    {
+      "name": "Voren EMC 50mg Cap",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "red + transparent",
+      "shape": "capsule",
+      "instructions": "每天早晚各一次 每次 1 粒",
+      "printed_name_en": "Voren EMC 50mg Cap",
+      "reader_flags": []
+    }
+  ]
+}

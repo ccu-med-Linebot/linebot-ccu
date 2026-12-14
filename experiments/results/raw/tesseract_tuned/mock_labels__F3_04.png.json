@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F3_04.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.7176862000051187
+  ],
+  "drugs": [
+    {
+      "name": "口 Zonegran Film-coated Tablets 100 mg( 佐能安膜衣錢100 100mg 28粹28天口",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

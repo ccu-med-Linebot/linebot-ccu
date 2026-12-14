@@ -1,0 +1,89 @@
+{
+  "image": "mock_labels/F4_09.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:07+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    9.383683200001542
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "GLUSAFE TABLETS 2MG (GLIMEPIRIDE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "green",
+      "shape": null,
+      "instructions": "每日三餐飯後",
+      "printed_name_en": "GLUSAFE TABLETS 2MG (GLIMEPIRIDE)",
+      "reader_flags": []
+    },
+    {
+      "name": "PROSCAR (FINASTERIDE) 5MG TABLET",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "blue",
+      "shape": null,
+      "instructions": "每日三餐飯後",
+      "printed_name_en": "PROSCAR (FINASTERIDE) 5MG TABLET",
+      "reader_flags": []
+    },
+    {
+      "name": "U-CAL TABLETS 500MG (CALCIUM CARBONATE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "yellow",
+      "shape": null,
+      "instructions": "早、午、晚、睡前飯前",
+      "printed_name_en": "U-CAL TABLETS 500MG (CALCIUM CARBONATE)",
+      "reader_flags": []
+    },
+    {
+      "name": "Evoxac (cevimeline HCl) Capsules 30mg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": null,
+      "instructions": "一天一次飯前",
+      "printed_name_en": "Evoxac (cevimeline HCl) Capsules 30mg",
+      "reader_flags": []
+    },
+    {
+      "name": "Risdone Tablets 2mg (Risperidone)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "orange",
+      "shape": null,
+      "instructions": "每日三餐飯前",
+      "printed_name_en": "Risdone Tablets 2mg (Risperidone)",
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F1_02.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:22:34+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.6839813999977196
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 144,
+    "thoughts_token_count": null,
+    "total_token_count": 1669
+  },
+  "drugs": [
+    {
+      "name": "達勝癌膠囊0.25毫克",
+      "pills_per_dose": 2,
+      "slots": null,
+      "meal": "after",
+      "color": "yellow/white",
+      "shape": "capsule",
+      "instructions": "一天三次飯後 每次2粒\nOral\nThree times a day after meals\n2 capsules each time",
+      "printed_name_en": "Talzenna Capsules 0.25 mg",
+      "reader_flags": []
+    }
+  ]
+}

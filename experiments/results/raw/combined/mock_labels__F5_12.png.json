@@ -1,0 +1,32 @@
+{
+  "image": "mock_labels/F5_12.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.8286161000069114
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "英智錠１００公絲（阿曼他定）",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "每日三次(早、午、晚各一次)，每次 0.5 顆",
+      "printed_name_en": "ENZIL TABLETS 100MG (AMANTADINE)/TAB",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

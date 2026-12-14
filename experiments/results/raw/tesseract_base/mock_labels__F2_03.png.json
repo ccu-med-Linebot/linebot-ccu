@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F2_03.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.161065799991775
+  ],
+  "drugs": [
+    {
+      "name": "﹕ 用 途 ﹕ 愁",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

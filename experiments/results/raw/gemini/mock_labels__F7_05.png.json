@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F7_05.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:24:04+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.7916064000019105
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 133,
+    "thoughts_token_count": null,
+    "total_token_count": 1686
+  },
+  "drugs": [
+    {
+      "name": "倍理通持續性藥效錠6毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "每次 1 粒",
+      "printed_name_en": "Berydone Extended-Release Tablets 6mg",
+      "reader_flags": []
+    }
+  ]
+}

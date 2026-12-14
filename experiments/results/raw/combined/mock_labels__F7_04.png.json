@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F7_04.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:46+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.374610600003507
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "美克糖錠500毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "oval",
+      "instructions": "早上升 睡前 飯前 每次 1 粒",
+      "printed_name_en": "ANKOMIN TABLETS 500MG",
+      "reader_flags": []
+    }
+  ]
+}

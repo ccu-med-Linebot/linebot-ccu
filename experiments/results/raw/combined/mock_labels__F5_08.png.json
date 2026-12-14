@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F5_08.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:57+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.3873425999991014
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "克喘芬錠1公絲(可多替芬)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "round",
+      "instructions": "內服藥) 口服飯後\n每日三次(早、午、晚各一次),每次 1 顆",
+      "printed_name_en": "C11 Ketotifen 1mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

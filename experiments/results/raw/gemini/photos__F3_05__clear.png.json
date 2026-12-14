@@ -1,0 +1,34 @@
+{
+  "image": "photos/F3_05__clear.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:25:38+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.4118888000011793
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 162,
+    "thoughts_token_count": null,
+    "total_token_count": 1687
+  },
+  "drugs": [
+    {
+      "name": "GENDERGIN-SR TABLET 1.0MG (健得靜持續性藥效錠1.0毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日兩次 晚、睡前飯後服用 每次1粒",
+      "printed_name_en": "GENDERGIN-SR TABLET 1.0MG",
+      "reader_flags": []
+    }
+  ]
+}

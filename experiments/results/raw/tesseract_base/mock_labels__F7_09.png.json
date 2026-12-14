@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F7_09.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.2324282999979914
+  ],
+  "drugs": [
+    {
+      "name": "中 文 名 稱 ﹔ 敬 帝 膜 衣 錠 180 毫 克",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

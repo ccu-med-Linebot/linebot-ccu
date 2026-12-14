@@ -1,0 +1,36 @@
+{
+  "image": "photos/F6_08__clear.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.3151981999981217
+  ],
+  "drugs": [
+    {
+      "name": "蔑 2% * RANIDINE F.C.TAB. (RANITIDINE) “S.T,\" 150mg ” 信 束 ， 利 需 銖 腫 如 絞 1 5 0 小 Z |",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 2 TAB each dose, twice daily before meal =",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}
