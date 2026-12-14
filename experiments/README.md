@@ -35,7 +35,7 @@ experiments/
 │   ├── ground_truth.csv       combined test set answer key (98 images, 140 rows)
 │   ├── mock_labels/           84 digital PNGs, print_A4.pdf, print_batch01.csv, mock_ground_truth.csv, groups.csv
 │   ├── web_candidates/        SOURCES.md & web_ground_truth.csv (sample PDFs/images ignored: no redistribution license)
-│   ├── photos/                test phone photos + W7 (not in Git: privacy / size)
+│   ├── photos/                13 photos of printed mock labels + W7 (in Git, added by name; the original multi-page PDF is not)
 │   └── fresh_labels/          84 fresh labels for generalisation check (not in Git: regenerable from --seed 2027)
 ├── results/                   summary CSVs, RESULTS.md, environment.json, figures/
 │   ├── figures/               7 overview PNG charts
