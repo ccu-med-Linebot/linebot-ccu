@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F1_03.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:45:36+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.3568797999978415
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 186,
+    "thoughts_token_count": null,
+    "total_token_count": 1711
+  },
+  "drugs": [
+    {
+      "name": "達克芬腸溶膜衣錠25毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "口服\n每日三次 早上、中午、晚上飯前\t每次1粒\nOral\nThree times a day before meals (morning, noon, evening)\n1 tablet each time",
+      "printed_name_en": "DICLOFENAC E.F.C. TABLETS 25MG \"KOJAR\"",
+      "reader_flags": []
+    }
+  ]
+}

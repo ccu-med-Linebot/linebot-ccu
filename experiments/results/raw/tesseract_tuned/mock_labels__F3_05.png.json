@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F3_05.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.7904878000044846
+  ],
+  "drugs": [
+    {
+      "name": "同 GENDERGIN-SR TABLET 1.0MG( 健得靜持續性藦效錠1.0毯克 Img 56粹28天同",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

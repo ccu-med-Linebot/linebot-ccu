@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F6_10.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:38:29+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.700002500001574
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 186,
+    "thoughts_token_count": null,
+    "total_token_count": 1749
+  },
+  "drugs": [
+    {
+      "name": "NOBAR TABLETS 5MG (AMLODIPINE BESYLATE) 諾怡錠5毫克(安脈狄平)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "octagon",
+      "instructions": "每日三餐飯前 每次 2顆 共42顆 天數:7 Administration: 2 TAB each dose, three times daily before meal",
+      "printed_name_en": "NOBAR TABLETS 5MG (AMLODIPINE BESYLATE)",
+      "reader_flags": []
+    }
+  ]
+}

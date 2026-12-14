@@ -1,0 +1,61 @@
+{
+  "image": "mock_labels/F4_10.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.746343900005741
+  ],
+  "drugs": [
+    {
+      "name": "Zyrova 20 (Rosuvastatin Tablets | 粉紅 : 早 、 晚飯後囤‧‧ 口一印失",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "SPITERIN F.C. Tablets 3mg 萌 . 睽前外",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "POTARLON TABLETS 250MG las 7",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "RESCO TABLETS 20MG",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "image": "mock_labels/F1_05.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.9541838000004645
+  ],
+  "drugs": [
+    {
+      "name": "Nibsutib 12.5mg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

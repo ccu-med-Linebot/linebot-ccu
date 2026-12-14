@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F1_01.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:18:32+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.5088704000008875
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 161,
+    "thoughts_token_count": null,
+    "total_token_count": 1686
+  },
+  "drugs": [
+    {
+      "name": "“十全”舒胃達錠１０毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": "green",
+      "shape": "round",
+      "instructions": "口服 每日一次 早上飯前 每次1粒 Oral Once a day before meals (morning) 1 tablet each time",
+      "printed_name_en": "SUWEIDA TABLETS 10MG (DOMPERIDONE)\"S.C.\"",
+      "reader_flags": []
+    }
+  ]
+}

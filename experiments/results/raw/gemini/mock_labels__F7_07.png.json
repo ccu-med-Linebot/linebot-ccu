@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F7_07.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:24:18+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.7158856000023661
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 142,
+    "thoughts_token_count": null,
+    "total_token_count": 1695
+  },
+  "drugs": [
+    {
+      "name": "黛恩朵錠2毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "每天早、午、晚各一次 飯前 每次 1 粒",
+      "printed_name_en": "Diendo Tablets 2 mg",
+      "reader_flags": []
+    }
+  ]
+}

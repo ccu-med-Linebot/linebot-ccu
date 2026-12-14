@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F6_08.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.072041999999783
+  ],
+  "drugs": [
+    {
+      "name": "藕名 :RANIDINE F.C.TAB. (RANITIDINE) \"S.T.\" 150mg ” 信東 ” 利爾錠膜衣錠1 5 0公絲",
+      "pills_per_dose": 2,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

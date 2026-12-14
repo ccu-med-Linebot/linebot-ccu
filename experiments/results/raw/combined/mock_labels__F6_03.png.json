@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F6_03.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.01082740000129
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "ACYLETE TABLETS 400MG (ACYLOVIR) 敵疱治錠４００公絲（艾可賽威）",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "orange",
+      "shape": "hexagon",
+      "instructions": "每天四次；早、午、晚、睡前飯前\n每次 半顆\n共14顆\nAdministration: 1/2 TAB each dose, four times daily before meal",
+      "printed_name_en": "ACYLETE TABLETS 400MG",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

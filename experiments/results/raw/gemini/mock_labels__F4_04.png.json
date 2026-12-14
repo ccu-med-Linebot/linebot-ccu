@@ -1,0 +1,75 @@
+{
+  "image": "mock_labels/F4_04.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:19:52+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.1969228999951156
+  ],
+  "usage": {
+    "prompt_token_count": 1549,
+    "candidates_token_count": 546,
+    "thoughts_token_count": null,
+    "total_token_count": 2095
+  },
+  "drugs": [
+    {
+      "name": "LAMTA TABLETS 50MG (LAMOTRIGINE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：早、午、晚、睡前 1/tab",
+      "printed_name_en": "LAMTA TABLETS 50MG (LAMOTRIGINE)",
+      "reader_flags": []
+    },
+    {
+      "name": "Levin-500 (Levofloxacin Tablets 500mg)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：需要時服用 1/tab",
+      "printed_name_en": "Levin-500 (Levofloxacin Tablets 500mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "TADAFIL 5 (Tadalafil Tablets USP 5mg)",
+      "pills_per_dose": 2,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：晚、睡前 飯後 2/tab",
+      "printed_name_en": "TADAFIL 5 (Tadalafil Tablets USP 5mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "Diamin MR Tablets 30mg (Gliclazide)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": "white",
+      "shape": null,
+      "instructions": "白：早、晚 1/tab",
+      "printed_name_en": "Diamin MR Tablets 30mg (Gliclazide)",
+      "reader_flags": []
+    }
+  ]
+}

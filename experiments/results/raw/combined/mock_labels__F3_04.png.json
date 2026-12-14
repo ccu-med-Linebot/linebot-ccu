@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F3_04.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:06+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.1414738000021316
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "佐能安膜衣錠100毫克",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日兩次 早午飯前服用 每次半粒",
+      "printed_name_en": "Zonegran Film-coated Tablets 100 mg",
+      "reader_flags": []
+    }
+  ]
+}

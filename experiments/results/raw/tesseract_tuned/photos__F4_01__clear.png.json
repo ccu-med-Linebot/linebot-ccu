@@ -1,0 +1,58 @@
+{
+  "image": "photos/F4_01__clear.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.295813700002327
+  ],
+  "drugs": [
+    {
+      "name": "EUMI TABLETS 100MG \"H.S.” 口 -B13 -",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Mirzapine F.C. Tablets #1: Amz 7外 Deen",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "MEUCAM TABLETS 15MG 3 E g s",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "LITON TABLETS",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

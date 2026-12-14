@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F1_11.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:40+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.3845497999936924
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "敏樂錠５公絲 “井田”",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服\n每日三餐飯前\n每次2粒\nOral\nThree times a day before meals (breakfast, lunch, dinner)\n2 tablets each time",
+      "printed_name_en": "MINRO TABLETS 5MG \"CHINTENG\"",
+      "reader_flags": []
+    }
+  ]
+}

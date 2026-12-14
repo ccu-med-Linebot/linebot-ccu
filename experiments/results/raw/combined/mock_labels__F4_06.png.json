@@ -1,0 +1,73 @@
+{
+  "image": "mock_labels/F4_06.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:48+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    9.792238000001817
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "LOPID CAPSULES 300MG (GEMFIBROZIL)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "brown/white",
+      "shape": "capsule",
+      "instructions": "棕/白：早、午、晚、睡前 飯後",
+      "printed_name_en": "LOPID CAPSULES 300MG",
+      "reader_flags": []
+    },
+    {
+      "name": "DOMPER TABLETS 10MG (DOMPERIDONE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "tablet",
+      "instructions": "白：晚、睡前 飯前",
+      "printed_name_en": "DOMPER TABLETS 10MG",
+      "reader_flags": []
+    },
+    {
+      "name": "LOZUTIN TABLETS 20MG (LOVASTATIN)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "after",
+      "color": "blue",
+      "shape": "tablet",
+      "instructions": "藍：早 飯後",
+      "printed_name_en": "LOZUTIN TABLETS 20MG",
+      "reader_flags": []
+    },
+    {
+      "name": "GEMBIT CAPSULES 300MG (GEMFIBROZIL)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "red/white",
+      "shape": "capsule",
+      "instructions": "紅/白：每日三餐飯前",
+      "printed_name_en": "GEMBIT CAPSULES 300MG",
+      "reader_flags": []
+    }
+  ]
+}

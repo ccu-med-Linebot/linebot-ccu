@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F2_11.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.5110914000033517
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "心壓妥錠80毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "oval",
+      "instructions": "口服 每日一次 中午飯後 每次1粒",
+      "printed_name_en": "Telmisa Tablets 80mg",
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "image": "mock_labels/F4_11.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:19+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.988876900002651
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Febuton F.C. Tablets 80mg (Febuxostat)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：早、午、晚、睡前 飯後",
+      "printed_name_en": "Febuton F.C. Tablets 80mg",
+      "reader_flags": []
+    },
+    {
+      "name": "Diabetmin Tablet 500mg (F/Coated)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：一天一次飯前",
+      "printed_name_en": "Diabetmin Tablet 500mg (F/Coated)",
+      "reader_flags": []
+    },
+    {
+      "name": "FOCUS CAPSULES 10MG (PIROXICAM)",
+      "pills_per_dose": 2,
+      "slots": [
+        "noon"
+      ],
+      "meal": "after",
+      "color": "yellow/transparent",
+      "shape": "capsule",
+      "instructions": "黃/透明：一天一次飯後",
+      "printed_name_en": "FOCUS CAPSULES 10MG (PIROXICAM)",
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F5_12.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.148673699994106
+  ],
+  "drugs": [
+    {
+      "name": "學 名 ﹕Cll Amantadine 100mg/TAB",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "商 品 44 : ENZIL TABLETS 100MG (AMANTADINE﹚/TAB",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

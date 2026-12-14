@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F6_03.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.479643899991061
+  ],
+  "drugs": [
+    {
+      "name": "# 名 ﹕ ACYLETE TABLETS 400MG (ACYCLOVIR) 敵 痱 治 錢 4 0 0 公 絲 ﹝ 艾 可 賽 威 ﹚",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 1/2 TAB each dose, four times daily before meal",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

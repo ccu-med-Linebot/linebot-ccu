@@ -1,0 +1,93 @@
+{
+  "image": "mock_labels/F4_01.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-13T23:55:21+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.252959799996461
+  ],
+  "drugs": [
+    {
+      "name": "1﹒TOPIMO TABLETS 2MG \"S.C.\" 綠 ﹒ 早 、 睡 前",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "2.EUMI TABLETS 100MG \"H.S.\" 橋 ﹔ 早 、 午 、 晚 飯 後 口 一 印 失",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "3.Mirzapine F.C. Tablets 紅 ﹒ 一 天 兩 灰 飯 前 Sh 口 止 員 栓 創",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "30mg(Mirtazapine﹚ 用 口 刁",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "4.MELICAM TABLETS 15MG 黃 fay ﹣",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "5.LITON TABLETS 粉 紅 ﹒ 早 、 晚",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "300mg",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

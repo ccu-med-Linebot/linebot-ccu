@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F6_08.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:19+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.633368599999812
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "RANIDINE F.C.TAB. (RANIDINE) \"S.T.\" 150mg \"信東\" 利爾錠膜衣錠１５０公絲",
+      "pills_per_dose": 2,
+      "slots": null,
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "一天兩次飯前 每次 2顆",
+      "printed_name_en": "RANIDINE F.C.TAB. (RANIDINE) \"S.T.\" 150mg",
+      "reader_flags": []
+    }
+  ]
+}

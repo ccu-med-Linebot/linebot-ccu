@@ -1,0 +1,83 @@
+{
+  "image": "mock_labels/F4_10.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:13+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.88703749999695
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "UPTRAVI (CM) film-coated tablets 200 mcg",
+      "pills_per_dose": null,
+      "slots": [
+        "noon"
+      ],
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：午",
+      "printed_name_en": "UPTRAVI (CM) film-coated tablets 200 mcg",
+      "reader_flags": []
+    },
+    {
+      "name": "Zyrova 20 (Rosuvastatin Tablets 20mg)",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "pink",
+      "shape": null,
+      "instructions": "粉紅：早、晚 飯後",
+      "printed_name_en": "Zyrova 20 (Rosuvastatin Tablets 20mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "SPITERIN F.C. Tablets 3mg (Risperidone)",
+      "pills_per_dose": null,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：睡前",
+      "printed_name_en": "SPITERIN F.C. Tablets 3mg (Risperidone)",
+      "reader_flags": []
+    },
+    {
+      "name": "POTARLON TABLETS 250MG (MEFENAMIC ACID)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：早、午 飯後",
+      "printed_name_en": "POTARLON TABLETS 250MG (MEFENAMIC ACID)",
+      "reader_flags": []
+    },
+    {
+      "name": "RESCO TABLETS 20MG (EPRAZINONE) \"GENTLE\"",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：早、午 飯後",
+      "printed_name_en": "RESCO TABLETS 20MG (EPRAZINONE) \"GENTLE\"",
+      "reader_flags": []
+    }
+  ]
+}

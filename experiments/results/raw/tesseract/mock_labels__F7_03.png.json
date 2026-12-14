@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F7_03.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:31:08+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.334632500002044,
+    3.759872599999653,
+    3.667400300000736
+  ],
+  "ocr_text_seconds": [
+    4.334632500002044,
+    3.759872599999653,
+    3.667400300000736
+  ],
+  "ocr_text": "F7 ﹍03\r\nC) Se BR te 2S PA 00-0000000 轉 0000\r\n看 診 日 期 115/127 11\r\n妹 名 ﹕ EOO TER: 0 年 齡 ﹔ OO\r\n處 方 醫 師 ﹕ OOO Awl Rep: OOO\r\nRR: 7 發 劑 量 ﹕ 21 粒 藥 袋 數 ﹒ 1/1 袋\r\n藥 品 名 稱 ﹕ Lipaoshu Tablets 200mg \"KOJAR\"\r\n口 服 藥 阿 外 用 藥 口 注 射 縊 口\r\n中 文 名 稱 ﹒ ” 國 嘉 ” 利 疣 舒 錢 200 毫 克\r\n適 應 症 ﹒ 依 醫 師 指 示\r\n藥 廠 ﹕ 範 例 藥 廠 股 份 有 限 公 司\r\n2000 固圉冒圉閆圉\r\n每 災 1 粒\r\n\r\n外 觀 形 狀 ﹔ 白 色 / 圓 形 仁\r\n用 蓁 須 知 ‥ 若 發 生 皮 疹 、 呼 吸 困 難 等 達 敏 症 狀 ， 應 立 即 停\r\n\r\n蒨 並 就 醫 。\r\n副 作 用 ﹒ 副 作 用 因 人 而 異 ， 如 有 不 簍 請 洽 醫 師 或 藦 師 。\r\n注 意 事 項 ﹕\r\n謾 ﹣ 語 ﹕\r\n藥 品 儲 存 ﹕ 室 溫 乾 燥 陰 暗 處\r\n有 效 期 限 ﹕ 未 標 示 者 為 二 個 月\r\n\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

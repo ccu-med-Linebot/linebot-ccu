@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F1_07.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:05:42+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9075597999981255
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 140,
+    "thoughts_token_count": null,
+    "total_token_count": 1665
+  },
+  "drugs": [
+    {
+      "name": "優坦平膜衣錠20毫克",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服\n一天一次\n每次1粒\nOral\nOnce a day\n1 tablet each time",
+      "printed_name_en": "Eusartan Film Coated Tablets 20mg",
+      "reader_flags": []
+    }
+  ]
+}

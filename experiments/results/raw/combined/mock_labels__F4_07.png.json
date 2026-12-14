@@ -1,0 +1,82 @@
+{
+  "image": "mock_labels/F4_07.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:54+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    10.067635400002473
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "AZU TABLETS 2 MG \"CHEN TA\" (AZULENE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": null,
+      "color": "purple",
+      "shape": null,
+      "instructions": "紫 : 午",
+      "printed_name_en": "AZU TABLETS 2 MG \"CHEN TA\" (AZULENE)",
+      "reader_flags": []
+    },
+    {
+      "name": "TADAFIL 10 (Tadalafil Tablets USP 10mg)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "white",
+      "shape": null,
+      "instructions": "白 : 需要時服用",
+      "printed_name_en": "TADAFIL 10 (Tadalafil Tablets USP 10mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "IMOLEX TABLETS 2MG \"SINPHAR\"(LOPERAMIDE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "green",
+      "shape": null,
+      "instructions": "綠 : 晚、睡前",
+      "printed_name_en": "IMOLEX TABLETS 2MG \"SINPHAR\"(LOPERAMIDE)",
+      "reader_flags": []
+    },
+    {
+      "name": "UPTRAVI (CM) film-coated tablets 600 mcg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "before",
+      "color": "purple",
+      "shape": null,
+      "instructions": "紫 : 一天一次飯前",
+      "printed_name_en": "UPTRAVI (CM) film-coated tablets 600 mcg",
+      "reader_flags": []
+    },
+    {
+      "name": "CETIZINE F.C. TABLET 10MG (CETIRIZINE)",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": null,
+      "instructions": "白 : 早、睡前 飯前",
+      "printed_name_en": "CETIZINE F.C. TABLET 10MG (CETIRIZINE)",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

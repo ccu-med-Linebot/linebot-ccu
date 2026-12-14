@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F1_05.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:35+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.1468994000024395
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "霓紓疼膠囊12.5毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning"
+      ],
+      "meal": "none",
+      "color": "gray",
+      "shape": "capsule",
+      "instructions": "每日一次 早上\nOnce a day (morning)\n1 capsule each time",
+      "printed_name_en": "Nibsutib 12.5mg",
+      "reader_flags": []
+    }
+  ]
+}

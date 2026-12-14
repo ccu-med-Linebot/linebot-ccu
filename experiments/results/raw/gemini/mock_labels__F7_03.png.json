@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F7_03.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:23:50+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9134628000028897
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 154,
+    "thoughts_token_count": null,
+    "total_token_count": 1707
+  },
+  "drugs": [
+    {
+      "name": "Lipaoshu Tablets 200mg \"KOJAR\"",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "早上一粒 中午一粒 晚上一粒 飯前一粒",
+      "printed_name_en": "Lipaoshu Tablets 200mg \"KOJAR\"",
+      "reader_flags": []
+    }
+  ]
+}

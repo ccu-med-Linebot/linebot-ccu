@@ -1,0 +1,79 @@
+{
+  "image": "mock_labels/F4_01.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.253199199993105
+  ],
+  "drugs": [
+    {
+      "name": "TOPIMO TABLETS 2MG \"S.C.\" 綠 . 早 、 睡前",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "EUMI TABLETS 100MG \"H.S.\" 橋 ; 早 、 午 、 晚飯後口一印失",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Mirzapine F.C. Tablets 紅 . 一天兩灰飯前 Sh 口止員栓創",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "MELICAM TABLETS 15MG 黃 fay -",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "LITON TABLETS 粉紅 . 早 、 晚",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

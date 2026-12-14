@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F3_09.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:19:06+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.32948999999644
+  ],
+  "usage": {
+    "prompt_token_count": 1550,
+    "candidates_token_count": 133,
+    "thoughts_token_count": null,
+    "total_token_count": 1683
+  },
+  "drugs": [
+    {
+      "name": "挺立壯膜衣錠5毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日一次 晚飯後服用 每次1粒",
+      "printed_name_en": "Taden F.C. Tablets 5mg",
+      "reader_flags": []
+    }
+  ]
+}

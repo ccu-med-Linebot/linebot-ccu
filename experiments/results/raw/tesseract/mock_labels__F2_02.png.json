@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F2_02.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:20:07+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.3129340000014054,
+    2.8896002000037697,
+    2.6887585000004037
+  ],
+  "ocr_text_seconds": [
+    3.3129340000014054,
+    2.8896002000037697,
+    2.6887585000004037
+  ],
+  "ocr_text": "02\r\ne OOXX 附 設 醫 院 e\r\ne OO 市 oo 區 OO 街 OO 號 【 】\r\n電 ﹣ 日 期 ﹕ 115 年 12 月 11 日 領 藥 號 ﹒ 520 參\r\ne 病 歷 號 ‥ X9X9 姓 名 ﹕ XXX ‘ER: O 年 齣 ﹕ X 歲 e\r\n去 用 法 / 用 量 ﹕ 絡 藥 天 數 ﹕ e\r\n參 口 服 每 日 兩 次 早 上 、 中 午 每 次 1 粘 7 天 e\r\ne 藥 名 ﹕ 用 途 ﹕ 惻\r\n愁 RINVOQ Extended-Release Tablets 15 mg 依 醫 師 指 示 愁\r\ne 銳 虎 持 續 性 藥 效 錠 15 毯 克 @\r\n\r\n藥 物 外 觀 插 竦 ﹕\r\n偏 橢 園 形 紫 色 415 惻\r\n參 特 殊 注 意 事 項 : ( 副 作 用 ﹚ 效 期 與 貯 存 條 件 ﹕ 參\r\ne 請 依 照 醫 師 、 藥 師 指 示 服 用 領 藥 後 六 個 月 / 常 溫 貯 存 e\r\n參 參\r\n惻 處 方 醫 師 ﹕ 王 OO 醫 師 ﹍ 調 劑 藥 師 ﹕ 黃 OO 藥 師 覆 核 藥 師 ﹕ 陳 OO 藥 師 惻\r\ne 請 核 對 藥 袋 姓 名 ‧ 當 面 點 清 藥 品 數 量 及 種 類 ﹍ 藥 物 誘 詢 專 線 ﹔ 23456789 參\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

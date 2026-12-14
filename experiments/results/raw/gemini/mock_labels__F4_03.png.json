@@ -1,0 +1,73 @@
+{
+  "image": "mock_labels/F4_03.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:19:45+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.5134039000040502
+  ],
+  "usage": {
+    "prompt_token_count": 1549,
+    "candidates_token_count": 540,
+    "thoughts_token_count": null,
+    "total_token_count": 2089
+  },
+  "drugs": [
+    {
+      "name": "Irbecard 300 (Irbesartan Tablets 300mg)",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": null,
+      "instructions": "白：午 飯後",
+      "printed_name_en": "Irbecard 300 (Irbesartan Tablets 300mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "LELIMIDE 25 (Lenalidomide Capsules 25mg)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "after",
+      "color": "white",
+      "shape": "capsule",
+      "instructions": "白：一天兩次飯後",
+      "printed_name_en": "LELIMIDE 25 (Lenalidomide Capsules 25mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "Zydalis 5 (Tadalafil Tablets USP 5mg)",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": "none",
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：晚",
+      "printed_name_en": "Zydalis 5 (Tadalafil Tablets USP 5mg)",
+      "reader_flags": []
+    },
+    {
+      "name": "KEFEN TABLETS 1MG (KETOTIFEN) \"H.S\"",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "green",
+      "shape": null,
+      "instructions": "綠：早、午、晚、睡前 飯後",
+      "printed_name_en": "KEFEN TABLETS 1MG (KETOTIFEN) \"H.S\"",
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image": "photos/F7_12__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:46+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.809569699995336,
+    3.3739841999995406,
+    3.1681266000014148
+  ],
+  "ocr_text_seconds": [
+    3.809569699995336,
+    3.3739841999995406,
+    3.1681266000014148
+  ],
+  "ocr_text": "1 OC) 安 馨 民 雄 診 所\r\ne\r\n@ 看 診 日 期 ﹕ 115 / 12 / 11\r\n蠦 | #4: £00 性 別 ﹒ 0 年 齣 ﹕ OO\r\n﹩ | 處 方 醫 師 ﹕ COO 調 劑 藥 師 ﹒ OOO\r\n| 証 松 ﹕ 7 發 割 量 ﹒ 14 粒 RRR: INS\r\n| g# ARN 20 96 cnr PaEE |\r\ns | 口 服 蓋 阿 外 用 藥 口 注 射 蓋 口\r\n@| 7X46: 津 明 述 OMEN\r\n@ | 適 應 疲 ﹒ ﹍ 佑 罡 師 指 示\r\n@ | 藥 廠 ﹒ 範 伙 藥 廠 股 份 有 限 公 司\r\n壞 | 服 用 方 法 咸 荻 Olea Oe O]\r\n2Z S |\r\n@ = | |S |\r\n憂\r\n每 天 晚 上 一 炙 飯 前 每 欣 2 粒\r\n©\r\n| 外 觀 形 狀 ‥ 黃 色 / 圖 形\r\n| 用 蓋 須 知 ‥ 若 發 生 皮 疹 、 呼 吸 困 難 等 遂 敏 症 狀 ， 應 立 即 停\r\n蓁 並 就 醫 。\r\n副 作 用 ﹒ ﹍ 副 作 用 因 人 而 異 ， 如 有 不 嫡 請 洽 醫 師 或 藜 卻 ﹕\r\n泊 意 事 項 ﹕ =\r\n蓬 。 語 oa\r\n藥 品 健 存 ﹔ ﹍ 室 溫 乾 燦 陰 喜 處 3 簡\r\n有 姜 期 限 ﹔ ﹍ 未 標 示 者 為 二 個 月 @ M\r\n—\r\n募\r\nMOCK LABEL ﹣ FOR TESTING ONLY / 茹 証 用 AR? 彰\r\nT =\r\nsonal a",
+  "drugs": []
+}

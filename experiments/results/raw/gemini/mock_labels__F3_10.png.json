@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F3_10.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:19:14+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9783173999967403
+  ],
+  "usage": {
+    "prompt_token_count": 1550,
+    "candidates_token_count": 180,
+    "thoughts_token_count": null,
+    "total_token_count": 1730
+  },
+  "drugs": [
+    {
+      "name": "Virclean F.C. Tablets 300mg (治干佳膜衣錠300毫克 範例藥廠)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 每日四次 早、午、晚、睡前飯後服用 每次2粒",
+      "printed_name_en": "Virclean F.C. Tablets 300mg",
+      "reader_flags": []
+    }
+  ]
+}

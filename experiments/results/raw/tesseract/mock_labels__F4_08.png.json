@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F4_08.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:25:23+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.8119402000011178,
+    3.3391110000011395,
+    3.723396199995477
+  ],
+  "ocr_text_seconds": [
+    3.8119402000011178,
+    3.3391110000011395,
+    3.723396199995477
+  ],
+  "ocr_text": "F4﹍08\r\n姓 名 ﹕ 王 OO ﹍ 性 別 ﹕ O﹍ 調 劑 日 期 ﹕ 115/12/11 調 劑 人 員 ﹕ OO\r\nFema fee [em [ie [| 4\r\n﹣ 耳 鼻 喉 科 誒 所\r\nLEMETROL TABLET 10MG 白 ﹕ 晚 、 睡 前 飯 後\r\n(DOMPERIDONE) at\r\n先\r\n細 慶 染 佑 單 師 扭 下 白 包 口 一 日 4 灰 ‧ 震 閻 隔 4﹣6 小 時\r\n內 口 一 Hiok a6\r\n副 作 用 ﹕ 請 依 醫 師 指 示 服 口 名 天 3 灰 ， 每 6 ~ 8 小 晒\r\n譎 語 ﹒ 無 特 別 按 示 藥 口 一 日 2 灰 ‧ 早 晚 間 隔 12 小 時\r\n2﹒Taigexyn Capsule 250mg 藍 ﹕ 每 日 三 筱 飯 後 口 一 印 灰\r\n(Nemonoxacin﹚ 口 藥 水 ﹍ 每 日 ® BR cc\r\n適 應 症 ﹔﹒ 依 嘉 師 按 示 口 迴 燊 藥 水 ﹍ 合 灰 cc\r\n紅 包\r\ne\r\n= 二 需 要 時 使 用 : 體 溫 38﹒5”C 以 上\r\n副 作 用 ﹕ 請 依 醫 師 指 示 ( 不 遇 389C 以 上 ﹚\r\n譎 語 ﹒ 無 特 別 按 示\r\n口 迴 熾 栓 副\r\n3﹒Monte﹣H 10 (Montelukast 橋 ﹔ 早 、 午 、 晚 、 睡 前 Sh 口 止 咸 栓 則\r\nTablets 10mg) 飯 後 用 口 0\r\n止 名 桂 創\r\n適 應 症 ﹔﹒ 依 嘉 師 按 示 薯 藥 齎 每 日 2 32\r\n藥 口 外 用 藥 唄 ﹍ 合 日 2 ~ 3 灰\r\n25﹕wommuxsr ˍ D ix\r\n副 作 用 ﹕ 請 依 醫 師 指 示 口 甾 贈 則 ﹍ 名 日 灰\r\n譎 語 ﹒ 無 特 別 指 示\r\n年 A A Af\r\ntt?\r\n共 計 3 顛 地 址 ﹕ OO 區 OO 街 OO 號\r\n1 注 意 打 v 藥 物 會 嘀 睡 ‧ 病 中 請 依 指 示 多 休 息 電 話 ﹕ (00) 0000-0000\r\n2 地 址 ﹕ OO 區 OO 街 OO 號 電 話 ﹕ 00﹣OoOoooo\r\n3 其 他 藥 物 資 訊 請 參 考 衛 生 福 利 部 食 品 藥 物 管 理 署 藥 物 品 項 查 詢 網 站\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ‧ 非 真 實 處 方",
+  "drugs": []
+}

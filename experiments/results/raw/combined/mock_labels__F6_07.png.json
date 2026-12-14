@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F6_07.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:19+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9783542000077432
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "DITROPAN TABLETS 5MG (OXYBUTYNIN) 達多幫錠5公絲 (奧斯必得寧)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "blue",
+      "shape": "rectangle",
+      "instructions": "用法：每天兩次；早、睡前飯後\n每次 1顆 共14顆\nAdministration: 1 TAB each dose, twice daily after meal",
+      "printed_name_en": "DITROPAN TABLETS 5MG (OXYBUTYNIN)",
+      "reader_flags": []
+    }
+  ]
+}

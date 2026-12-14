@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F1_08.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:05:49+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.828995900003065
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 151,
+    "thoughts_token_count": null,
+    "total_token_count": 1676
+  },
+  "drugs": [
+    {
+      "name": "\"信東\"摩斯羅膜衣錠400毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "none",
+      "color": "orange",
+      "shape": "oval",
+      "instructions": "口服\n每日一次 中午\nOral\nOnce a day (noon)\n1 tablet each time",
+      "printed_name_en": "Mosflow Film Coated Tablets 400mg",
+      "reader_flags": []
+    }
+  ]
+}

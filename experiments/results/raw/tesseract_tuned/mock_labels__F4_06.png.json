@@ -1,0 +1,69 @@
+{
+  "image": "mock_labels/F4_06.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.719833900002413
+  ],
+  "drugs": [
+    {
+      "name": "LOPID CAPSULES 300MG 棕 / 白 : 早 、 午 、 晚 、 睡",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "DOMPER TABLETS 10MG 白 : 晚 、 睡前飯前口一印失",
+      "pills_per_dose": null,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "LOZUTIN TABLETS 20MG 藍 . 旦飯後外口山單移閣",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "GEMBIT CAPSULES 300MG 紅 / 白 . 每日三饕飯前鷗驪‧ _",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

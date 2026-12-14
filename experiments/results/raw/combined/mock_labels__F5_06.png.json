@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F5_06.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:46+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.057521299997461
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "愛絡舒錠２００毫克（美非歐隆）",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "round",
+      "instructions": "每次 1 顆",
+      "printed_name_en": "ASLEX TABLETS 200MG (MEPHENOXALONE)/TAB",
+      "reader_flags": []
+    }
+  ]
+}

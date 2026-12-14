@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F2_01.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:38:34+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.556252800008224
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "CYPRO TABLETS 4MG \"F.Y.\"\n“福元” 賽孚樂錠４毫克",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服 每日兩次 早上、晚上飯前 每次半粒",
+      "printed_name_en": "CYPRO TABLETS 4MG \"F.Y.\"",
+      "reader_flags": []
+    }
+  ]
+}

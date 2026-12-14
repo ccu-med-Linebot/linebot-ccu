@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F1_06.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:35+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.2964426999969874
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "達利全錠25毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服\n每日三餐飯後\n每次1粒\nOral\nThree times a day after meals (breakfast, lunch, dinner)\n1 tablet each time",
+      "printed_name_en": "DILATREND TABLETS 25MG",
+      "reader_flags": []
+    }
+  ]
+}

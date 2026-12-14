@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F3_07.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:49:11+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.5076268000048
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "CYMBALTA 30MG (千憂解 30毫克 範例藥廠)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": "口服 一天兩次飯前服用 每次1粒",
+      "printed_name_en": "CYMBALTA 30MG",
+      "reader_flags": []
+    }
+  ]
+}

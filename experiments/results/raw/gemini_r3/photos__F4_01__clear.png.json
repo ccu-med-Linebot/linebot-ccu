@@ -1,0 +1,87 @@
+{
+  "image": "photos/F4_01__clear.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:47:39+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.8388529000003473
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 604,
+    "thoughts_token_count": null,
+    "total_token_count": 2129
+  },
+  "drugs": [
+    {
+      "name": "TOPIMO TABLETS 2MG \"S.C.\"",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "green",
+      "shape": null,
+      "instructions": "早、睡前",
+      "printed_name_en": "TOPIMO TABLETS 2MG \"S.C.\"",
+      "reader_flags": []
+    },
+    {
+      "name": "EUMI TABLETS 100MG \"H.S.\"",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "orange",
+      "shape": null,
+      "instructions": "早、午、晚飯後",
+      "printed_name_en": "EUMI TABLETS 100MG \"H.S.\"",
+      "reader_flags": []
+    },
+    {
+      "name": "Mirzapine F.C. Tablets 30mg",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "before",
+      "color": "red",
+      "shape": null,
+      "instructions": "一天兩次飯前",
+      "printed_name_en": "Mirzapine F.C. Tablets 30mg",
+      "reader_flags": []
+    },
+    {
+      "name": "MELICAM TABLETS 15MG",
+      "pills_per_dose": 1,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "睡前",
+      "printed_name_en": "MELICAM TABLETS 15MG",
+      "reader_flags": []
+    },
+    {
+      "name": "LITON TABLETS 300mg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": "pink",
+      "shape": null,
+      "instructions": "早、晚",
+      "printed_name_en": "LITON TABLETS 300mg",
+      "reader_flags": []
+    }
+  ]
+}

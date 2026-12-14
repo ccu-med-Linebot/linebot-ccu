@@ -1,0 +1,21 @@
+{
+  "image": "photos/F6_10__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:29+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.642757299996447,
+    2.0954899999996996,
+    2.2349704000007478
+  ],
+  "ocr_text_seconds": [
+    2.642757299996447,
+    2.0954899999996996,
+    2.2349704000007478
+  ],
+  "ocr_text": "J 〔/六`﹨ K 主 封 鍋 玲\r\nK 一\r\nst | mmg﹕ M﹣0365(0﹚ ˍ ggg﹕ 17\r\n|\r\non |\r\n雛 同 NOBAR TABLETS 5MG (AMLODIPINE BESYLATE) 詛 ! bt DF EWES, |\r\n學 % : AMLODIPINE\r\nEE: OR By Mouth |\r\nABSA: 每 日 三 眉 飯\r\n每 次 2 嗚 扭 4 顆 天 數 ﹕﹚\r\nAdministration: 2 TAB each dose, three times daily before meal\r\n嫡 應 痱 ﹕ 低 醫 師 指 示 |\r\n副 作 用 請 低 釐 師 指 示 |\r\nPERG 1. SNE: 白 色 ， 八 角 形 ，NBR 3 SY\r\n|\r\nWai: 000 論 刁 葉\r\n其 H 幸 RRR HR UR RE m\r\nMoouusa﹍﹁owicnwsowu，auws x",
+  "drugs": []
+}

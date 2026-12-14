@@ -1,0 +1,73 @@
+{
+  "empty_categories": [
+    "A",
+    "D",
+    "F"
+  ],
+  "selected_by_category": {
+    "B": [
+      "photos/F1_03__clear.png",
+      "photos/F2_01__clear.png"
+    ],
+    "C": [
+      "photos/F5_02__clear.png",
+      "photos/F7_06__clear.png"
+    ],
+    "E": [
+      "photos/W7__original.png"
+    ],
+    "G": [
+      "photos/F5_05__clear.png"
+    ]
+  },
+  "cards": [
+    {
+      "file": "B_F1_03__clear.png",
+      "image": "photos/F1_03__clear.png",
+      "categories": [
+        "B"
+      ],
+      "source": "mock_photo"
+    },
+    {
+      "file": "B_F2_01__clear.png",
+      "image": "photos/F2_01__clear.png",
+      "categories": [
+        "B"
+      ],
+      "source": "mock_photo"
+    },
+    {
+      "file": "C_F5_02__clear.png",
+      "image": "photos/F5_02__clear.png",
+      "categories": [
+        "C"
+      ],
+      "source": "mock_photo"
+    },
+    {
+      "file": "C_F7_06__clear.png",
+      "image": "photos/F7_06__clear.png",
+      "categories": [
+        "C"
+      ],
+      "source": "mock_photo"
+    },
+    {
+      "file": "E_W7__original.png",
+      "image": "photos/W7__original.png",
+      "categories": [
+        "E"
+      ],
+      "source": "web_photo"
+    },
+    {
+      "file": "G_F5_05__clear.png",
+      "image": "photos/F5_05__clear.png",
+      "categories": [
+        "G"
+      ],
+      "source": "mock_photo"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F3_09.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:55+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.60123630000453
+  ],
+  "drugs": [
+    {
+      "name": "O Taden F.C. Tablets 5mg( 拿立壯膜衣鋅5毯克 _ 範例藥廣 ) Smg 28粒28K 口",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "after",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image": "photos/F2_04__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:34:00+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.668424999996205,
+    3.149637000002258,
+    2.949301100001321
+  ],
+  "ocr_text_seconds": [
+    3.668424999996205,
+    3.149637000002258,
+    2.949301100001321
+  ],
+  "ocr_text": "去 OOXX 附 設 醫 院 4 助\r\n參 OOiOO 里 O 吳 O 童 r )\r\ne IBS: x9x9 BE: XXX 性 別 ﹔ O 年 齡 ﹕ X 譚 e\r\n參 用 法 / 用 星 ﹕ 給 蓊 天 數 參\r\ne 口 服 霈 要 時 育 用 每 次 1 粑 7 天 【\r\ne RZ: Fig K\r\n參 Solinacin F.C. Tablets 5mg 俯 醫 常 指 示 e\r\n閘 中 化 利 平 順 膛 衣 鉸 5 塔 交\r\n\r\n蓊 耿 外 覬 揄 迫 ﹕ e\r\ne 回 形 黃 色 CCP 307 | | 【\r\n【 特 殉 注 意 事 項 ﹔ ( 副 作 用 ﹚ 效 期 與 貼 存 條 件 ﹕ | e\r\ne 論 俵 照 單 卷 、 藥 師 持 示 育 用 領 藤 後 六 個 月 / 常 溫 肛 存 e\r\n參 — | 參\r\ne AM: LOOK HAAG: ROOM Rew : MOORE 【\r\ne 譚 棋 劉 標 瘍 姚 名 ， 當 面 點 浯 華 品 歐 星 及 程 頡 ﹍ 萊 物 詩 詭 專 綿 ﹕ 23456789 參\r\n\r\nMOCK LABEL-FOR TESTING ONLY / Mat idem . 3 wT",
+  "drugs": []
+}

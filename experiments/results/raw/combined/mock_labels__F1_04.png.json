@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F1_04.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:35+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.977076399998623
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "“亞培”無鬱寧膜衣錠 50 毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服 每日一次 晚上飯前 每次1粒 Oral Once a day before meals (evening) 1 tablet each time",
+      "printed_name_en": "LUVOX 50, film-coated tablets 50mg",
+      "reader_flags": []
+    }
+  ]
+}

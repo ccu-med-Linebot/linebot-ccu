@@ -1,0 +1,27 @@
+{
+  "image": "photos/F2_02__clear.png",
+  "method": "tesseract_tuned",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:40:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.451373500000045
+  ],
+  "drugs": [
+    {
+      "name": "【 RINVOQ Extended-Release Tablets 15 mg RESETS | je E o X",
+      "pills_per_dose": null,
+      "slots": [
+        "morning"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image": "photos/W7__original.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:33:12+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.1918654999972205,
+    5.517966300001717,
+    5.8549015000025975
+  ],
+  "ocr_text_seconds": [
+    6.1918654999972205,
+    5.517966300001717,
+    5.8549015000025975
+  ],
+  "ocr_text": "'′莘二′^ LE TR, i, ， x\r\n_ (ia 2 ′﹜′ …iˉ… | 趕 膩 ‥′‥′‥ ﹏ ‥ `‥﹏`﹏ ﹨˙\r\nI ﹣ 圃 圖 ﹒ 氫 ﹣\r\n¥ 醫 誠 創 松 卻 ﹕ 4\r\nscx SE 猩 朝 量 ﹕ 10﹒ ee\r\n夢 | 口 服 藥 街 外 用 藥 口 i 奇\r\n扭 中 文 名 稱 ﹕ 非 炙 Diclofenac sodig rm; | @\r\nsage, 追 癌 ， 消 炔 止 瘠 aay\r\n﹩ 葉 ， W\r\n藥 廣 ﹕ KER E d oo\r\n… 李 ，\r\n| alls ge\r\n= , eee £4 1» 速 蝕\r\nSIRT «$e CAA B/VRCP ea, :\r\n若 發 生 嚥 瘺 ， VURRG, ES SBRSEK, Be\r\n用 藥 須 知 ﹕ 光 罹 韭 謀 ﹖ ˉ\r\n| ， 田 ， ee coe es ee\r\n副 作 用 ﹕ 烷 (\r\n注 意 事 項 ， 2 0 唐\r\nae: ~~ —e\r\n藥 品 偽 存 ﹕ ge oe de al\r\n有 烷 期 陋 ﹕ iH Area ﹒ 濺\r\nN 。 2a",
+  "drugs": []
+}

@@ -1,0 +1,36 @@
+{
+  "image": "mock_labels/F6_08.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.07081919999473
+  ],
+  "drugs": [
+    {
+      "name": "藕 名 ﹕RANIDINE F.C.TAB. (RANITIDINE) \"S.T.\" 150mg ” 信 東 ” 利 爾 錠 膜 衣 錠 1 5 0 公 絲",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": "before",
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 2 TAB each dose, twice daily before meal",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

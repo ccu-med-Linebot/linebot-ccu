@@ -1,0 +1,21 @@
+{
+  "image": "photos/F2_01__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:33:42+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.810077599999204,
+    2.4205354000005173,
+    2.3493059999964316
+  ],
+  "ocr_text_seconds": [
+    2.810077599999204,
+    2.4205354000005173,
+    2.3493059999964316
+  ],
+  "ocr_text": "e OOXX 附 設 醫 院 【\r\ne@ oz oc oo Oc ry\r\n@) 8%: 1154128118 eat: 520 【\r\ne 痴 歷 亞 ﹔ x9x9 愿 名 ﹒ xXX BI: O # 眩 ﹒ Xe | |@\r\n去 用 泆 / 用 和 RRB 去\r\n加 口 肺 帑 日 兩 天 早 上 、 晚 上 飯 前 每 失 年 股 7 天 側\r\n參 鎮 名 CY\r\ne CYPRO TABLETS 4MG \"F.Y..\" 俯 嘉 箕 指 示 【」\r\n﹒ WET REM 4 wes\r\nSUNN Hat 【\r\n慰 圖 形 白 色 FY T048 【\r\n【 物 殉 注 悅 事 項 ﹕ GER) K 騏 與 胡 存 條 e\r\ne 論 供 煌 嘉 時 、 蔡 師 指 示 服 用 領 蔣 後 六 個 口 / 常 減 賁 存 @\r\n@ s 隨\r\n【 懋 志 關 師 王 O O 嘉 常 回 則 茹 師 ﹕ Soom Rese: MOORE ) | 去\r\ne 請 拭 對 雛 袋 妾 名 。 齒 面 黛 消 葉 品 敷 量 及 程 頭 ﹍ 雛 物 詩 詢 尉 線 45€ 何\r\nMOCK LABEL - FOR TESTING ONLY g m = = |",
+  "drugs": []
+}

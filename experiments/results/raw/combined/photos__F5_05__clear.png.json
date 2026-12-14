@@ -1,0 +1,31 @@
+{
+  "image": "photos/F5_05__clear.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:52:35+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    9.21243069999764
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "痛定膜衣錠30毫克(尼夫平)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "orange",
+      "shape": "round",
+      "instructions": "每次1 顆",
+      "printed_name_en": "Nefopam 30mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

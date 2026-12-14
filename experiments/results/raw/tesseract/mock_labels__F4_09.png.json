@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F4_09.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:25:33+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.25873380000121,
+    6.156735999997181,
+    5.592936000000918
+  ],
+  "ocr_text_seconds": [
+    5.25873380000121,
+    6.156735999997181,
+    5.592936000000918
+  ],
+  "ocr_text": "F4﹍09\r\n姓 名 ﹕ OO ﹍ 性 別 ﹕ O﹍ 調 割 日 期 ﹕ 115/12/11 調 割 人 員 ﹕ MOO\r\n用 # 明 細 ˍ 用 # ˍ fee [er\r\n用 華 昭 ﹣ 耳 鼻 喉 科 診 所\r\n1﹒GLUSAFE TABLETS 2MG 綠 ﹕ 每 日 三 筱 飯 後\r\n(GLIMEPIRIDE) ue\r\n先\r\nae eee 內 白 包 口 一 日 4 灰 ‧ 需 間 隔 4﹣6 小 時\r\nGonos mee en\r\n副 作 用 ﹒ 請 依 醫 師 指 示 AR 口 每 天 3 次 ‧ 每 6 ~ 8 小 時\r\n警 語 ﹒ 無 特 別 指 示 …二霎 口 一 日 2 灰 ， 早 晚 間 隔 12 小 時\r\n2﹒PROSCAR (FINASTERIDE) 5MG | 藍 ﹕ 每 日 三 餐 飯 後 口 一 印 失\r\nTABLET 口 藥 水 ﹍ 每 日 ® BR cc\r\n適 應 症 ﹒ 依 醫 師 指 示 口 迴 蒸 藥 水 Sx cc\r\n紅 包\r\nved\r\n= s 八 g d 二 霈 要 時 使 用 ﹔ 體 溫 38﹒5”C 以 上\r\n副 作 用 ﹕ 請 依 醫 師 指 示 ( 刊 遜 38*C 以 上 ﹚\r\n警 語 ﹒ 無 特 別 指 示\r\n口 迴 煽 栓 創\r\n3.U-CAL TABLETS 500MG 萌 ﹒ 早 、 午 、 晚 、 睽 前 外 口 山 單 移 閣\r\n(CALCIUM CARBONATE) 飯 前 用 口 oa\r\n止 吐 栓 創\r\n遨 應 症 ﹒ 佑 閻 師 指 示 藏 口 外 用 藥 騮 每 日 2 ~ 3 灰\r\n箕 。 白 a 吳\r\n副 作 用 ﹒ 請 依 醫 師 指 示 口 鼻 噴 創 ﹍ 每 日 ﹍ 失\r\n警 語 ﹒ 無 特 別 指 示\r\n年 月 日 A\r\n4.Evoxac (cevimeline HCl) A: 一 天 一 灰 飯 前 鷗‧‧ 地 坊 ﹒ OO 區 OO 街 OO 號\r\nCapsules 30mg ‧ 國 ia ”\r\n電 話 : (00) OO0OO-O000\r\n適 應 症 ﹒ 依 醫 師 指 示\r\n副 作 用 ﹒ 請 依 醫 師 指 示\r\n警 語 ﹒ 無 特 別 指 示\r\n5﹒Risdone Tablets 2mg 橘 ‥ 每 日 三 筱 飯 前\r\n(Risperidone﹚\r\n適 應 症 ﹒ 依 醫 師 指 示\r\n副 作 用 ﹒ 請 依 醫 師 指 示\r\n警 語 ﹒ 無 特 別 指 示\r\n共 計 5 項\r\n1﹒ 注 意 打 v 藥 物 會 嘻 睡 ， 病 中 請 依 指 示 多 休 息\r\n2﹒ 地 址 ﹕ OO 區 OO 街 OO 號 ﹍ 電 話 ﹕ 00﹣oOooooo\r\n3﹒ 其 他 藥 物 資 訊 請 參 考 衛 生 福 利 部 食 品 藥 物 管 理 罫 藥 物 品 項 查 詢 網 站\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

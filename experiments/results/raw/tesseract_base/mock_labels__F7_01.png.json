@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F7_01.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-13T23:55:21+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.324234899999283
+  ],
+  "drugs": [
+    {
+      "name": "﹕ Amaryl M Film-coated Tablets 2/500mg",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

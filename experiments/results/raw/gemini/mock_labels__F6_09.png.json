@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F6_09.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:23:13+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.2684325000009267
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 167,
+    "thoughts_token_count": null,
+    "total_token_count": 1730
+  },
+  "drugs": [
+    {
+      "name": "CAROZA 20 (Rosuvastatin Tablets 20 mg) 可諾拉膜衣錠20毫克",
+      "pills_per_dose": 2,
+      "slots": null,
+      "meal": null,
+      "color": "pink",
+      "shape": "round",
+      "instructions": "用法:一天一次\n每次 2顆 共14顆 天數:7\nAdministration: 2 TAB each dose, once daily",
+      "printed_name_en": "CAROZA 20 (Rosuvastatin Tablets 20 mg)",
+      "reader_flags": []
+    }
+  ]
+}

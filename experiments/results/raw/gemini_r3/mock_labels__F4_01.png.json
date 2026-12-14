@@ -1,0 +1,89 @@
+{
+  "image": "mock_labels/F4_01.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:46:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.680494100000942
+  ],
+  "usage": {
+    "prompt_token_count": 1546,
+    "candidates_token_count": 693,
+    "thoughts_token_count": null,
+    "total_token_count": 2239
+  },
+  "drugs": [
+    {
+      "name": "TOPIMO TABLETS 2MG \"S.C.\" (PIMOZIDE)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "green",
+      "shape": null,
+      "instructions": "綠：早、睡前",
+      "printed_name_en": "TOPIMO TABLETS 2MG \"S.C.\" (PIMOZIDE)",
+      "reader_flags": []
+    },
+    {
+      "name": "EUMI TABLETS 100MG \"H.S.\" (TRIMETHOPRIM)",
+      "pills_per_dose": 2,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "orange",
+      "shape": null,
+      "instructions": "橘：早、午、晚 飯後",
+      "printed_name_en": "EUMI TABLETS 100MG \"H.S.\" (TRIMETHOPRIM)",
+      "reader_flags": []
+    },
+    {
+      "name": "Mirzapine F.C. Tablets 30mg(Mirtazapine)",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "before",
+      "color": "red",
+      "shape": null,
+      "instructions": "紅：一天兩次飯前",
+      "printed_name_en": "Mirzapine F.C. Tablets 30mg(Mirtazapine)",
+      "reader_flags": [
+        "slots"
+      ]
+    },
+    {
+      "name": "MELICAM TABLETS 15MG (MELOXICAM)",
+      "pills_per_dose": 1,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "yellow",
+      "shape": null,
+      "instructions": "黃：睡前",
+      "printed_name_en": "MELICAM TABLETS 15MG (MELOXICAM)",
+      "reader_flags": []
+    },
+    {
+      "name": "LITON TABLETS (ACETAMINOPHEN) \"TAI YU\" 300mg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": "pink",
+      "shape": null,
+      "instructions": "粉紅：早、晚",
+      "printed_name_en": "LITON TABLETS (ACETAMINOPHEN) \"TAI YU\" 300mg",
+      "reader_flags": []
+    }
+  ]
+}

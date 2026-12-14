@@ -1,0 +1,28 @@
+{
+  "image": "photos/F2_01__clear.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.420954299996083
+  ],
+  "drugs": [
+    {
+      "name": "e CYPRO TABLETS 4MG \"F.Y..\" 俯 嘉 箕 指 示 【」",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "image": "mock_labels/F5_04.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:21:19+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.0134182999972836
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 139,
+    "thoughts_token_count": null,
+    "total_token_count": 1680
+  },
+  "drugs": [
+    {
+      "name": "R律靜膠囊10公絲(歐拉)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "capsule",
+      "instructions": "每次 1 顆",
+      "printed_name_en": "Oxazolam 10mg/CAP",
+      "reader_flags": []
+    }
+  ]
+}

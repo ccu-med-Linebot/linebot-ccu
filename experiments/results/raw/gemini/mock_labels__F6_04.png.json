@@ -1,0 +1,33 @@
+{
+  "image": "mock_labels/F6_04.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:22:38+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.963341999995464
+  ],
+  "usage": {
+    "prompt_token_count": 1563,
+    "candidates_token_count": 169,
+    "thoughts_token_count": null,
+    "total_token_count": 1732
+  },
+  "drugs": [
+    {
+      "name": "VOLV TABLETS 500MG (METFORMIN) 豪樂錠５００毫克（二甲二脈）",
+      "pills_per_dose": 2,
+      "slots": [
+        "noon"
+      ],
+      "meal": null,
+      "color": "white",
+      "shape": "rectangle",
+      "instructions": "每天一次；中午每次 2顆共14顆天數：7Administration: 2 TAB each dose, once daily",
+      "printed_name_en": "VOLV TABLETS 500MG (METFORMIN)",
+      "reader_flags": []
+    }
+  ]
+}

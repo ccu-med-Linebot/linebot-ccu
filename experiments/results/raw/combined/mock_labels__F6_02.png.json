@@ -1,0 +1,26 @@
+{
+  "image": "mock_labels/F6_02.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:10+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.3437555999917095
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Etumine Tablets 40mg (Clotiapine) 意妥明錠",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": "none",
+      "color": "white",
+      "shape": "round",
+      "instructions": "需要時服用 每次 1顆",
+      "printed_name_en": "Etumine Tablets 40mg",
+      "reader_flags": []
+    }
+  ]
+}

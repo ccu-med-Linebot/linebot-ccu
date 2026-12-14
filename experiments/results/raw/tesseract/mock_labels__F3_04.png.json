@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F3_04.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:22:15+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.207107199996244,
+    3.3355555000016466,
+    3.716425700004038
+  ],
+  "ocr_text_seconds": [
+    4.207107199996244,
+    3.3355555000016466,
+    3.716425700004038
+  ],
+  "ocr_text": "F3﹍04\r\no 平 安 醫 ﹣ 院 o\r\n@ 話 ﹒ ( ﹚\r\nC ﹣ 地 址 ﹕ OO 市 OO 踞 OO 號 掛 號 預 約 專 線 ﹕ ( ﹚ 口\r\n用 藥 誘 詢 專 線 ﹕ ( ﹚\r\nOQ ﹣ 調 劑 日 期 115/12/11 領 藥 庈 號 ﹕ 藥 袋 數 ﹕ @\r\nDispense Date\r\nj Sit 1 醫 : 江 別 ﹕\r\nO ea ar N O\r\n1 =OO 性 別 ﹕ 0 : OO\r\nO ﹍ 煌 sent ne O\r\nO 藥 品 名 稱 / 含 量 單 位 數 量 天 份 O\r\nBrand Name/Contains Unit Quantity Day\r\n口 Zonegran Film-coated Tablets 100 mg( 佐 能 安 膜 衣 錢 100 100mg 28 粹 28 天 口\r\n毫 克 範 例 藥 廠 ﹚\r\n口 口\r\nOQ. | 用 浩 舉 用 罠 口 服 每 日 兩 欣 早 午 飯 前 服 用 每 欠 半 粒 O\r\nO | Exit 依 醫 師 指 示 口\r\nO | 主 要 副 作 用 請 依 醫 師 指 示 O\r\nMajor Side Effects\r\nO 晁 他 用 藥 指 示 整 粒 服 用 。 係 存 於 涼 處 (\r\n口 口\r\n注 意 事 項\r\n口 1﹒ 請 核 對 姓 名 ， 保 留 藥 袋 至 藥 品 用 室 。 O\r\n2. 請 當 面 點 淄 藥 品 種 類 及 數 星 。\r\n3. 藥 品 請 存 放 陰 涼 處 。\r\n口 4. 請 依 照 醫 師 指 示 用 藥 ， 切 勿 過 昧 口\r\n5﹒ 請 放 置 於 兒 童 不 易 取 得 之 處 。\r\n口 an 口\r\n覆 核 藥 師 調 劑 藥 師 OO O 藥 師\r\nRecheck Pharmacist\r\nO 洒 其 他 藥 物 資 訊 請 參 考 衛 生 福 利 部 食 品 藥 物 管 理 諏 藥 物 品 項 查 詢 網 站 (〕\r\n網 址 ﹕ Oooooooo\r\nO MOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方 (〕",
+  "drugs": []
+}

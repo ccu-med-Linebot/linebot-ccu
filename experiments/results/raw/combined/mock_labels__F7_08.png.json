@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F7_08.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:52:06+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.8259969999999157
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "Ansumycin Tablets 250mg \"Yung Shin\"",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "bedtime"
+      ],
+      "meal": "after",
+      "color": "white",
+      "shape": "oval",
+      "instructions": "每天早、睡前各一次 飯後 每次 半 粒",
+      "printed_name_en": "Ansumycin Tablets 250mg \"Yung Shin\"",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

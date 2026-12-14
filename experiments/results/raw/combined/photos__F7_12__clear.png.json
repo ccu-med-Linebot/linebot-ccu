@@ -1,0 +1,28 @@
+{
+  "image": "photos/F7_12__clear.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:52:58+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    6.865419899993867
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "津普速 口溶錠5毫克",
+      "pills_per_dose": 2,
+      "slots": [
+        "evening"
+      ],
+      "meal": "before",
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "每天晚上一次 飯前 每次 2 粒",
+      "printed_name_en": "ZYPREXA ZYDIS 5MG ORODISPERSIBLE TABLETS",
+      "reader_flags": []
+    }
+  ]
+}

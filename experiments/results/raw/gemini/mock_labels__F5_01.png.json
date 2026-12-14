@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F5_01.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:33:47+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.045144399999117
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 125,
+    "thoughts_token_count": null,
+    "total_token_count": 1666
+  },
+  "drugs": [
+    {
+      "name": "易寧優錠2毫克（哈羅嗶利杜）",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "pink",
+      "shape": "round",
+      "instructions": "一天一次, 每次 1 顆",
+      "printed_name_en": "Haloperidol 2mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "image": "mock_labels/F3_01.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-13T23:55:21+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    8.032833099998243
+  ],
+  "drugs": [
+    {
+      "name": "/ 含 量 單 位 數 量 天 份 O",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

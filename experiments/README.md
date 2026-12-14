@@ -39,8 +39,8 @@ experiments/
 │   └── fresh_labels/          84 fresh labels for generalisation check (not in Git: regenerable from --seed 2027)
 ├── results/                   summary CSVs, RESULTS.md, environment.json, figures/
 │   ├── figures/               7 overview PNG charts
-│   ├── figures/samples/       sample comparison cards (not in Git: contain phone photos)
-│   └── raw/                   per-image cached JSON outputs (not in Git: raw caches)
+│   ├── figures/samples/       6 sample comparison cards (photo + answer table per method)
+│   └── raw/                   per-image JSON outputs per method (answers, OCR text, tokens, timing)
 └── archive/
     ├── ANNOTATION_GUIDE.md    archived photo protocol (superseded)
     └── prototypes/            early format prototypes + ignored samples/ folder

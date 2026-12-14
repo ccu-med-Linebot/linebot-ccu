@@ -1,0 +1,33 @@
+{
+  "image": "photos/F6_05__clear.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:26:09+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.0310103000010713
+  ],
+  "usage": {
+    "prompt_token_count": 1541,
+    "candidates_token_count": 147,
+    "thoughts_token_count": null,
+    "total_token_count": 1688
+  },
+  "drugs": [
+    {
+      "name": "Dolton E.S.C. Tablets 5mg(Bisacodyl) 樂通腸溶糖衣錠5毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "orange",
+      "shape": "round",
+      "instructions": "每次 1顆",
+      "printed_name_en": "Dolton E.S.C. Tablets 5mg",
+      "reader_flags": []
+    }
+  ]
+}

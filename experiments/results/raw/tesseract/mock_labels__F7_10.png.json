@@ -1,0 +1,21 @@
+{
+  "image": "mock_labels/F7_10.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:32:33+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    4.239095999997517,
+    3.7665105999985826,
+    3.9101370999997016
+  ],
+  "ocr_text_seconds": [
+    4.239095999997517,
+    3.7665105999985826,
+    3.9101370999997016
+  ],
+  "ocr_text": "F7_10\r\n\r\nC) Se BR te 2S PA 00-0000000 轉 0000\r\n\r\n看 診 日 期 115 / 12 / 11\r\n妹 名 ﹕ FOO PEAY = 0 He: OO\r\nRA Bt: OOO 調 劑 藥 師 OOO\r\nRR: 7 發 劑 量 ﹕ 10 粒 蓁 袋 數 ﹔ 1/1 袋\r\n口 服 藥 阿 外 用 藥 口 注 射 藥 口\r\n中 文 名 稱 ﹕ 柏 那 膝 衣 錠 10 毫 克\r\n適 應 症 ﹔ ﹣ 依 醫 師 指 示\r\n藥 廠 ﹕ 範 例 藥 廠 股 份 有 限 公 司\r\n0 圍圉囝圉閆圉\r\n\r\n需 要 時 服 用 FER 1 粹\r\n外 觀 形 狀 ﹔ 白 色 / 圓 形\r\n用 藥 須 知 ‥ 若 發 生 皮 疹 、 呼 吸 困 難 等 堝 敏 症 狀 ， 應 立 即 停\r\n\r\n藦 並 就 醫 。\r\n副 作 用 ﹕ ﹣ 副 作 用 因 人 而 異 ， 如 有 不 嫡 請 洽 醫 師 或 蓁 師 。\r\n注 意 事 項 ﹕\r\n謾 ﹣ 語 ﹕\r\n藥 品 儲 存 ﹕ 室 溫 乾 燥 陰 暗 處\r\n有 效 期 限 ﹕ 未 標 示 者 為 二 個 月\r\nMOCK LABEL﹣ FOR TESTING ONLY / 測 試 用 範 例 ， 非 真 實 處 方",
+  "drugs": []
+}

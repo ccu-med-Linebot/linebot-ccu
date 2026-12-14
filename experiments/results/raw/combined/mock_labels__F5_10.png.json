@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F5_10.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:51:02+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.418718799999624
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "信東 脂樂潔錠10毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon"
+      ],
+      "meal": "after",
+      "color": "pink",
+      "shape": "round",
+      "instructions": "口服飯後 每日兩次(早、午各一次)，每次 1 顆",
+      "printed_name_en": "PRATIN TABLETS 10MG (PRAVASTATIN SODIUM)/TAB",
+      "reader_flags": []
+    }
+  ]
+}

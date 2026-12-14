@@ -1,0 +1,36 @@
+{
+  "image": "photos/F2_01__clear.png",
+  "method": "gemini_r2",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:38:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.5678469000049517
+  ],
+  "usage": {
+    "prompt_token_count": 1527,
+    "candidates_token_count": 160,
+    "thoughts_token_count": null,
+    "total_token_count": 1687
+  },
+  "drugs": [
+    {
+      "name": "CYPRO TABLETS 4MG \"F.Y.\"",
+      "pills_per_dose": null,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "white",
+      "shape": "round",
+      "instructions": "口服 每日兩次 早上、晚上飯前 每次半粒",
+      "printed_name_en": "CYPRO TABLETS 4MG \"F.Y.\"",
+      "reader_flags": [
+        "pills_per_dose"
+      ]
+    }
+  ]
+}

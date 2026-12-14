@@ -1,0 +1,21 @@
+{
+  "image": "photos/F4_01__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:34:22+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    5.7655429000005824,
+    5.295153400002164,
+    4.981646299995191
+  ],
+  "ocr_text_seconds": [
+    5.7655429000005824,
+    5.295153400002164,
+    4.981646299995191
+  ],
+  "ocr_text": "鍾 需 王 O O 性 別 ﹔ O 國 閣 日 朋 ﹕ 115/12/11 論 閻 人 唐 HOO\r\n臚置囍閥囤 耳 鼻 喉 科 診 所\r\nLTOPIMO TABLETS 2MG \"S.C.\" 7\r\n(PIMOZIDE) A 、\r\nBET: REM ago 34x » FRR -6/)\\ 55\r\nUC = eee\r\nBEAR: INES AR 口 gxaw﹒gg﹣misg\r\n| fa am sez\r\n2.EUMI TABLETS 100MG \"H.S.” 口 ﹣B13 ﹣\r\n(TRIMETHOPRIM) Dak SA ®- BR cc\r\nSSE: RENE 0 Be th?\r\nomen |\r\nBIER : AREA (Mgigch\r\n4: REDE\r\nDeine\r\n3.Mirzapine F.C. Tablets #1: Amz 7 外 Deen\r\n30mg(Mirtazapine) 用 口 n ﹛﹚‥\r\nMRE: ARO 藥 口 # M# #Ba﹣33\r\n井 8﹕MiRTAzApME 3 口 z\r\n單 f 用 ﹕ 諳 RN 華 口 gm# # x\r\nES: MARA 2 p\r\n年 B 8 日\r\n4MEUCAM TABLETS 15MG 3 E g s\r\nn O 日 3 蜀\r\n(MELOXICAMD) oe | | ea\r\n®& : (00) 0000-0000\r\nRE: RESET\r\nBIEL: AERA\r\n5.LITON TABLETS\r\n(ACETAMINOPHEN) “TAI YU\"\r\n300mg\r\n=\r\nBA: RAHA oe S8\r\nS\r\nHSE hig 8\r\nLAR V RMSE 默 踞 扭 # 多 #【 ore\r\n2.thiit : OOROOMOOKM WIE: 00-000000 rs\r\ni B a Bt GAMA AREER MRA eels “\r\noN\r\nMOCK LABEL ~ FOR TESTING ONLY / #CAAGR GE - 拉 eee\r\nne\r\neae\r\n|\r\nm n﹒，﹒ 2 =\r\nCAR a\r\nee, 3\r\n翼 R 1 (\r\n16 0 2\r\nERS 、 W\r\nW 7",
+  "drugs": []
+}

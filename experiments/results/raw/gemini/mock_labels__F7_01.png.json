@@ -1,0 +1,34 @@
+{
+  "image": "mock_labels/F7_01.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:34:02+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.9617483000038192
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 146,
+    "thoughts_token_count": null,
+    "total_token_count": 1699
+  },
+  "drugs": [
+    {
+      "name": "Amaryl M Film-coated Tablets 2/500mg",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "evening"
+      ],
+      "meal": "none",
+      "color": "white",
+      "shape": "oval",
+      "instructions": "早上 晚餐 每次 1 粒",
+      "printed_name_en": "Amaryl M Film-coated Tablets 2/500mg",
+      "reader_flags": []
+    }
+  ]
+}

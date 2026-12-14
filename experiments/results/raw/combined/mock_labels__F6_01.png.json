@@ -1,0 +1,29 @@
+{
+  "image": "mock_labels/F6_01.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T23:38:56+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.278437200002372
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "完疲痠痛膠囊20毫克（匹洛卡）",
+      "pills_per_dose": 1,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": "red",
+      "shape": "capsule",
+      "instructions": "每天兩次；晚上、睡前 每次 1顆 共14顆",
+      "printed_name_en": "TORICAM CAPSULES 20MG (PIROXICAM)",
+      "reader_flags": []
+    }
+  ]
+}

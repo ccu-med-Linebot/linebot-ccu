@@ -1,0 +1,25 @@
+{
+  "image": "photos/F6_05__clear.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:59+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.8971411999955308
+  ],
+  "drugs": [
+    {
+      "name": "‥Dollon E.S.C. Tablets Smg(Bisacodyl) 標 通 腸 涪 糖 衣 銖 5 基 光",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

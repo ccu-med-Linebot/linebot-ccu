@@ -1,0 +1,31 @@
+{
+  "image": "photos/F5_02__clear.png",
+  "method": "gemini_r3",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:47:47+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.775688399997307
+  ],
+  "usage": {
+    "prompt_token_count": 1525,
+    "candidates_token_count": 128,
+    "thoughts_token_count": null,
+    "total_token_count": 1653
+  },
+  "drugs": [
+    {
+      "name": "Linezolid 600mg/TAB",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "white",
+      "shape": "oval",
+      "instructions": "需要時服用，每次 1 顆",
+      "printed_name_en": "Linetero (Linezolid Tablets 600mg)/TAB",
+      "reader_flags": []
+    }
+  ]
+}

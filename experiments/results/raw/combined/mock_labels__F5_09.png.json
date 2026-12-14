@@ -1,0 +1,30 @@
+{
+  "image": "mock_labels/F5_09.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:50:57+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    7.672314199997345
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "骨敏捷(R)錠15毫克(希臘廠)",
+      "pills_per_dose": 1,
+      "slots": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "meal": "before",
+      "color": "yellow",
+      "shape": "round",
+      "instructions": "每日三餐飯前，每次1顆",
+      "printed_name_en": "Mobic (R) Tablets 15mg/TAB",
+      "reader_flags": []
+    }
+  ]
+}

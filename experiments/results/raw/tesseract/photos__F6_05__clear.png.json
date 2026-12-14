@@ -1,0 +1,21 @@
+{
+  "image": "photos/F6_05__clear.png",
+  "method": "tesseract",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-14T00:35:06+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.7426448000042,
+    4.43598089999432,
+    3.8967955999978585
+  ],
+  "ocr_text_seconds": [
+    3.7426448000042,
+    4.43598089999432,
+    3.8967955999978585
+  ],
+  "ocr_text": "masmb Ae . ﹣\r\neee 臨 丼 教 耕 苑 醫 院\r\nW Cardinal Tien Hospital\r\nGeht : OOMOOMOORO OR BORER = (OO\r\nATA UML: (\r\n# [ ， MRE? M﹣0365(0﹚ Tn\r\ntee, tl: O O O 歲 調 翔 日 期 ﹕ 115/12/1\r\n藥 名 ‥Dollon E.S.C. Tablets Smg(Bisacodyl) 標 通 腸 涪 糖 衣 銖 5 基 光\r\n學 名 ﹕ 男 SACDDHL\r\n瑩 徑 ‥ 口 服 By Mouth\r\n用 法 ﹕ 每 天 一 次 ﹔ MAT\r\n每 次 ! 賢 共 / 顒 夫 數 ﹕7\r\nAdministration: 1 TAB each dose, once daily ine\r\nR\r\n嫣 應 桐 ﹕ 依 醫 師 指 # S\r\n副 作 用 ﹕ 請 依 醫 師 指 示 ae\r\n注 意 事 項 ‥] ﹒ 外 觀 ﹔ HE EZ Res\r\nˍ\r\n3 住 對 離 師 ﹕ 000 |\r\nK WOR: 1D er ‵\r\nMOCK LABEL -FORTESTING ONLY / JG FAI\r\nts ae i, So ﹣\r\n闌 鍾 鏡\r\ng (",
+  "drugs": []
+}

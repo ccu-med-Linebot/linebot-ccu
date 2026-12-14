@@ -1,0 +1,39 @@
+{
+  "image": "mock_labels/F6_01.png",
+  "method": "tesseract_base",
+  "model": "tesseract v5.4.0.20240606",
+  "started_at": "2026-12-13T23:55:21+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    3.1802364999966812
+  ],
+  "drugs": [
+    {
+      "name": "藕 名 ﹕ TORICAM CAPSULES 20MG (PIROXICAM) 完 疲 痠 痛 膠 囊 20 毫 克 ( 同 洛 卡 ﹚",
+      "pills_per_dose": null,
+      "slots": [
+        "evening",
+        "bedtime"
+      ],
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    },
+    {
+      "name": "Administration: 1 CAP each dose, twice daily",
+      "pills_per_dose": null,
+      "slots": null,
+      "meal": null,
+      "color": null,
+      "shape": null,
+      "instructions": null,
+      "printed_name_en": null,
+      "reader_flags": []
+    }
+  ]
+}

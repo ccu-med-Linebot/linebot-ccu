@@ -1,0 +1,31 @@
+{
+  "image": "mock_labels/F7_10.png",
+  "method": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:24:40+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    2.437320199998794
+  ],
+  "usage": {
+    "prompt_token_count": 1553,
+    "candidates_token_count": 124,
+    "thoughts_token_count": null,
+    "total_token_count": 1677
+  },
+  "drugs": [
+    {
+      "name": "柏那膜衣錠10毫克",
+      "pills_per_dose": 1,
+      "slots": null,
+      "meal": null,
+      "color": "white",
+      "shape": "round",
+      "instructions": "需要時服用 每次 1 粒",
+      "printed_name_en": "VENA F.C. TABLETS 10mg",
+      "reader_flags": []
+    }
+  ]
+}

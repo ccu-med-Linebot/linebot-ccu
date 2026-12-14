@@ -1,0 +1,28 @@
+{
+  "image": "mock_labels/F1_08.png",
+  "method": "combined",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-14T01:48:40+08:00",
+  "ok": true,
+  "error_type": null,
+  "error_message": null,
+  "seconds": [
+    1.829201300002751
+  ],
+  "path": "fill_gaps",
+  "drugs": [
+    {
+      "name": "\"信東\"摩斯羅膜衣錠400毫克",
+      "pills_per_dose": 1,
+      "slots": [
+        "noon"
+      ],
+      "meal": "none",
+      "color": "orange",
+      "shape": "oval",
+      "instructions": "口服\n每日一次 中午\nOral\nOnce a day (noon)\n1 tablet each time",
+      "printed_name_en": "Mosflow Film Coated Tablets 400mg",
+      "reader_flags": []
+    }
+  ]
+}
