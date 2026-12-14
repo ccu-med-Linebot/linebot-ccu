@@ -3,7 +3,7 @@ rules and one set of ground-truth rules (PLAN.md: only what is printed; lenient 
 slots; fractions -> blank pills). Layouts and institution names copy public sample bags; people,
 addresses and phone numbers are masked; every label carries a red MOCK footer.
 
-Usage: python proto_formats.py <tfda_lookup.json> <out_dir>
+Usage: python src/generate_labels.py [--seed N] [--out-dir DIR] [--exclude-gt CSV]
 """
 import json
 import math
@@ -934,7 +934,7 @@ def resolve_exp_path(p_str: str, exp_dir: Path) -> Path:
 
 
 def main():
-    exp_dir = Path(__file__).resolve().parent
+    exp_dir = Path(__file__).resolve().parents[1]
     root_dir = exp_dir.parent
     cfg = json.loads((exp_dir / "config.json").read_text(encoding="utf-8"))
 

@@ -1,76 +1,91 @@
-# Experiments: Gemini vs Tesseract for reading medicine bags
+# Experiments: Gemini vs Tesseract for reading medicine-bag labels
 
-This folder evaluates the two photo readers in `Sam_Function1_LINE_Bot`:
+## 1. What this is
 
-| Method | What runs |
+This folder evaluates three medicine-bag reading configurations in `Sam_Function1_LINE_Bot` (left unmodified at commit `042ad20`) across **98 test images (140 drugs)**:
+
+- **Gemini**: Gemini vision-language model (`f1_prepare.vlm`) reading the image directly.
+- **Tesseract (tuned)**: Tesseract raw OCR text + layout-free rule extractor tuned on the digital test labels (3 rounds).
+- **Combined**: What the app does in production — Gemini first, then Tesseract gap-filling or full fallback.
+
+**Headline result:** On 84 digital mock labels reproducing 7 real Taiwanese bag layouts (122 drugs), **Gemini** achieved **82.8 %** [75.1–88.5] drugs fully correct vs **13.1 %** [8.2–20.2] for **Tesseract (tuned)** (+69.7 percentage points [58.8–79.1], exact McNemar p < 0.001; tuned rules dropped to 9.3 % on 84 fresh labels). Combined matched Gemini on every image (82.8 %). See [EXPERIMENT.md](EXPERIMENT.md) for the full write-up and slide numbers.
+
+## 2. Which document to read
+
+| Document | Purpose |
 |---|---|
-| `gemini` | Gemini vision-language model (`f1_prepare.vlm`) |
-| `tesseract` | Tesseract OCR + the app's rule parser (`f1_prepare.ocr_fallback`) |
-| `combined` | What the app really does: Gemini first, Tesseract to fill gaps or as a fallback |
+| [README.md](README.md) | Start here: folder map, run order, glossary, setup |
+| [EXPERIMENT.md](EXPERIMENT.md) | Presentation document: method, setup, results, and limitations for slides |
+| [docs/STUDY_DESIGN.md](docs/STUDY_DESIGN.md) | Pre-registered experimental design, hypotheses, sample size, and statistical plan |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Numbered log of every design decision and post-freeze deviation (#1–#33) |
+| [docs/GROUND_TRUTH_RULES.md](docs/GROUND_TRUTH_RULES.md) | Rules for what counts as printed ground truth |
+| [results/RESULTS.md](results/RESULTS.md) | Complete auto-generated Markdown tables and links to figures |
 
-All three are run on the same labelled test images. The results are the Accuracy, Time and Sample Results for the Computer Vision course report.
-
-Nothing in `Sam_Function1_LINE_Bot/` is changed. The scripts import its code as it is.
-
-## What each reader returns
-
-One list of drugs per image. Each drug has:
-- `name`: which pill;
-- `pills_per_dose`, `slots` (morning / noon / evening / bedtime) and `meal` (before / after / none): its schedule;
-- `color`, `shape`, `instructions`, `reader_flags`: extra information, not graded.
-
-A value that is not printed on the bag must come back as `null`.
-
-## Test data
-
-**Mock labels.** 84 synthetic labels: 7 formats × 12, IDs `F1_01` … `F7_12`. Each format copies the layout of a public sample medicine bag:
-
-| Format | Layout of | Drugs per label |
-|---|---|---|
-| F1 | Taipei Veterans General Hospital | 1 |
-| F2 | TFDA education example | 1 |
-| F3 | Hospital continuous form (平安醫院 example) | 1 |
-| F4 | ENT clinic table | 3–5 |
-| F5 | Ton-Yen General Hospital (pictogram row) | 1 |
-| F6 | Cardinal Tien Hospital | 1 |
-| F7 | Clinic checkbox bag (pictogram row) | 1 |
-
-- **Drug names** come from the TFDA lookup in `Sam_Function1_LINE_Bot/f1_prepare/data/tfda_lookup.json`.
-- **All patient, dose and contact data are synthetic.** People, addresses and phone numbers are masked (ＯＯ).
-- **Every label carries a red `MOCK LABEL – FOR TESTING ONLY` footer.**
-- **Same seed, same files.** The labels are fully reproducible from the seed in `config.json`.
-
-**Real samples.** W1–W7 are public sample bags plus one real photo. Their answers are in `data/web_candidates/web_ground_truth.csv`.
-
-**Ground truth: only what is printed counts.**
-- A field that is not printed stays blank (the reader should return `null`).
-- "每日三次" with no times gives blank slots.
-- Meal-anchored phrases count as times (每日三餐 → morning, noon, evening).
-- Fractions (半粒, 0.5) give blank `pills_per_dose`.
-- A ticked pictogram box counts as printed; an unticked one never does.
-
-**Photo file names** carry the image ID and the condition: `<id>__<condition>.jpg`, e.g. `F3_07__tilted.jpg`. The conditions are `clear`, `tilted`, `low_light`, `glare`, `creased`, `blurry`, plus `digital` for the generated PNGs and `original` for a real photo used as it is.
-
-## Folder layout
+## 3. Folder map
 
 ```
 experiments/
-├── config.json                 settings: Gemini model, seed, thresholds
-├── common.py                   shared paths, .env loading, Wilson interval
-├── generate_labels.py          makes the mock labels, print PDF and answers
-├── build_ground_truth.py       combines all images into data/ground_truth.csv
-├── check_ground_truth.py       validates ground_truth.csv (exits 1 on any problem)
-├── prototypes/proto_formats.py the label designs (generate_labels.py copies them)
-└── data/
-    ├── ground_truth.csv        one row per drug per image
-    ├── web_candidates/web_ground_truth.csv
-    ├── mock_labels/            generated PNGs, print_A4.pdf, CSVs   (not in Git)
-    └── photos/                 test photos                          (not in Git)
+├── README.md                  start here: what, folder map, run order, glossary
+├── EXPERIMENT.md              presentation document (method, setup, results)
+├── config.json                settings: Gemini model, seed, matching & time thresholds
+├── docs/                      STUDY_DESIGN.md, DECISIONS.md, GROUND_TRUTH_RULES.md
+├── src/                       all 13 Python scripts (run from experiments/)
+├── tests/                     unit tests (pytest)
+├── data/
+│   ├── ground_truth.csv       combined test set answer key (98 images, 140 rows)
+│   ├── mock_labels/           84 digital PNGs, print_A4.pdf, print_batch01.csv, mock_ground_truth.csv, groups.csv
+│   ├── web_candidates/        SOURCES.md & web_ground_truth.csv (sample PDFs/images ignored: no redistribution license)
+│   ├── photos/                test phone photos + W7 (not in Git: privacy / size)
+│   └── fresh_labels/          84 fresh labels for generalisation check (not in Git: regenerable from --seed 2027)
+├── results/                   summary CSVs, RESULTS.md, environment.json, figures/
+│   ├── figures/               7 overview PNG charts
+│   ├── figures/samples/       sample comparison cards (not in Git: contain phone photos)
+│   └── raw/                   per-image cached JSON outputs (not in Git: raw caches)
+└── archive/
+    ├── ANNOTATION_GUIDE.md    archived photo protocol (superseded)
+    └── prototypes/            early format prototypes + ignored samples/ folder
 ```
 
-Images, PDFs and raw results are kept out of Git (see `.gitignore`). The mock labels show real institution names and can be regenerated at any time.
+## 4. Run order
 
-## Setup (Windows, PowerShell)
+Run these commands **from inside `experiments/`** using `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\<name>.py`:
+
+| Command | Reads | Writes | Calls Gemini? |
+|---|---|---|---|
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\generate_labels.py` | `config.json`, `tfda_lookup.json` | `data/mock_labels/*` (84 PNGs, PDF, CSVs) | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\build_ground_truth.py` | `data/mock_labels/`, `data/photos/`, `data/web_candidates/` | `data/ground_truth.csv` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\check_ground_truth.py` | `data/ground_truth.csv`, `data/` images | *(validates; prints `OK: ...`)* | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini` | `data/ground_truth.csv`, images | `results/raw/gemini/*.json`, `results/environment.json` | **Yes** |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods tesseract` | `data/ground_truth.csv`, images | `results/raw/tesseract/*.json` (raw OCR text only) | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r2` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r2/*.json` | **Yes** |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r3` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r3/*.json` | **Yes** |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_baseline.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_base/*.json` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_tuned.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_tuned/*.json` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_combined.py` | `results/raw/gemini/*.json`, images | `results/raw/combined/*.json` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\score.py` | `data/ground_truth.csv`, `results/raw/` | `results/*.csv` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\figures.py` | `results/*.csv`, `results/raw/` | `results/figures/*.png`, `results/figures/samples/` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\make_report.py` | `results/*.csv`, `results/environment.json`, `data/ground_truth.csv` | `results/RESULTS.md` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\generate_labels.py --seed 2027 --out-dir data/fresh_labels --exclude-gt data/mock_labels/mock_ground_truth.csv` | `config.json`, `tfda_lookup.json`, test answer key | `data/fresh_labels/*` | No |
+| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\check_fresh.py` | `data/fresh_labels/`, `data/ground_truth.csv`, `results/raw/` | `results/raw/fresh_tesseract/`, `results/fresh_check.csv` | No |
+
+Run `check_fresh.py` only once, after the tuned rules are frozen (decision #31). If Gemini stops with a temporary error or a daily limit, re-run the same command: finished images are skipped.
+
+## 5. Glossary
+
+- **Method IDs → display names:**
+  - `gemini` → **Gemini**
+  - `tesseract_tuned` → **Tesseract (tuned)** (rules tuned on the digital test labels)
+  - `combined` → **Combined**
+  - `tesseract_base` → **Tesseract (pre-registered)** (untuned baseline rules; footnote comparator and fresh-label check only)
+  - `tesseract` → raw Tesseract OCR text only (timed 3×, no rules scored; Sam's layout parser was removed by deviation #29)
+  - `gemini_r2`, `gemini_r3` → Gemini repeat runs 2 and 3 on the 26-image consistency subset
+- **Sources (`source`):**
+  - `mock_digital` — 84 generated PNG labels (122 drugs)
+  - `mock_photo` — 13 printed & photographed mock labels (17 drugs; extracted from the shared PDF, rotated upright)
+  - `web_photo` — 1 real phone photo of a clinic bag (`W7`, 1 drug)
+- **Conditions (`condition`):** `digital` (direct generator PNG), `clear` (room-light phone photo), `original` (real bag `W7` unchanged).
+
+## 6. Setup (Windows, PowerShell)
 
 1. Create the Python environment in `Sam_Function1_LINE_Bot`:
    ```powershell
@@ -79,35 +94,19 @@ Images, PDFs and raw results are kept out of Git (see `.gitignore`). The mock la
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt pandas matplotlib pytest
    ```
 2. Install Tesseract OCR 5 (UB Mannheim build) with the `chi_tra` and `eng` language data.
-3. Copy `Sam_Function1_LINE_Bot/.env.example` to `.env` and set:
+3. Copy `Sam_Function1_LINE_Bot\.env.example` to `.env` and set:
    - `GEMINI_API_KEY` (your own key, never shared or committed);
    - `TESSERACT_PATH` (full path to `tesseract.exe`).
 
    Do not set `VLM=fixture`.
+4. To verify the code layout from the repo root (or `experiments\`):
+   ```powershell
+   Sam_Function1_LINE_Bot\.venv\Scripts\python.exe -m pytest experiments/tests -q
+   ```
 
-## How to run
-
-From the repository root:
-
-```powershell
-$py = "Sam_Function1_LINE_Bot\.venv\Scripts\python.exe"
-& $py experiments\generate_labels.py       # 84 labels, print_A4.pdf, mock_ground_truth.csv, groups.csv
-& $py experiments\build_ground_truth.py    # data/ground_truth.csv from labels + photos
-& $py experiments\check_ground_truth.py    # must print "OK: ..."
-```
-
-Planned next scripts:
-
-| Script | Does |
-|---|---|
-| `run_eval.py` | Runs Gemini and Tesseract on every image and saves one JSON per image per method |
-| `run_combined.py` | Rebuilds the combined method offline |
-| `score.py` | Accuracy (correct / abstain / wrong per field), 95 % Wilson intervals and breakdowns |
-| `figures.py` | Charts and sample-result images |
-| `make_report.py` | Results tables |
-
-## Privacy
+## 7. Privacy
 
 - Keep the generated images and photos within the team, and don't post them. They show real institution names, even though every value on them is synthetic.
 - Turn off location tagging on the phone camera before taking any test photos.
 - Never commit `.env` or API keys.
+- Note on the Gemini free plan: images sent to Google's free-tier API may be used to improve products and read by human reviewers ([Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms), effective 2026-03-23); never submit real patient bags to the unpaid service.

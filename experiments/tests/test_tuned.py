@@ -3,8 +3,9 @@ import sys
 from pathlib import Path
 
 EXP_DIR = Path(__file__).resolve().parent.parent
-if str(EXP_DIR) not in sys.path:
-    sys.path.insert(0, str(EXP_DIR))
+SRC_DIR = EXP_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from tuned_rules import parse_tuned
 

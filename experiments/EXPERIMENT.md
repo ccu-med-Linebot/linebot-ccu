@@ -1,7 +1,7 @@
 # Experiment: Gemini vs Tesseract for reading medicine-bag photos
 
 Written for the report and slides. Each section is short on purpose: one section ≈ one or two slides.
-Status: **Method and Setup final (design review 2026-12-13, see `STUDY_DESIGN.md` and `DECISIONS.md`). Results final (full run 2026-12-14, consensus audit 2026-12-14).** Post-freeze changes: deviations #28–33 in `DECISIONS.md`.
+Status: **Method and Setup final (design review 2026-12-13, see `docs/STUDY_DESIGN.md` and `docs/DECISIONS.md`). Results final (full run 2026-12-14, consensus audit 2026-12-14).** Post-freeze changes: deviations #28–33 in `docs/DECISIONS.md`.
 
 ---
 
@@ -133,7 +133,7 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 | Gemini model | `gemini-3.5-flash-lite` (the app's default) |
 | Tesseract | 5.4.0.20240606, languages `chi_tra` + `eng`, page mode `--psm 6` (Sam's settings) |
 | App code | `Sam_Function1_LINE_Bot` at commit `042ad20`, unmodified |
-| Label generator | `experiments/generate_labels.py`, seed 2026 (identical output on every run) |
+| Label generator | `experiments/src/generate_labels.py`, seed 2026 (identical output on every run) |
 | Name matching | Sam's `names.normalize`; predicted and true drugs are paired when fuzzy similarity ≥ 50 |
 | Tesseract text level | Name found when partial fuzzy match ≥ 90 |
 | Gemini pacing | 5 s pause between calls (free-tier limits) |
@@ -143,16 +143,16 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 ### 2.3 Pipeline (for a diagram slide)
 
 ```
-generate_labels.py ──► 84 digital labels + answers
+src/generate_labels.py ──► 84 digital labels + answers
         │ print + phone photo
         ▼
-photos (13) + W7 ──► build_ground_truth.py ──► ground_truth.csv (98 images, 140 drugs)
+photos (13) + W7 ──► src/build_ground_truth.py ──► ground_truth.csv (98 images, 140 drugs)
                                                     │
-run_eval.py: Gemini, Tesseract ──► JSON per image ──┤
-run_combined.py: Combined      ──► JSON per image ──┤
-run_tuned.py: Tesseract (tuned) ─► JSON per image ─┤
+src/run_eval.py: Gemini, Tesseract ──► JSON per image ─┤
+src/run_combined.py: Combined      ──► JSON per image ─┤
+src/run_tuned.py: Tesseract (tuned) ─► JSON per image ─┤
                                                     ▼
-                          score.py ──► tables (CSV) ──► figures.py / make_report.py
+                          src/score.py ──► tables (CSV) ──► src/figures.py / src/make_report.py
 ```
 
 ---
