@@ -128,13 +128,17 @@ class LayoutReview(ValueError):
         self.gemini_reason = None
 
 
+# OCR is slow on a small server; run it at the lowest CPU priority so the bot keeps answering meanwhile.
+LOW_PRIORITY = {"preexec_fn": lambda: os.nice(19)} if hasattr(os, "nice") else {}
+
+
 def read_ocr(image):
     executable = os.environ.get("TESSERACT_PATH") or (r"D:\OCR\tesseract.exe" if Path(r"D:\OCR\tesseract.exe").is_file() else "tesseract")
     # The bilingual form has self-contained English headings. An English-only pass
     # keeps Chinese headers from displacing those headings in the OCR layout.
     try:
         english = subprocess.run([executable, "stdin", "stdout", "-l", "eng", "--psm", "6"],
-                                 input=image, capture_output=True, timeout=50)
+                                 input=image, capture_output=True, timeout=50, **LOW_PRIORITY)
         if english.returncode == 0:
             matched = bilingual_directions(english.stdout.decode("utf-8", errors="replace"))
             if matched:
@@ -143,7 +147,7 @@ def read_ocr(image):
         pass
     try:
         proc = subprocess.run([executable, "stdin", "stdout", "-l", "chi_tra+eng", "--psm", "6"],
-                              input=image, capture_output=True, timeout=50)
+                              input=image, capture_output=True, timeout=50, **LOW_PRIORITY)
     except (OSError, subprocess.TimeoutExpired):
         raise VLMError("Local OCR unavailable or timed out.") from None
     if proc.returncode or b"Failed loading language" in proc.stderr:

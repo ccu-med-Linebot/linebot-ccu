@@ -2,7 +2,7 @@
 
 ## 1. What this is
 
-This folder evaluates three medicine-bag reading configurations in `Sam_Function1_LINE_Bot` (left unmodified at commit `042ad20`) across **98 test images (140 drugs)**:
+This folder evaluates three medicine-bag reading configurations in the app's photo reader. The experiment ran on `LINE-Yao` (left unmodified at commit `042ad20`). That code now lives in `LINE-Yao/`, and its reading logic (`f1_prepare`) is unchanged: the only differences are one blank line and a Linux-only low CPU priority for OCR across **98 test images (140 drugs)**:
 
 - **Gemini**: Gemini vision-language model (`f1_prepare.vlm`) reading the image directly.
 - **Tesseract (tuned)**: Tesseract raw OCR text + layout-free rule extractor tuned on the digital test labels (3 rounds).
@@ -48,25 +48,25 @@ experiments/
 
 ## 4. Run order
 
-Run these commands **from inside `experiments/`** using `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\<name>.py`:
+Run these commands **from inside `experiments/`** using `..\LINE-Yao\.venv\Scripts\python.exe src\<name>.py`:
 
 | Command | Reads | Writes | Calls Gemini? |
 |---|---|---|---|
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\generate_labels.py` | `config.json`, `tfda_lookup.json` | `data/mock_labels/*` (84 PNGs, PDF, CSVs) | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\build_ground_truth.py` | `data/mock_labels/`, `data/photos/`, `data/web_candidates/` | `data/ground_truth.csv` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\check_ground_truth.py` | `data/ground_truth.csv`, `data/` images | *(validates; prints `OK: ...`)* | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini` | `data/ground_truth.csv`, images | `results/raw/gemini/*.json`, `results/environment.json` | **Yes** |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods tesseract` | `data/ground_truth.csv`, images | `results/raw/tesseract/*.json` (raw OCR text only) | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r2` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r2/*.json` | **Yes** |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r3` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r3/*.json` | **Yes** |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_baseline.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_base/*.json` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_tuned.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_tuned/*.json` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\run_combined.py` | `results/raw/gemini/*.json`, images | `results/raw/combined/*.json` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\score.py` | `data/ground_truth.csv`, `results/raw/` | `results/*.csv` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\figures.py` | `results/*.csv`, `results/raw/` | `results/figures/*.png`, `results/figures/samples/` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\make_report.py` | `results/*.csv`, `results/environment.json`, `data/ground_truth.csv` | `results/RESULTS.md` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\generate_labels.py --seed 2027 --out-dir data/fresh_labels --exclude-gt data/mock_labels/mock_ground_truth.csv` | `config.json`, `tfda_lookup.json`, test answer key | `data/fresh_labels/*` | No |
-| `..\Sam_Function1_LINE_Bot\.venv\Scripts\python.exe src\check_fresh.py` | `data/fresh_labels/`, `data/ground_truth.csv`, `results/raw/` | `results/raw/fresh_tesseract/`, `results/fresh_check.csv` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\generate_labels.py` | `config.json`, `tfda_lookup.json` | `data/mock_labels/*` (84 PNGs, PDF, CSVs) | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\build_ground_truth.py` | `data/mock_labels/`, `data/photos/`, `data/web_candidates/` | `data/ground_truth.csv` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\check_ground_truth.py` | `data/ground_truth.csv`, `data/` images | *(validates; prints `OK: ...`)* | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_eval.py --methods gemini` | `data/ground_truth.csv`, images | `results/raw/gemini/*.json`, `results/environment.json` | **Yes** |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_eval.py --methods tesseract` | `data/ground_truth.csv`, images | `results/raw/tesseract/*.json` (raw OCR text only) | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r2` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r2/*.json` | **Yes** |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_eval.py --methods gemini --subset consistency --run-tag r3` | `data/ground_truth.csv`, 26 images | `results/raw/gemini_r3/*.json` | **Yes** |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_baseline.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_base/*.json` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_tuned.py` | `results/raw/tesseract/*.json` | `results/raw/tesseract_tuned/*.json` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\run_combined.py` | `results/raw/gemini/*.json`, images | `results/raw/combined/*.json` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\score.py` | `data/ground_truth.csv`, `results/raw/` | `results/*.csv` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\figures.py` | `results/*.csv`, `results/raw/` | `results/figures/*.png`, `results/figures/samples/` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\make_report.py` | `results/*.csv`, `results/environment.json`, `data/ground_truth.csv` | `results/RESULTS.md` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\generate_labels.py --seed 2027 --out-dir data/fresh_labels --exclude-gt data/mock_labels/mock_ground_truth.csv` | `config.json`, `tfda_lookup.json`, test answer key | `data/fresh_labels/*` | No |
+| `..\LINE-Yao\.venv\Scripts\python.exe src\check_fresh.py` | `data/fresh_labels/`, `data/ground_truth.csv`, `results/raw/` | `results/raw/fresh_tesseract/`, `results/fresh_check.csv` | No |
 
 Run `check_fresh.py` only once, after the tuned rules are frozen (decision #31). If Gemini stops with a temporary error or a daily limit, re-run the same command: finished images are skipped.
 
@@ -87,21 +87,21 @@ Run `check_fresh.py` only once, after the tuned rules are frozen (decision #31).
 
 ## 6. Setup (Windows, PowerShell)
 
-1. Create the Python environment in `Sam_Function1_LINE_Bot`:
+1. Create the Python environment in `LINE-Yao`:
    ```powershell
-   cd Sam_Function1_LINE_Bot
+   cd LINE-Yao
    py -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt pandas matplotlib pytest
    ```
 2. Install Tesseract OCR 5 (UB Mannheim build) with the `chi_tra` and `eng` language data.
-3. Copy `Sam_Function1_LINE_Bot\.env.example` to `.env` and set:
+3. Copy `LINE-Yao\.env.example` to `.env` and set:
    - `GEMINI_API_KEY` (your own key, never shared or committed);
    - `TESSERACT_PATH` (full path to `tesseract.exe`).
 
-   Do not set `VLM=fixture`.
+   Do not set `VLM=fixture`. The same `.env` also holds the bot's LINE credentials. The experiments only use the two settings above.
 4. To verify the code layout from the repo root (or `experiments\`):
    ```powershell
-   Sam_Function1_LINE_Bot\.venv\Scripts\python.exe -m pytest experiments/tests -q
+   LINE-Yao\.venv\Scripts\python.exe -m pytest experiments/tests -q
    ```
 
 ## 7. Privacy

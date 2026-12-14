@@ -85,7 +85,7 @@ def write_environment(config, executable):
         "python": platform.python_version(),
         "tesseract_version": tesseract_version(executable),
         "gemini_model": config["gemini_model"],
-        "sam_commit": git_output(["log", "-n", "1", "--format=%H", "--", "Sam_Function1_LINE_Bot"]),
+        "sam_commit": git_output(["log", "-n", "1", "--format=%H", "--", "LINE-Yao"]),
         "git_head": git_output(["rev-parse", "HEAD"]),
         "date": datetime.now().astimezone().date().isoformat(),
     }

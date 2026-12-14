@@ -132,7 +132,7 @@ Every percentage has a **95 % confidence interval** (Wilson method), because the
 |---|---|
 | Gemini model | `gemini-3.5-flash-lite` (the app's default) |
 | Tesseract | 5.4.0.20240606, languages `chi_tra` + `eng`, page mode `--psm 6` (Sam's settings) |
-| App code | `Sam_Function1_LINE_Bot` at commit `042ad20`, unmodified |
+| App code | `Sam_Function1_LINE_Bot` at commit `042ad20`, unmodified. That code now lives in `LINE-Yao/` (renamed on `main`); its reading logic is unchanged (only a blank line, and a Linux-only low CPU priority for OCR), so the results apply to it as well |
 | Label generator | `experiments/src/generate_labels.py`, seed 2026 (identical output on every run) |
 | Name matching | Sam's `names.normalize`; predicted and true drugs are paired when fuzzy similarity ≥ 50 |
 | Tesseract text level | Name found when partial fuzzy match ≥ 90 |

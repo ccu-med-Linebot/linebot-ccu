@@ -1,0 +1,41 @@
+# Render Blueprint for the LINE-Yao bot. In Render: New > Blueprint > pick this repository.
+# Secrets marked `sync: false` are asked for once in the Render dashboard and never stored in Git.
+services:
+  - type: web
+    name: line-yao
+    runtime: docker
+    plan: free
+    region: singapore  # closest Render region to Taiwan
+    branch: feature/cloud-v1  # testing the live bot first; switch back to main when the PR merges
+    dockerfilePath: ./LINE-Yao/Dockerfile
+    dockerContext: ./LINE-Yao
+    buildFilter:
+      paths:
+        - LINE-Yao/**
+    autoDeployTrigger: checksPass  # deploy only after the GitHub Actions tests pass
+    healthCheckPath: /healthz
+    envVars:
+      - key: STORE
+        value: postgres
+      - key: SCHEDULER
+        value: cloud
+      - key: LINE_TEST_ONLY
+        value: "0"
+      - key: LINE_ALERT_MINUTES
+        value: "30"
+      - key: SUPABASE_BUCKET
+        value: line-yao-photos
+      - key: TICK_TOKEN  # copy this into the cron-job.org request header
+        generateValue: true
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL  # Supabase > Connect > Session pooler (IPv4)
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

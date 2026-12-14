@@ -4,7 +4,7 @@ from pathlib import Path
 
 EXP_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = EXP_DIR / "src"
-SAM_DIR = EXP_DIR.parent / "Sam_Function1_LINE_Bot"
+SAM_DIR = EXP_DIR.parent / "LINE-Yao"
 for p in (SRC_DIR, SAM_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))

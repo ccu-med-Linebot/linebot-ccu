@@ -236,7 +236,7 @@ def main() -> None:
 
     from dotenv import load_dotenv
 
-    
+
 
     load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser(description="Run bag extraction on one photo and print the result.")

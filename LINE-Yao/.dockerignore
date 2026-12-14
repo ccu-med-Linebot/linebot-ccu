@@ -1,0 +1,17 @@
+.env
+.env.*
+.localdb/
+.venv/
+**/__pycache__/
+.pytest_cache/
+tests/
+tools/
+Dockerfile
+.dockerignore
+*.log
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+*credentials*.json
+service-account*.json

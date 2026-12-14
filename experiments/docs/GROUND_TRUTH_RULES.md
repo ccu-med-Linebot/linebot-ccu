@@ -4,7 +4,7 @@
 
 ## 1. Ground-Truth Rules ("Only What Is Printed")
 
-Ground truth records **only what is explicitly printed** on the medicine bag, matching the safety principle in `Sam_Function1_LINE_Bot/f1_prepare/vlm.py` (never guess unprinted medical values):
+Ground truth records **only what is explicitly printed** on the medicine bag, matching the safety principle in `LINE-Yao/f1_prepare/vlm.py` (never guess unprinted medical values):
 
 1. **Unprinted fields are blank** (`""`, meaning the model should return `null`).
 2. **Pure daily frequencies stay blank for `slots`**: phrases like `BID`, `TID`, `每日三次`, or `一天兩次` without specific times of day give blank `slots`.
